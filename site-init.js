@@ -145,7 +145,6 @@
     put('form.privacy', 'Προσωπικά δεδομένα και εμπιστευτικότητα', 'Privacy and confidentiality');
     put('ec.rights', 'Με επιφύλαξη παντός δικαιώματος', 'All rights reserved');
     put('ec.by', 'Σχεδίαση ιστοτόπου', 'Website by');
-    put('ec.cta', 'Φτιάχνουμε και τον δικό σας', 'Let’s build yours');
     put('mcb.call', 'Κλήση', 'Call');
     put('mcb.msg', 'Ραντεβού', 'Appointment');
 

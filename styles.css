@@ -395,6 +395,7 @@ a.ci:hover .ci-go{opacity:1}
   .mcb-msg{border:1px solid var(--line);color:var(--cream)}
   body{padding-bottom:72px}
   .scroll-top{bottom:84px;right:16px}
+  .scroll-top.telos{bottom:14px} /* στο τέλος η μπάρα κρύβεται: το κουμπί κατεβαίνει, δεν σκεπάζει την υπογραφή */
 }
 @media(max-width:560px){
   .hero-badge{letter-spacing:.22em}

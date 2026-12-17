@@ -20,14 +20,6 @@
     var y = document.getElementById('ecYear');
     if (y) y.textContent = new Date().getFullYear();
 
-    /* Υπογραφή Expertease: το σήμα συναρμολογείται μία φορά, όταν φανεί */
-    var ec = $('ecCredit');
-    if (ec && !reduced && 'IntersectionObserver' in window) {
-        ec.classList.add('ec-wait');
-        var eo = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { ec.classList.remove('ec-wait'); ec.classList.add('ec-go'); eo.disconnect(); } }, { threshold: 0.45 });
-        eo.observe(ec);
-    }
-
     /* 1. Εμφάνιση με την κύλιση ([data-reveal] → .visible) */
     var rev = document.querySelectorAll('[data-reveal]');
     if (reduced || !('IntersectionObserver' in window)) {
@@ -45,7 +37,7 @@
         var s = window.scrollY, h = root.scrollHeight - root.clientHeight;
         if (nav) nav.classList.toggle('solid', s > 60);
         if (bar) bar.style.transform = 'scaleX(' + (h > 0 ? s / h : 0) + ')';
-        if (top) top.classList.toggle('show', s > 500);
+        if (top) { top.classList.toggle('show', s > 500); top.classList.toggle('telos', s > h - 80); }
     }));
     if (top) top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); });
 
