@@ -32,10 +32,8 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <meta name="theme-color" content="#14100B">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Γραμματοσειρές ΜΕ ελληνικούς χαρακτήρες (η Cormorant Garamond και η DM Sans δεν έχουν) -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preload" href="fonts/serif-el.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/sans-el.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="hero-letters.css">
     <link rel="stylesheet" href="zygaria.css">
@@ -156,7 +154,8 @@
                 <h2 class="display on-dark" data-reveal data-i18n="net.heading"></h2>
                 <p class="net-text" data-reveal data-i18n="net.text"></p>
             </div>
-            <div class="net-cases" id="netCases"></div>
+            <div class="net-cases" id="netCases" data-reveal></div>
+            <div class="net-dots" id="netDots"></div>
             <p class="net-note" data-reveal data-i18n="net.note"></p>
         </div>
     </section>
@@ -234,7 +233,8 @@
                                         <option data-i18n="city.ath"></option><option data-i18n="city.thes"></option><option data-i18n="form.byPhone"></option>
                                     </select>
                                 </div>
-                                <div class="frow">
+                                <div id="apptLive" hidden></div>
+                                <div class="frow" id="apptManual">
                                     <div class="field">
                                         <label for="f-date" data-i18n="form.date"></label>
                                         <input id="f-date" name="date" type="date" required>
@@ -287,8 +287,6 @@
                 <p class="footer-tag" data-i18n="footer.tagline"></p>
             </div>
             <div class="footer-bottom">
-                <a href="#contact" class="footer-link" id="footerPhone"></a>
-                <a href="#contact" class="footer-link" id="footerEmail"></a>
                 <button type="button" class="cc-settings-link" data-cc-open data-i18n="cc.settings">Ρυθμίσεις cookies</button>
             </div>
         </div>
@@ -318,10 +316,10 @@
     </footer>
 
     <!-- Μπάρα κινητού: κλήση με ένα πάτημα (μόνο < 861px) -->
-    <div class="mcb" id="mobileCallBar">
+    <nav class="mcb" id="mobileCallBar" aria-label="Γρήγορη επικοινωνία" data-i18n-aria-label="mcb.label">
         <a class="mcb-call" id="mcbCall" href="#contact"><span aria-hidden="true">☎</span> <span data-i18n="mcb.call"></span></a>
         <a class="mcb-msg" href="#forma" data-appt> <span data-i18n="mcb.msg"></span></a>
-    </div>
+    </nav>
     <button type="button" class="scroll-top" id="backToTop" aria-label="Επιστροφή επάνω" data-i18n-aria-label="a11y.top">↑</button>
 
     <!-- ΣΕΙΡΑ: site-init (χτίζει) → i18n (γλώσσα) → κίνηση (βλέπει ό,τι χτίστηκε) -->
@@ -330,6 +328,7 @@
     <script src="hero-letters.js"></script>
     <script src="animations.js"></script>
     <script src="zygaria.js"></script>
+    <script src="rantevou.js"></script>
     <script src="contact-form.js"></script>
     <script src="consent.js"></script>
 </body>

@@ -19,12 +19,18 @@
           error: 'Κάτι πήγε στραβά. Δοκιμάστε ξανά ή καλέστε μας.', network: 'Σφάλμα δικτύου. Ελέγξτε τη σύνδεσή σας.',
           timeout: 'Η αποστολή άργησε πολύ. Δοκιμάστε ξανά ή καλέστε μας.', invalid: 'Συμπληρώστε τα σημειωμένα πεδία.',
           notConfigured: 'Η φόρμα δεν έχει ρυθμιστεί ακόμα.',
+          pickTime: 'Διαλέξτε ημέρα και ώρα για το ραντεβού.', apptHeld: 'Κρατήσαμε την ώρα και θα σας την επιβεβαιώσουμε με email:', apptSure: 'Το ραντεβού σας έκλεισε:',
+          k_piasmeno: 'Η ώρα μόλις κλείστηκε. Διαλέξτε μία από τις ελεύθερες.', k_ora: 'Διαλέξτε ξανά ημέρα και ώρα.', k_stoixeia: 'Ελέγξτε όνομα, email και τηλέφωνο.',
+          k_orio: 'Έχετε ήδη ενεργά ραντεβού με αυτό το τηλέφωνο. Για άλλο ένα, καλέστε μας.', k_sygxna: 'Δοκιμάστε ξανά σε λίγο ή καλέστε μας.', k_apasxolimeno: 'Δοκιμάστε ξανά σε λίγα δευτερόλεπτα.',
           apptSubject: 'Αίτημα ραντεβού', weekend: 'Διαλέξτε ημέρα από Δευτέρα έως Παρασκευή.',
           apptOk: 'Λάβαμε το αίτημά σας. Θα σας απαντήσουμε για να κλείσουμε την ώρα.' },
     en: { sending: 'Sending…', success: 'Your message was sent. We will be in touch soon.',
           error: 'Something went wrong. Please try again or call us.', network: 'Network error. Check your connection.',
           timeout: 'Sending took too long. Please try again or call us.', invalid: 'Please complete the highlighted fields.',
           notConfigured: 'The form is not configured yet.',
+          pickTime: 'Please choose a day and time.', apptHeld: 'We are holding this time and will confirm it by email:', apptSure: 'Your appointment is booked:',
+          k_piasmeno: 'That time was just taken. Please choose another.', k_ora: 'Please choose the day and time again.', k_stoixeia: 'Please check your name, email and phone.',
+          k_orio: 'You already have active appointments with this phone number. Please call us for another one.', k_sygxna: 'Please try again shortly or call us.', k_apasxolimeno: 'Please try again in a few seconds.',
           apptSubject: 'Appointment request', weekend: 'Please choose a day from Monday to Friday.',
           apptOk: 'We received your request. We will reply to confirm the time.' }
   };
@@ -46,6 +52,14 @@
        μέχρι να μπει η εφαρμογή ραντεβού (χαρακτηριστικό kratiseis). */
     var box = document.getElementById('apptFields'), appt = document.getElementById('f-appt');
     var day = document.getElementById('f-date'), tel = document.getElementById('f-phone'), msg = document.getElementById('f-message');
+    /* Ζωντανές ώρες όταν υπάρχει config.google.api, αλλιώς ημέρα + πρωί/απόγευμα */
+    var LIVE = !!(window.Rantevou && Rantevou.live), TOPOI = ['athina', 'thessaloniki', 'tilefono'], pick = null;
+    var place = document.getElementById('f-place'), liveBox = document.getElementById('apptLive');
+    if (LIVE && box) {
+      document.getElementById('apptManual').remove(); day = null; liveBox.hidden = false;
+      pick = Rantevou.picker(liveBox, { topos: function () { return TOPOI[place.selectedIndex]; } });
+      place.addEventListener('change', function () { pick.reload(); });
+    }
     function isAppt() { return !!(appt && appt.checked); }
     function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
     function sync() {
@@ -54,6 +68,7 @@
       box.hidden = !on; box.disabled = !on;
       tel.required = on; msg.required = !on;
       document.getElementById('telOpt').hidden = on;
+      if (LIVE) { if (on && !pick.loaded) { pick.loaded = true; pick.reload(); } return; }
       if (on) { var t = new Date(); t.setDate(t.getDate() + 1); day.min = iso(t); }
       checkDay();
     }
@@ -63,7 +78,7 @@
     }
     if (box) {
       form.addEventListener('change', sync);
-      day.addEventListener('input', checkDay);
+      if (day) day.addEventListener('input', checkDay);
       document.querySelectorAll('[data-appt]').forEach(function (a) { a.addEventListener('click', function () { appt.checked = true; sync(); }); });
       sync();
     }
@@ -78,10 +93,27 @@
         return;
       }
 
+      if (LIVE && isAppt() && !pick.value()) { pick.ask(); setStatus(status, T('pickTime'), 'error'); return; }
       var btn = form.querySelector('[type="submit"]');
       var label = btn ? btn.textContent : '';
       if (btn) { btn.textContent = T('sending'); btn.disabled = true; }
       if (status) { status.textContent = ''; status.style.display = 'none'; }
+
+      /* νέος λογαριασμός Google: JSON προς Code.gs */
+      if (LIVE) {
+        var v = function (n) { return (form.elements[n] && form.elements[n].value || '').trim(); }, ap = isAppt(), sel0 = ap && pick.value();
+        var o = { onoma: v('name'), email: v('email'), kinito: v('phone'), minima: v('message'), _hp: v('_hp'), glossa: Rantevou.lang() };
+        if (ap) { o.topos = TOPOI[place.selectedIndex]; o.imerominia = sel0.imerominia; o.ora = sel0.ora; }
+        var free = function () { if (btn) { btn.textContent = label; btn.disabled = false; } };
+        Rantevou.post(ap ? 'kratisi' : 'minima', o).then(function (j) {
+          free();
+          if (!j.ok) { setStatus(status, T('k_' + j.kod) || T('error'), 'error'); if (j.kod === 'piasmeno' || j.kod === 'ora') pick.reload(); return; }
+          setStatus(status, ap ? (j.katastasi === 'Επιβεβαιωμένο' ? T('apptSure') : T('apptHeld')) + ' ' + Rantevou.date(o.imerominia) + ', ' + o.ora + '.' : T('success'), 'success');
+          form.reset(); if (pick) pick.loaded = false; sync();
+          if (window.ccEvent) ccEvent('generate_lead', { form_id: ap ? 'rantevou' : 'clientContactForm' });
+        }, function (err) { free(); setStatus(status, T(err && err.name === 'AbortError' ? 'timeout' : 'network'), 'error'); });
+        return;
+      }
 
       var ctrl  = window.AbortController ? new AbortController() : null;
       var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS) : null;

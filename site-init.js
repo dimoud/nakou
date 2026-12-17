@@ -74,6 +74,7 @@
     put('net.label', 'Συνεργάτες', 'Associates');
     pair('net.heading', N, 'heading'); pair('net.text', N, 'text'); pair('net.lead', N, 'lead'); pair('net.note', N, 'note');
     put('net.eg', 'Παράδειγμα', 'Example');
+    put('mcb.label', 'Γρήγορη επικοινωνία', 'Quick contact');
     N.cases.forEach(function (c, i) {
         pair('c' + (i + 1) + '.title', c, 'title');
         c.parts.forEach(function (p, j) { pair('c' + (i + 1) + '.w' + (j + 1), p, 'what'); pair('c' + (i + 1) + '.o' + (j + 1), p, 'who'); });
@@ -108,7 +109,7 @@
 
     put('contact.label', 'Επικοινωνία', 'Contact');
     put('contact.heading', 'Ας μιλήσουμε', 'Let’s talk');
-    put('contact.sub', 'Καλέστε απευθείας ή στείλτε μήνυμα. Η πρώτη συνομιλία είναι δωρεάν.', 'Call directly or send a message. The first conversation is free.');
+    put('contact.sub', 'Καλέστε απευθείας ή στείλτε μήνυμα.', 'Call directly or send a message.');
     put('contact.direct', 'Άμεση επικοινωνία', 'Direct contact');
     put('contact.mobile', 'Κινητό', 'Mobile');
     put('contact.emailLabel', 'Email', 'Email');
@@ -227,7 +228,7 @@
         if ((el = $('netCases'))) {
             el.innerHTML = N.cases.map(function (c, i) {
                 var n = i + 1;
-                return '<article class="net-case" data-reveal>' + t('p', 'net.eg', 'net-eg') + t('h3', 'c' + n + '.title', 'net-title') +
+                return '<article class="net-case">' + t('p', 'net.eg', 'net-eg') + t('h3', 'c' + n + '.title', 'net-title') +
                     '<ul class="net-parts">' + c.parts.map(function (p, j) {
                         return '<li class="net-part' + (p.own ? ' own' : '') + '">' + t('span', 'c' + n + '.w' + (j + 1), 'net-what') + t('span', 'c' + n + '.o' + (j + 1), 'net-who') + '</li>';
                     }).join('') + '</ul>' + t('p', 'net.lead', 'net-lead') + '</article>';
@@ -311,8 +312,6 @@
                 '<a class="ci-social" href="' + esc(K.facebook) + '" target="_blank" rel="noopener"><span class="ci-ic" aria-hidden="true">' + ic.fb + '</span> Facebook</a>';
         }
 
-        if ((el = $('footerPhone'))) { el.href = K.phoneTel; el.textContent = K.phone; }
-        if ((el = $('footerEmail'))) { el.href = 'mailto:' + K.email; el.textContent = K.email; }
         if ((el = $('mcbCall'))) el.href = K.phoneTel;
     }
 

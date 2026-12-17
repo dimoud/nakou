@@ -10,4 +10,8 @@ for p in [here / 'index.html', here / 'en' / 'index.html']:
         p.write_text(h, encoding='utf-8')
 for f in ('sitemap.xml', 'robots.txt'):
     (here / f).unlink(missing_ok=True)
+# Οι βοηθητικές σελίδες δεν παίρνουν μενού/υποσέλιδο (το prerender τους τα βάζει). Πηγή τους: _selides/
+for n in ('rantevou', 'diaxeirisi'):
+    (here / n).mkdir(exist_ok=True)
+    (here / n / 'index.html').write_bytes((here / '_selides' / (n + '.html')).read_bytes())
 print('Χωρίς JSON-LD / sitemap / robots.')

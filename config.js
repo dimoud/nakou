@@ -27,6 +27,10 @@ window.SITE_CONFIG = {
     descriptionEn: 'Law office of Georgia Nakou. Real estate, contracts, private agreements, e-EFKA pensions. Athens · Thessaloniki.',
   },
 
+  /* Σύνδεση με τον λογαριασμό Google του ιστότοπου (φόρμα, ραντεβού, πίνακας).
+     api: η διεύθυνση …/exec του Apps Script. Όσο είναι κενή, η φόρμα στέλνει με το παλιό script και το ραντεβού είναι απλό αίτημα. */
+  google: { api: '', kleidi: 'nk_luU9cZJDvvvzmpyVXYJs5Eyg' },
+
   profile: {
     firstNameEl: 'Γεωργία', firstNameEn: 'Georgia',
     lastNameEl:  'Νάκου',   lastNameEn:  'Nakou',
@@ -48,7 +52,7 @@ window.SITE_CONFIG = {
   contact: {
     phone: '697 473 1607', phoneTel: 'tel:+306974731607',
     email: 'gnakou.law@gmail.com',
-    hoursEl: 'Δευτ – Παρ · 09:00 – 18:00', hoursEn: 'Mon – Fri · 09:00 – 18:00',
+    hoursEl: 'Δευτ – Παρ · 09:00 – 21:00', hoursEn: 'Mon – Fri · 09:00 – 21:00',
     facebook: 'https://www.facebook.com/profile.php?id=61579331237666',
   },
 
@@ -121,6 +125,7 @@ window.SITE_CONFIG = {
     textEl: 'Συνεργαζόμαστε με δικηγόρους σε όλη την Ελλάδα, τον καθένα με εμπειρία στον δικό του τομέα. Όταν η υπόθεσή σας αγγίζει και άλλο δίκαιο, αναλαμβάνουν εκείνοι το σκέλος τους. Η Γεωργία Νάκου κρατά την εποπτεία και τον συντονισμό.',
     textEn: 'We work with lawyers across Greece, each experienced in their own field. When your case also touches another area of law, they take on that part. Georgia Nakou supervises and coordinates the whole case.',
     leadEl: 'Εποπτεία και συντονισμός: Γεωργία Νάκου', leadEn: 'Supervision and coordination: Georgia Nakou',
+    /* 6 παραδείγματα, όλα από τα μηνύματά της 17/12/2026 — εναλλάσσονται ανά δύο (κινητό: ένα ένα) */
     cases: [
       { titleEl: 'Πειθαρχική υπόθεση που έχει και ποινικό σκέλος', titleEn: 'A disciplinary case with a criminal side',
         parts: [
@@ -133,6 +138,27 @@ window.SITE_CONFIG = {
           { whatEl: 'Ρύθμιση δανείων', whatEn: 'Loan arrangements', whoEl: 'Συνεργάτης δικηγόρος', whoEn: 'Associate lawyer' },
           { whatEl: 'Εξωδικαστικός', whatEn: 'Out-of-court settlement', whoEl: 'Συνεργάτης δικηγόρος', whoEn: 'Associate lawyer' },
         ] },
+      { titleEl: 'Αγορά ακινήτου', titleEn: 'Buying a property',
+        parts: [
+          { whatEl: 'Έλεγχος τίτλων', whatEn: 'Title checks', whoEl: 'Γεωργία Νάκου', whoEn: 'Georgia Nakou', own: true },
+          { whatEl: 'Έρευνα στο Κτηματολόγιο', whatEn: 'Land Registry search', whoEl: 'Γεωργία Νάκου', whoEn: 'Georgia Nakou', own: true },
+          { whatEl: 'Προσημειώσεις και βάρη', whatEn: 'Mortgage notices and encumbrances', whoEl: 'Γεωργία Νάκου', whoEn: 'Georgia Nakou', own: true },
+        ] },
+      { titleEl: 'Δάνεια που δεν εξυπηρετούνται', titleEn: 'Loans you can no longer repay',
+        parts: [
+          { whatEl: 'Ρύθμιση με την τράπεζα', whatEn: 'Arrangement with the bank', whoEl: 'Συνεργάτης δικηγόρος', whoEn: 'Associate lawyer' },
+          { whatEl: 'Εξωδικαστικός', whatEn: 'Out-of-court settlement', whoEl: 'Συνεργάτης δικηγόρος', whoEn: 'Associate lawyer' },
+        ] },
+      { titleEl: 'Ακίνητο με προσημείωση', titleEn: 'A property with a mortgage notice',
+        parts: [
+          { whatEl: 'Εξάλειψη προσημείωσης', whatEn: 'Removing the mortgage notice', whoEl: 'Γεωργία Νάκου', whoEn: 'Georgia Nakou', own: true },
+          { whatEl: 'Πράξη στο Κτηματολόγιο', whatEn: 'Land Registry entry', whoEl: 'Γεωργία Νάκου', whoEn: 'Georgia Nakou', own: true },
+        ] },
+      { titleEl: 'Υπόθεση σε άλλον τομέα δικαίου', titleEn: 'A case in another area of law',
+        parts: [
+          { whatEl: 'Πρώτη εκτίμηση και επιλογή συνεργάτη', whatEn: 'First assessment and choice of associate', whoEl: 'Γεωργία Νάκου', whoEn: 'Georgia Nakou', own: true },
+          { whatEl: 'Χειρισμός της υπόθεσης', whatEn: 'Handling the case', whoEl: 'Συνεργάτης με εμπειρία στον τομέα', whoEn: 'Associate experienced in the field' },
+        ] },
     ],
     noteEl: 'Δεν βλέπετε τον τομέα που σας αφορά; Ρωτήστε μας, θα σας πούμε ποιος μπορεί να τον αναλάβει.',
     noteEn: 'Can’t see the area you need? Ask us and we will tell you who can take it on.',
@@ -143,8 +169,8 @@ window.SITE_CONFIG = {
     introEn: 'Every case is a story. Step by step, with full transparency.',
     steps: [
       { titleEl: 'Πρώτη επαφή', titleEn: 'First contact',
-        textEl: 'Ακούμε και καταγράφουμε την υπόθεσή σας με προσοχή, χωρίς βιασύνη. Η πρώτη συνομιλία είναι δωρεάν.',
-        textEn: 'We listen and note down your case carefully, without rushing. The first conversation is free.' },
+        textEl: 'Ακούμε και καταγράφουμε την υπόθεσή σας με προσοχή, χωρίς βιασύνη.',
+        textEn: 'We listen and note down your case carefully, without rushing.' },
       { titleEl: 'Ανάλυση &amp; στρατηγική', titleEn: 'Analysis &amp; strategy',
         textEl: 'Μελετάμε έγγραφα, τίτλους και δικαιώματα και σχεδιάζουμε στρατηγική με ρεαλιστικές προσδοκίες.',
         textEn: 'We study documents, titles and entitlements, then plan a strategy with realistic expectations.' },

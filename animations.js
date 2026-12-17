@@ -100,6 +100,13 @@
         });
         var glow = document.querySelector('.manifesto-glow'), sec = $('manifesto');
         if (reduced) words.forEach(function (s) { s.classList.add('lit'); });
+        else if (!fine) {   // κινητό: μία ομαλή εμφάνιση, όχι δεμένη στην κύλιση (K14)
+            words.forEach(function (s, i) { s.style.cssText = 'opacity:0;transition:opacity .9s ease ' + (i * 0.09) + 's'; });
+            var mo = new IntersectionObserver(function (es) {
+                if (es[0].isIntersecting) { words.forEach(function (s) { s.style.opacity = 1; s.classList.add('lit'); }); mo.disconnect(); }
+            }, { threshold: 0.2 });
+            mo.observe(mf);
+        }
         else onScroll(frame(function () {
             var r = sec.getBoundingClientRect(), vh = window.innerHeight;
             var p = Math.max(0, Math.min(1, (vh - r.top) / (r.height + vh * 0.6)));
@@ -149,15 +156,45 @@
         w.addEventListener('focusin', pause); w.addEventListener('focusout', go);
     });
 
-    /* 9. Δρομέας (μόνο με ποντίκι, όχι με μειωμένη κίνηση) */
-    if (fine && !reduced) {
-        var dot = document.createElement('div'), ring = document.createElement('div');
-        dot.className = 'cur-dot'; ring.className = 'cur-ring';
-        dot.setAttribute('aria-hidden', 'true'); ring.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(dot); document.body.appendChild(ring);
-        var mx = -100, my = -100, rx = -100, ry = -100;
-        window.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)'; }, { passive: true });
-        window.addEventListener('mouseover', function (e) { ring.classList.toggle('big', !!e.target.closest('a,button,input,textarea,select,label')); }, { passive: true });
-        (function loop() { rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16; ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)'; requestAnimationFrame(loop); })();
+    /* 9. Παραδείγματα συνεργατών: αλλάζουν μόνα τους όσο ο επισκέπτης βλέπει την ενότητα.
+       Στέκονται όταν διαβάζει (ποντίκι, εστίαση, άγγιγμα)· με πάτημα σε κουκκίδα σταματούν οριστικά. */
+    var nc = $('netCases'), nd = $('netDots');
+    if (nc && nd) {
+        var cards = nc.querySelectorAll('.net-case'), mq = window.matchMedia('(max-width: 860px)');
+        var cur = 0, per = 2, seen = false, hold = false, stopped = reduced, timer = 0, DUR = 8000;
+        var show = function (k) {
+            cur = k;
+            cards.forEach(function (c, i) { c.classList.toggle('on', Math.floor(i / per) === cur); });
+            nd.querySelectorAll('button').forEach(function (b, i) { b.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+        };
+        var plan = function () {
+            clearTimeout(timer);
+            if (seen && !hold && !stopped) timer = setTimeout(function () { show((cur + 1) % nd.children.length); plan(); }, DUR);
+        };
+        var build = function () {
+            per = mq.matches ? 1 : 2; nd.textContent = '';
+            var lab = (root.lang === 'en' ? 'Example ' : 'Παράδειγμα ');
+            for (var i = 0; i < Math.ceil(cards.length / per); i++) (function (k) {
+                var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', lab + (k + 1));
+                b.addEventListener('click', function () { stopped = true; show(k); plan(); }); nd.appendChild(b);
+            })(i);
+            show(0); plan();
+        };
+        build();
+        if (mq.addEventListener) mq.addEventListener('change', build);
+        var setHold = function (v) { return function () { hold = v; plan(); }; };
+        nc.addEventListener('mouseenter', setHold(true)); nc.addEventListener('mouseleave', setHold(false));
+        nc.addEventListener('touchstart', setHold(true), { passive: true });
+        nc.addEventListener('touchend', function () { setTimeout(setHold(false), 4000); }, { passive: true });
+        document.addEventListener('visibilitychange', function () { hold = document.hidden; plan(); });
+        new IntersectionObserver(function (es) { seen = es[0].isIntersecting; plan(); }, { threshold: 0.35 }).observe(nc);
+    }
+
+    /* 10. Συνεχείς κινήσεις σε παύση όταν η ενότητα δεν φαίνεται */
+    if ('IntersectionObserver' in window) {
+        var pio = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { e.target.classList.toggle('anim-off', !e.isIntersecting); });
+        }, { rootMargin: '10% 0px' });
+        document.querySelectorAll('.hero,.marquee,.about,.reviews,.news-links,.contact,.footer').forEach(function (e) { pio.observe(e); });
     }
 })();
