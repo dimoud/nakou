@@ -257,10 +257,11 @@
                             </div>
                             <div class="field">
                                 <label for="f-message" data-i18n="form.message">Λίγα λόγια για την υπόθεσή σας</label>
-                                <textarea id="f-message" name="message" rows="4" required="" minlength="10"></textarea>
+                                <textarea id="f-message" name="message" rows="4" required="" minlength="10" aria-describedby="msgHint"></textarea>
+                                <p class="form-hint" id="msgHint" data-i18n="form.hint">Αρκεί μία γενική περιγραφή. Μη γράφετε ευαίσθητα στοιχεία, όπως ΑΦΜ, ΑΜΚΑ, στοιχεία υγείας ή τραπεζικούς λογαριασμούς.</p>
                             </div>
                             <button type="submit" class="btn btn-gold full" data-i18n="form.submit">Αποστολή</button>
-                            <p class="form-priv"><a href="/aporrito/" data-href-el="/aporrito/" data-href-en="/aporrito/?lang=en" data-i18n="form.privacy">Πώς χρησιμοποιούμε τα στοιχεία σας</a></p>
+                            <p class="form-priv"><a href="/aporrito/" data-href-el="/aporrito/" data-href-en="/aporrito/?lang=en" data-i18n="form.privacy">Προσωπικά δεδομένα και εμπιστευτικότητα</a></p>
                             <p id="formStatus" role="status" aria-live="polite"></p>
                         </form>
                     </div>
@@ -282,8 +283,8 @@
                 <p class="footer-tag" data-i18n="footer.tagline">Νομική εμπειρία. Ανθρώπινη προσέγγιση.</p>
             </div>
             <div class="footer-bottom">
-                <a class="footer-lock" href="diaxeirisi/" rel="nofollow" data-i18n-aria-label="footer.lock" aria-label="Είσοδος γραφείου"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></a>
-                <a class="footer-priv" href="/aporrito/" data-href-el="/aporrito/" data-href-en="/aporrito/?lang=en" data-i18n="footer.privacy">Προσωπικά δεδομένα</a>
+                <a class="footer-lock" href="diaxeirisi/" target="_blank" rel="nofollow noopener" data-i18n-aria-label="footer.lock" aria-label="Είσοδος γραφείου"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></a>
+                <a class="footer-priv" href="/aporrito/" data-href-el="/aporrito/" data-href-en="/aporrito/?lang=en" data-i18n="footer.privacy">Προσωπικά δεδομένα και εμπιστευτικότητα</a>
                 <button type="button" class="cc-settings-link" data-cc-open="" data-i18n="cc.settings">Ρυθμίσεις cookies</button>
             </div>
         </div>

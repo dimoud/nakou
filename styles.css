@@ -438,3 +438,5 @@ a.ci:hover .ci-go{opacity:1}
 .footer .expertease-credit .ec-ad-cta{min-height:44px;display:inline-flex;align-items:center}
 .form-priv{text-align:center;font-size:14px}
 .form-priv a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.form-hint{font-size:14px;line-height:1.5;color:#C9BFB1;margin-top:8px}
+@media(max-width:560px){.footer-bottom{padding-left:40px}}

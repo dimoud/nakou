@@ -141,8 +141,9 @@
     pair('footer.tagline', C.footer, 'tagline');
     put('cc.settings', 'Ρυθμίσεις cookies', 'Cookie settings');
     put('footer.lock', 'Είσοδος γραφείου', 'Office sign-in');
-    put('footer.privacy', 'Προσωπικά δεδομένα', 'Privacy');
-    put('form.privacy', 'Πώς χρησιμοποιούμε τα στοιχεία σας', 'How we use your details');
+    put('footer.privacy', 'Προσωπικά δεδομένα και εμπιστευτικότητα', 'Privacy and confidentiality');
+    put('form.hint', 'Αρκεί μία γενική περιγραφή. Μη γράφετε ευαίσθητα στοιχεία, όπως ΑΦΜ, ΑΜΚΑ, στοιχεία υγείας ή τραπεζικούς λογαριασμούς.', 'A general description is enough. Please do not include sensitive details, such as tax or social security numbers, health details or bank accounts.');
+    put('form.privacy', 'Προσωπικά δεδομένα και εμπιστευτικότητα', 'Privacy and confidentiality');
     put('ec.rights', 'Με επιφύλαξη παντός δικαιώματος', 'All rights reserved');
     put('ec.by', 'Σχεδίαση', 'Designed by');
     put('ec.like', 'Σας αρέσει ο ιστότοπος;', 'Like this site?');
