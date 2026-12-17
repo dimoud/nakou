@@ -50,7 +50,7 @@ body{min-height:100vh;display:flex;flex-direction:column;padding-bottom:0}
     $('m').textContent = X.load;
     return Rantevou.post('fere', { t: tok }).then(function (j) { if (!j.ok) { clear(); $('dl').hidden = true; tel(X.no); return; } rv = j.rantevou; show(note); }, function () { tel(X.net); });
   }
-  function run(b, f, o, note) { b.disabled = true; o.t = tok; Rantevou.post(f, o).then(function (j) { if (j.ok) return load(note); b.disabled = false; if (j.kod === 'piasmeno') { $('m').textContent = X.taken; pk.reload(); } else tel(j.kod === 'arga' ? X.late : X.net); }, function () { b.disabled = false; tel(X.net); }); }
+  function run(b, f, o, note) { b.disabled = true; o.t = tok; Rantevou.post(f, o).then(function (j) { if (j.ok) return load(note); b.disabled = false; if (j.kod === 'piasmeno') { $('m').textContent = X.taken; pk.reload(true); } else tel(j.kod === 'arga' ? X.late : X.net); }, function () { b.disabled = false; tel(X.net); }); }
   function cancel() { clear(); $('m').textContent = X.sure; btn(X.yes, true, function (b) { run(b, 'akyrosi', {}, X.done); }); btn(X.back, false, function () { show(); }); }
   var pk = null;
   function change() {
@@ -58,6 +58,7 @@ body{min-height:100vh;display:flex;flex-direction:column;padding-bottom:0}
     var s = btn(X.save, true, function (b) { run(b, 'allagi', pk.value(), X.moved); }); s.disabled = true; btn(X.back, false, function () { show(); });
     pk = Rantevou.picker($('pick'), { topos: function () { return rv.topos; }, onChange: function (v) { s.disabled = !v; } }); pk.reload();
   }
+  window.addEventListener('hashchange', function () { location.reload(); });   // δεύτερος σύνδεσμος στην ίδια καρτέλα
   if (!Rantevou.live || !tok) tel(X.no); else load();
 })();
 </script>

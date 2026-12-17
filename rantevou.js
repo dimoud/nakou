@@ -25,12 +25,17 @@
     return fetch(url, opt).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (j) { clearTimeout(t); return j; }, function (e) { clearTimeout(t); throw e; });
   }
-  function get(q) { q.k = G.kleidi; return timed(G.api + '?' + Object.keys(q).map(function (k) { return k + '=' + encodeURIComponent(q[k]); }).join('&'), {}); }
-  function post(f, o) { o = o || {}; o.f = f; o._key = G.kleidi; return timed(G.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }); }
+  /* μόνο για αναγνώσεις: αν η Google δεν απαντήσει σωστά, μία ακόμη προσπάθεια */
+  function twice(fn) { return fn().catch(function (e) { if (e && e.name === 'AbortError') throw e; return new Promise(function (ok) { setTimeout(ok, 900); }).then(fn); }); }
+  function get(q) { q.k = G.kleidi; var u = G.api + '?' + Object.keys(q).map(function (k) { return k + '=' + encodeURIComponent(q[k]); }).join('&'); return twice(function () { return timed(u, {}); }); }
+  function post(f, o) {
+    o = o || {}; o.f = f; o._key = G.kleidi; var b = JSON.stringify(o), go = function () { return timed(G.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: b }); };
+    return f === 'fere' || (f === 'p' && /^(ola|wres)$/.test(o.fn)) ? twice(go) : go();
+  }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
   function picker(root, opt) {
-    var t = TX[lang()], first = '', apo = '', days = [], max = '', day = '', hour = '', req = 0;
+    var t = TX[lang()], first = '', apo = '', days = [], max = '', day = '', hour = '', req = 0, mem = {};
     var fetchDays = opt.fetch || function (topos, from) { return get({ f: 'wres', topos: topos, apo: from, imeres: 14 }); };
     root.classList.add('rv'); root.textContent = '';
     var head = el('p', 'rv-head'), strip = el('div', 'rv-days'), nav = el('div', 'rv-nav'), hours = el('div', 'rv-hours'), msg = el('p', 'rv-msg');
@@ -44,7 +49,10 @@
     function load(from) {
       var my = ++req; day = hour = ''; changed();
       strip.textContent = hours.textContent = ''; nav.hidden = true; head.textContent = t.day; msg.textContent = t.load;
-      fetchDays(opt.topos(), from || '').then(function (j) {
+      /* ό,τι φορτώθηκε πριν από λιγότερο από 2 λεπτά δεν ξαναζητείται (αλλαγή πόλης, προηγούμενες ημέρες) */
+      var key = opt.topos() + '|' + (from || ''), m = mem[key];
+      (m && Date.now() - m.t < 120000 ? Promise.resolve(m.j) : fetchDays(opt.topos(), from || '')).then(function (j) {
+        if (j.ok && (!m || m.j !== j)) mem[key] = { t: Date.now(), j: j };
         if (my !== req) return;
         if (!j.ok) throw new Error(j.kod);
         days = j.imeres; max = j.max; apo = days[0].imerominia; if (!first) first = apo;
@@ -76,7 +84,7 @@
         hours.appendChild(b);
       });
     }
-    var api = { value: function () { return day && hour ? { imerominia: day, ora: hour } : null; }, reload: function () { first = ''; load(''); }, ask: function () { msg.textContent = t.time + '.'; } };
+    var api = { value: function () { return day && hour ? { imerominia: day, ora: hour } : null; }, reload: function (nea) { if (nea) mem = {}; first = ''; load(''); }, stale: function () { var m = mem[opt.topos() + '|']; return !m || Date.now() - m.t > 300000; }, ask: function () { msg.textContent = t.time + '.'; } };
     return api;
   }
   window.Rantevou = { live: !!G.api, post: post, picker: picker, lang: lang,
