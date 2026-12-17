@@ -29,7 +29,7 @@ window.SITE_CONFIG = {
 
   /* Σύνδεση με τον λογαριασμό Google του ιστότοπου (φόρμα, ραντεβού, πίνακας).
      api: η διεύθυνση …/exec του Apps Script. Όσο είναι κενή, η φόρμα στέλνει με το παλιό script και το ραντεβού είναι απλό αίτημα. */
-  google: { api: '', kleidi: 'nk_luU9cZJDvvvzmpyVXYJs5Eyg' },
+  google: { api: 'https://script.google.com/macros/s/AKfycbyjVqdn4ZhjETrx89_dAmX6PiEhxr2Xp6oZkBa35yXUnE6aBGPpKaS7Q5rnFP_OssR9/exec', kleidi: 'nk_luU9cZJDvvvzmpyVXYJs5Eyg' },
 
   profile: {
     firstNameEl: 'Γεωργία', firstNameEn: 'Georgia',
@@ -53,7 +53,6 @@ window.SITE_CONFIG = {
     phone: '697 473 1607', phoneTel: 'tel:+306974731607',
     email: 'gnakou.law@gmail.com',
     hoursEl: 'Δευτ – Παρ · 09:00 – 21:00', hoursEn: 'Mon – Fri · 09:00 – 21:00',
-    facebook: 'https://www.facebook.com/profile.php?id=61579331237666',
   },
 
   hero: {

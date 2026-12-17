@@ -56,7 +56,7 @@ dialog{margin:auto;max-height:calc(100dvh - 24px);border:0;border-radius:12px;pa
 </head>
 <body>
 <form id="login" hidden><h1 style="font-size:24px;margin-bottom:18px">Διαχείριση nakoulaw.gr</h1>
-  <input type="text" value="nakoulaw.gr" autocomplete="username" aria-label="Χρήστης" hidden><label>Κωδικός<input id="pw" type="password" autocomplete="current-password" required></label><button class="b k" style="margin-top:16px;width:100%">Σύνδεση</button><p id="lm" role="alert" style="margin-top:12px;color:var(--no)"></p></form>
+  <label>Email<input id="em" type="email" autocomplete="username" required></label><label style="display:block;margin-top:12px">Κωδικός<input id="pw" type="password" autocomplete="current-password" required></label><button class="b k" style="margin-top:16px;width:100%">Σύνδεση</button><p id="lm" role="alert" style="margin-top:12px;color:var(--no)"></p></form>
 <div id="app" hidden>
   <header><h1>Διαχείριση nakoulaw.gr</h1><button class="b" id="ref">Ανανέωση</button><button class="b" id="out">Έξοδος</button></header>
   <nav id="tabs" aria-label="Ενότητες"></nav>
@@ -71,7 +71,7 @@ dialog{margin:auto;max-height:calc(100dvh - 24px);border:0;border-radius:12px;pa
   try { tok = localStorage.getItem(KEY); } catch (e) { /* ιδιωτική περιήγηση */ }
   function keep(t) { tok = t; try { t ? localStorage.setItem(KEY, t) : localStorage.removeItem(KEY); } catch (e) { /* — */ } }
   var $ = function (i) { return document.getElementById(i); };
-  var KOD = { piasmeno: 'Η ώρα δεν είναι ελεύθερη.', ora: 'Ελέγξτε ημέρα και ώρα.', stoixeia: 'Κάποιο στοιχείο δεν είναι σωστό.', kodikos: 'Λάθος κωδικός.', mikros: 'Ο νέος κωδικός θέλει τουλάχιστον 10 χαρακτήρες.', kleidoma: 'Πολλές λάθος προσπάθειες. Δοκιμάστε σε 15 λεπτά.',
+  var KOD = { piasmeno: 'Η ώρα δεν είναι ελεύθερη.', ora: 'Ελέγξτε ημέρα και ώρα.', stoixeia: 'Κάποιο στοιχείο δεν είναι σωστό.', kodikos: 'Λάθος email ή κωδικός.', mikros: 'Ο νέος κωδικός θέλει τουλάχιστον 10 χαρακτήρες.', kleidoma: 'Πολλές λάθος προσπάθειες. Δοκιμάστε σε 15 λεπτά.',
     den_vrethike: 'Δεν βρέθηκε. Κάντε ανανέωση.', den_ginetai: 'Αυτό το ραντεβού έχει ήδη ακυρωθεί. Κλείστε νέο.', apasxolimeno: 'Το σύστημα είναι απασχολημένο. Δοκιμάστε ξανά.' };
   /* όλα μπαίνουν ως κείμενο (textContent), ποτέ ως HTML: τα στοιχεία τα γράφει ο επισκέπτης */
   function h(tag, at) {
@@ -88,10 +88,10 @@ dialog{margin:auto;max-height:calc(100dvh - 24px);border:0;border-radius:12px;pa
     return call(fn, a).then(function (j) { if (b) b.disabled = false; if (!j.ok) { toast(KOD[j.kod] || 'Κάτι πήγε στραβά. Δοκιμάστε ξανά.'); return null; } if ($('dlg').open) $('dlg').close(); if (msg) toast(typeof msg === 'function' ? msg(j) : msg); return load().then(function () { return j; }); },
       function (e) { if (b) b.disabled = false; if (e.message !== 'syndesi') toast('Πρόβλημα σύνδεσης. Δοκιμάστε ξανά.'); return null; });
   }
-  function gate() { D = null; $('app').hidden = true; $('login').hidden = false; $('pw').value = ''; $('pw').focus(); }
+  function gate() { D = null; $('app').hidden = true; $('login').hidden = false; $('pw').value = ''; $('em').focus(); }
   $('login').addEventListener('submit', function (e) {
     e.preventDefault(); var b = e.target.querySelector('button'); b.disabled = true; $('lm').textContent = '';
-    Rantevou.post('p', { fn: 'syndesi', kodikos: $('pw').value }).then(function (j) { b.disabled = false; if (!j.ok) { $('lm').textContent = KOD[j.kod] || 'Δεν έγινε σύνδεση.'; return; } keep(j.t); load(); }, function () { b.disabled = false; $('lm').textContent = 'Πρόβλημα σύνδεσης. Δοκιμάστε ξανά.'; });
+    Rantevou.post('p', { fn: 'syndesi', email: $('em').value.trim(), kodikos: $('pw').value }).then(function (j) { b.disabled = false; if (!j.ok) { $('lm').textContent = KOD[j.kod] || 'Δεν έγινε σύνδεση.'; return; } keep(j.t); load(); }, function () { b.disabled = false; $('lm').textContent = 'Πρόβλημα σύνδεσης. Δοκιμάστε ξανά.'; });
   });
   function load() { return call('ola').then(function (j) { if (!j.ok) { toast('Τα δεδομένα δεν φορτώθηκαν.'); return; } D = j; $('login').hidden = true; $('app').hidden = false; draw(); }, function (e) { if (e.message !== 'syndesi') { toast('Πρόβλημα σύνδεσης. Δοκιμάστε ανανέωση.'); if (!D) gate(); } }); }
   $('ref').addEventListener('click', function () { load().then(function () { toast('Ενημερώθηκε.'); }); });

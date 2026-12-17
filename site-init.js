@@ -137,10 +137,12 @@
     put('form.apptNote', 'Η ώρα κλείνει μόλις σας απαντήσουμε με email ή τηλέφωνο.', 'Your time is confirmed once we reply by email or phone.');
     put('form.message', 'Λίγα λόγια για την υπόθεσή σας', 'A few words about your case');
     put('form.submit', 'Αποστολή', 'Send');
-    put('form.note', 'Απάντηση συνήθως μέσα σε μία εργάσιμη ημέρα.', 'We usually reply within one working day.');
 
     pair('footer.tagline', C.footer, 'tagline');
     put('cc.settings', 'Ρυθμίσεις cookies', 'Cookie settings');
+    put('footer.lock', 'Είσοδος γραφείου', 'Office sign-in');
+    put('footer.privacy', 'Προσωπικά δεδομένα', 'Privacy');
+    put('form.privacy', 'Πώς χρησιμοποιούμε τα στοιχεία σας', 'How we use your details');
     put('ec.rights', 'Με επιφύλαξη παντός δικαιώματος', 'All rights reserved');
     put('ec.by', 'Σχεδίαση', 'Designed by');
     put('ec.like', 'Σας αρέσει ο ιστότοπος;', 'Like this site?');
@@ -167,7 +169,6 @@
             mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>',
             pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
             clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>',
-            fb: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6c0-.9.6-1.1 1-1.1h2.5V1H14c-3.6 0-4.4 2.7-4.4 4.4V8H7v4h2.6v11H14V12h3.2l.4-4H14z"/></svg>'
         };
 
         // Πρώτη οθόνη: στοιχεία επικοινωνίας (υπολογιστής)
@@ -308,8 +309,7 @@
                 '<div class="ci-block">' + t('p', 'contact.cities', 'ci-cap') + '<div class="ci-cities">' +
                 ['city.ath', 'city.thes'].map(function (c) {
                     return '<div class="ci-city"><span class="ci-city-dot" aria-hidden="true"></span><div>' + t('p', c, 'ci-city-name') + t('p', 'contact.byAppt', 'ci-city-note') + '</div></div>';
-                }).join('') + '</div></div>' +
-                '<a class="ci-social" href="' + esc(K.facebook) + '" target="_blank" rel="noopener"><span class="ci-ic" aria-hidden="true">' + ic.fb + '</span> Facebook</a>';
+                }).join('') + '</div></div>';
         }
 
         if ((el = $('mcbCall'))) el.href = K.phoneTel;
