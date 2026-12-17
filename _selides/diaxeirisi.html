@@ -17,7 +17,7 @@
 :root{--ink:#1a1510;--soft:#5f574d;--bg:#f4efe6;--card:#fff;--line:#ddd4c4;--gold:#7a5a1f;--dark:#14100b;--ok:#2f6b3c;--no:#a3321f}
 body{font:16px/1.5 Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 h1,h2{font-family:Serif4,Georgia,serif;font-weight:500;line-height:1.2}
-h2{font-size:24px;margin:0 0 16px}h3{font-size:16px;font-weight:600;margin:26px 0 10px}
+h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;font-weight:600;margin:26px 0 10px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}[hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -26,14 +26,21 @@ button{cursor:pointer}[hidden]{display:none!important}
 input,select,textarea{width:100%;min-height:44px;padding:9px 11px;border:1px solid #b9ad98;border-radius:6px;background:#fff}
 input[type=checkbox]{width:22px;min-height:22px;flex:none}
 label{display:block;font-size:15px;font-weight:600}label>input,label>select,label>textarea{margin-top:5px;font-weight:400}
-header{background:var(--dark);color:#f1ece2;padding:12px 20px;display:flex;align-items:center;gap:12px}
+header{background:var(--dark);color:#f1ece2;padding:6px 20px;display:flex;align-items:center;gap:12px}
 header h1{font-size:19px;flex:1}header .b{background:none;color:#f1ece2;border-color:#4a3f30}
 nav{display:flex;gap:4px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line);padding:0 12px}
-nav button{border:0;background:none;min-height:50px;padding:0 14px;white-space:nowrap;font-weight:600;color:var(--soft);border-bottom:3px solid transparent}
+nav button{border:0;background:none;min-height:44px;padding:0 14px;white-space:nowrap;font-weight:600;color:var(--soft);border-bottom:3px solid transparent}
 nav button[aria-current=true]{color:var(--ink);border-color:var(--gold)}
 nav i{font-style:normal;background:var(--gold);color:#fff;border-radius:10px;padding:1px 8px;font-size:14px;margin-left:6px}
-main{max-width:920px;margin:0 auto;padding:26px 16px 80px}
-.day{font-weight:600;margin:24px 0 8px}.day:first-child{margin-top:0}
+main{padding:18px 20px 70px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.bar h2{margin:0 12px 0 0}.bar .sp{flex:1}
+.fl{min-height:34px;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:none;font-size:14px;font-weight:600;color:var(--soft)}.fl[aria-pressed=true]{background:#fff;color:var(--ink);border-color:var(--gold)}
+.tb{background:#fff;border:1px solid var(--line);font-size:14px;line-height:1.4}
+.tb th{background:#ebe4d7;font-size:13px;padding:8px 12px;white-space:nowrap;border-bottom:1px solid var(--line)}
+.tb td{padding:7px 12px;border-bottom:1px solid #ece5d9;vertical-align:middle}.tb tbody tr:last-child td{border-bottom:0}.tb tbody tr:hover{background:#fbf8f2}
+.tb .n{white-space:nowrap}.tb .w9{width:99%;min-width:180px;max-width:0;overflow-wrap:anywhere;white-space:pre-wrap}.tb .nt{display:block;color:var(--soft)}
+.tb a{color:var(--gold);font-weight:600}.tb .ep a+a{margin-left:16px}.tb .st{margin:0;font-size:14px}.tb .off{color:var(--soft)}
+.tb .ac{display:flex;gap:5px;justify-content:flex-end}.tb .b{min-height:32px;padding:3px 10px;font-size:13.5px;white-space:nowrap}
 .c{background:var(--card);border-radius:10px;padding:16px 18px;margin-bottom:10px}
 .c .t{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:baseline}
 .c .t b{font-size:19px;font-family:Serif4,serif;font-weight:600}
@@ -46,11 +53,18 @@ main{max-width:920px;margin:0 auto;padding:26px 16px 80px}
 .hrs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.hrs button{min-height:44px;min-width:72px;border:1px solid var(--line);border-radius:6px;background:#fff}
 .hrs [aria-pressed=true]{background:var(--dark);color:#fff}
 table{border-collapse:collapse;width:100%}td,th{padding:5px 8px 5px 0;text-align:left;font-weight:400}th{font-weight:600}td input{min-width:104px}
-.tw{overflow-x:auto}.chk{display:flex;gap:10px;align-items:center;margin-top:16px}
+.tw{overflow-x:auto}.f table{max-width:420px}.wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 34px}.chk{display:flex;gap:10px;align-items:center;margin-top:16px}
 #login{max-width:400px;margin:12vh auto;padding:30px;background:#fff;border-radius:12px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:13px 20px;border-radius:8px;max-width:calc(100% - 32px);z-index:9}
 dialog{margin:auto;max-height:calc(100dvh - 24px);border:0;border-radius:12px;padding:24px;width:min(520px,calc(100% - 24px));color:inherit}dialog::backdrop{background:rgba(20,16,11,.55)}
 .e{color:var(--soft)}
+@media(max-width:1640px){.tb .ep a{display:block}.tb .ep a+a{margin-left:0}.tb th,.tb td{padding-left:8px;padding-right:8px}.tb .w9{min-width:150px}.tb .ac{display:grid;grid-template-columns:auto auto;justify-content:end}}
+@media(max-width:1000px){
+  main{padding:14px 12px 70px}.tb,.tb tbody{display:block;border:0;background:none}.tb thead{display:none}
+  .tb tr{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+  .tb td{display:block;padding:0;border:0}.tb td:empty{display:none}.tb .w9{width:100%;max-width:none}.tb td.la{width:100%;margin-top:8px}.tb .ac{display:flex;justify-content:flex-start;flex-wrap:wrap}
+  .tb .b,.fl{min-height:44px;padding:6px 12px}.tb .n a{display:inline-flex;align-items:center;min-height:44px}
+}
 @media(max-width:560px){td input{min-width:0;padding:9px 6px}td input::-webkit-calendar-picker-indicator{display:none}header h1{font-size:17px}}
 </style>
 </head>
@@ -107,9 +121,8 @@ dialog{margin:auto;max-height:calc(100dvh - 24px);border:0;border-radius:12px;pa
     if (D.ypoloipo_email <= 15) v.appendChild(h('p', { cls: 'c' }, 'Απομένουν ' + D.ypoloipo_email + ' email για σήμερα. Οι πελάτες ίσως δεν ειδοποιηθούν αυτόματα.'));
     ({ aitimata: vA, rantevou: vR, minimata: vM, xronos: vX, rythmiseis: vS })[tab](v);
   }
-  function byDay(v, l) { var d = ''; l.forEach(function (r) { if (r.imerominia !== d) { d = r.imerominia; v.appendChild(h('p', { cls: 'day' }, (d === D.simera ? 'Σήμερα, ' : '') + Rantevou.date(d))); } v.appendChild(card(r)); }); }
-  function card(r) {
-    var past = r.imerominia < D.simera, live = /^(Αίτημα|Επιβεβαιωμένο)$/.test(r.katastasi), a = h('div', { cls: 'a' });
+  function row(r) {
+    var past = r.imerominia < D.simera, live = /^(Αίτημα|Επιβεβαιωμένο)$/.test(r.katastasi), a = h('div', { cls: 'ac' });
     if (r.katastasi === 'Αίτημα' && !past) a.appendChild(btn('Επιβεβαίωση', 'k', function (b) { act(b, 'katastasi', { id: r.id, k: 'Επιβεβαιωμένο' }, 'Επιβεβαιώθηκε.'); }));
     if (live && !past) a.appendChild(btn('Άλλη ώρα', '', function () { slot('Άλλη ώρα για ' + r.onoma, r.topos, r.id, function (b, x) { act(b, 'metakinisi', { id: r.id, imerominia: x.imerominia, ora: x.ora }, 'Μεταφέρθηκε και επιβεβαιώθηκε.'); }); }));
     if (r.katastasi === 'Αίτημα') a.appendChild(btn('Απόρριψη', 'r', function () { ask('Να απορριφθεί το αίτημα; ' + (r.email ? 'Θα σταλεί email στον πελάτη.' : ''), 'Απόρριψη', function (b) { act(b, 'katastasi', { id: r.id, k: 'Απορρίφθηκε' }, 'Απορρίφθηκε.'); }); }));
@@ -117,15 +130,27 @@ dialog{margin:auto;max-height:calc(100dvh - 24px);border:0;border-radius:12px;pa
     if (r.katastasi === 'Επιβεβαιωμένο' && !past) a.appendChild(btn('Ακύρωση', 'r', function () { ask('Να ακυρωθεί το ραντεβού; ' + (r.email ? 'Θα σταλεί email στον πελάτη.' : ''), 'Ακύρωση ραντεβού', function (b) { act(b, 'katastasi', { id: r.id, k: 'Ακυρώθηκε' }, 'Ακυρώθηκε.'); }); }));
     a.appendChild(btn('Σημείωση', '', function () { var t = h('textarea', { rows: 4, value: r.simeiosi, maxLength: 500 }); modal('Σημείωση (τη βλέπετε μόνο εσείς)', [t], 'Αποθήκευση', function (b) { act(b, 'simeiosi', { id: r.id, s: t.value }, 'Αποθηκεύτηκε.'); }); }));
     if (!live) a.appendChild(btn('Διαγραφή', 'r', function () { ask('Οριστική διαγραφή των στοιχείων; Δεν αναιρείται.', 'Διαγραφή', function (b) { act(b, 'diagrafi', { id: r.id }, 'Διαγράφηκε.'); }); }));
-    return h('article', { cls: 'c' }, h('div', { cls: 't' }, h('b', {}, r.ora), h('strong', {}, r.onoma), h('span', {}, D.topoi[r.topos].el + ', ' + r.lepta + '′'), h('span', { cls: 'st ' + (r.katastasi === 'Αίτημα' ? 'w' : r.katastasi === 'Επιβεβαιωμένο' || r.katastasi === 'Έγινε' ? 'o' : 'x') }, r.katastasi)),
-      h('p', {}, r.kinito ? h('a', { href: 'tel:' + r.kinito }, r.kinito) : '', r.email ? '  ·  ' : '', r.email ? h('a', { href: 'mailto:' + r.email }, r.email) : ''), r.minima ? h('p', { cls: 's' }, r.minima) : null, r.simeiosi ? h('p', { cls: 's' }, 'Σημείωση: ' + r.simeiosi) : null, a);
+    var c = r.katastasi === 'Αίτημα' ? 'w' : r.katastasi === 'Επιβεβαιωμένο' || r.katastasi === 'Έγινε' ? 'o' : 'x';
+    return h('tr', live ? {} : { cls: 'off' }, h('td', { cls: 'n' }, r.imerominia === D.simera ? 'Σήμερα' : Rantevou.date(r.imerominia)), h('td', { cls: 'n' }, h('strong', {}, r.ora)), h('td', { cls: 'n' }, h('strong', {}, r.onoma)),
+      epi(r), h('td', { cls: 'n' }, D.topoi[r.topos].el + ', ' + r.lepta + '′'),
+      h('td', { cls: 'w9' }, r.minima || null, r.simeiosi ? h('span', { cls: 'nt' }, 'Σημείωση: ' + r.simeiosi) : null), h('td', { cls: 'n' }, h('span', { cls: 'st ' + c }, r.katastasi)), h('td', { cls: 'la' }, a));
   }
-  function vA(v) { v.appendChild(h('h2', {}, 'Αιτήματα που περιμένουν')); var l = aitimata(); if (!l.length) v.appendChild(h('p', { cls: 'e' }, 'Κανένα αίτημα.')); byDay(v, l); }
+  function epi(r) { return h('td', { cls: 'n ep' }, r.kinito ? h('a', { href: 'tel:' + r.kinito }, r.kinito) : null, r.email ? h('a', { href: 'mailto:' + r.email }, r.email) : null); }
+  function table(v, heads, rows) { v.appendChild(h('div', { cls: 'tw' }, h('table', { cls: 'tb' }, h('thead', {}, h('tr', {}, heads.map(function (t) { return h('th', { scope: 'col' }, t); }))), h('tbody', {}, rows)))); }
+  var HR = ['Ημέρα', 'Ώρα', 'Όνομα', 'Επικοινωνία', 'Πού', 'Μήνυμα', 'Κατάσταση', ''];
+  /* Αιτήματα: όλα μαζί, και όσα απορρίφθηκαν ή ακυρώθηκαν. Πρώτα όσα περιμένουν, μετά τα πιο πρόσφατα */
+  var FL = [['Όλα', /./], ['Περιμένουν', /^Αίτημα$/], ['Επιβεβαιωμένα', /^(Επιβεβαιωμένο|Έγινε|Δεν ήρθε)$/], ['Απορρίφθηκαν ή ακυρώθηκαν', /^(Απορρίφθηκε|Ακυρώθηκε)$/]], fl = 0;
+  function vA(v) {
+    var ola = D.rantevou.slice().reverse(), cnt = function (f) { return ola.filter(function (r) { return f[1].test(r.katastasi); }); };
+    v.appendChild(h('div', { cls: 'bar' }, h('h2', {}, 'Αιτήματα'), FL.map(function (f, i) { return h('button', { type: 'button', cls: 'fl', 'aria-pressed': String(fl === i), on: ['click', function () { fl = i; draw(); }] }, f[0] + ' (' + cnt(f).length + ')'); })));
+    var l = cnt(FL[fl]), w = aitimata().filter(function (r) { return l.indexOf(r) >= 0; }); l = w.concat(l.filter(function (r) { return r.katastasi !== 'Αίτημα'; }));
+    if (l.length) table(v, HR, l.map(row)); else v.appendChild(h('p', { cls: 'e' }, 'Κανένα αίτημα.'));
+  }
   var palia = false;
   function vR(v) {
-    v.appendChild(h('div', { style: 'display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px' }, h('h2', { style: 'margin:0;flex:1' }, palia ? 'Προηγούμενα και ακυρωμένα' : 'Ραντεβού'), btn(palia ? 'Επόμενα' : 'Προηγούμενα', '', function () { palia = !palia; draw(); }), btn('Νέο ραντεβού', 'k', neo)));
+    v.appendChild(h('div', { cls: 'bar' }, h('h2', {}, palia ? 'Προηγούμενα και ακυρωμένα' : 'Ραντεβού'), h('span', { cls: 'sp' }), btn(palia ? 'Επόμενα' : 'Προηγούμενα', '', function () { palia = !palia; draw(); }), btn('Νέο ραντεβού', 'k', neo)));
     var l = D.rantevou.filter(function (r) { var ep = r.imerominia >= D.simera && /^(Αίτημα|Επιβεβαιωμένο|Έγινε)$/.test(r.katastasi); return palia ? !ep : ep; }); if (palia) l = l.slice().reverse();
-    if (!l.length) v.appendChild(h('p', { cls: 'e' }, 'Δεν υπάρχουν ραντεβού.')); byDay(v, l);
+    if (l.length) table(v, HR, l.map(row)); else v.appendChild(h('p', { cls: 'e' }, 'Δεν υπάρχουν ραντεβού.'));
   }
   function modal(title, body, ok, fn) { var d = $('dlg'); d.textContent = ''; var b = btn(ok, 'k', fn); d.appendChild(h('h2', {}, title)); body.forEach(function (x) { d.appendChild(x); }); d.appendChild(h('div', { cls: 'c a', style: 'display:flex;gap:8px;padding:18px 0 0;margin:0' }, b, btn('Πίσω', '', function () { d.close(); }))); if (!d.open) d.showModal(); return b; }
   function ask(q, ok, fn) { modal(q, [], ok, fn); }
@@ -140,7 +165,8 @@ dialog{margin:auto;max-height:calc(100dvh - 24px);border:0;border-radius:12px;pa
   }
   function slot(title, topos, id, fn) { var x = null, b; var s = slotPick(function () { return topos; }, id, function (v) { x = v; if (b) b.disabled = !v; }); b = modal(title, [s.el], 'Αποθήκευση', function (k) { fn(k, x); }); b.disabled = true; }
   function field(l, at) { var i = h('input', at); return { i: i, el: h('label', { style: 'margin-top:12px' }, l, i) }; }
-  function topoiSel(on) { return h('select', { on: ['change', on] }, Object.keys(D.topoi).map(function (k) { return h('option', { value: k }, D.topoi[k].el); })); }
+  function seira() { return ['thessaloniki', 'athina', 'tilefono'].filter(function (k) { return D.topoi[k]; }); }
+  function topoiSel(on) { return h('select', { on: ['change', on] }, seira().map(function (k) { return h('option', { value: k }, D.topoi[k].el); })); }
   function neo() {
     var x = null, b, s, sel = topoiSel(function () { s.go(); }), on = field('Ονοματεπώνυμο', {}), ti = field('Τηλέφωνο', { type: 'tel' }), em = field('Email (προαιρετικό, για επιβεβαίωση)', { type: 'email' });
     s = slotPick(function () { return sel.value; }, '', function (v) { x = v; if (b) b.disabled = !v; });
@@ -148,10 +174,10 @@ dialog{margin:auto;max-height:calc(100dvh - 24px);border:0;border-radius:12px;pa
   }
   function vM(v) {
     v.appendChild(h('h2', {}, 'Μηνύματα από τη φόρμα')); if (!D.minimata.length) v.appendChild(h('p', { cls: 'e' }, 'Κανένα μήνυμα.'));
-    D.minimata.forEach(function (m) { var neo_ = m.katastasi === 'νέο';
-      v.appendChild(h('article', { cls: 'c' }, h('div', { cls: 't' }, h('strong', {}, m.onoma), h('span', { cls: 'e' }, new Date(m.xronos).toLocaleString('el-GR', { dateStyle: 'medium', timeStyle: 'short' })), h('span', { cls: 'st ' + (neo_ ? 'w' : 'o') }, neo_ ? 'Νέο' : 'Απαντήθηκε')), h('p', { cls: 's', style: 'color:inherit' }, m.minima),
-        h('p', { style: 'margin-top:8px' }, h('a', { href: 'mailto:' + m.email }, m.email), m.kinito ? '  ·  ' : '', m.kinito ? h('a', { href: 'tel:' + m.kinito }, m.kinito) : ''),
-        h('div', { cls: 'a' }, btn(neo_ ? 'Απαντήθηκε' : 'Σήμανση ως νέο', '', function (b) { act(b, 'minima', { id: m.id, k: neo_ ? 'απαντήθηκε' : 'νέο' }); }), btn('Διαγραφή', 'r', function () { ask('Οριστική διαγραφή του μηνύματος; Δεν αναιρείται.', 'Διαγραφή', function (b) { act(b, 'diagrafi', { ti: 'minima', id: m.id }, 'Διαγράφηκε.'); }); })))); });
+    if (D.minimata.length) table(v, ['Ημερομηνία', 'Όνομα', 'Επικοινωνία', 'Μήνυμα', 'Κατάσταση', ''], D.minimata.map(function (m) { var neo_ = m.katastasi === 'νέο';
+      return h('tr', {}, h('td', { cls: 'n' }, new Date(m.xronos).toLocaleString('el-GR', { dateStyle: 'short', timeStyle: 'short' })), h('td', { cls: 'n' }, h('strong', {}, m.onoma)), epi(m),
+        h('td', { cls: 'w9' }, m.minima), h('td', { cls: 'n' }, h('span', { cls: 'st ' + (neo_ ? 'w' : 'o') }, neo_ ? 'Νέο' : 'Απαντήθηκε')),
+        h('td', { cls: 'la' }, h('div', { cls: 'ac' }, btn(neo_ ? 'Απαντήθηκε' : 'Σήμανση ως νέο', '', function (b) { act(b, 'minima', { id: m.id, k: neo_ ? 'απαντήθηκε' : 'νέο' }); }), btn('Διαγραφή', 'r', function () { ask('Οριστική διαγραφή του μηνύματος; Δεν αναιρείται.', 'Διαγραφή', function (b) { act(b, 'diagrafi', { ti: 'minima', id: m.id }, 'Διαγράφηκε.'); }); })))); }));
   }
   function vX(v) {
     var a = field('Από ημέρα', { type: 'date', min: D.simera }), e = field('Έως και (προαιρετικό)', { type: 'date', min: D.simera }), p = field('Από ώρα (κενό = όλη μέρα)', { type: 'time', step: 900 }), q = field('Έως ώρα', { type: 'time', step: 900 }), l = field('Λόγος (προαιρετικό)', {});
@@ -161,13 +187,14 @@ dialog{margin:auto;max-height:calc(100dvh - 24px);border:0;border-radius:12px;pa
     D.kleisimata.forEach(function (k) { v.appendChild(h('article', { cls: 'c t', style: 'display:flex;gap:12px;align-items:center;flex-wrap:wrap' }, h('strong', { style: 'flex:1' }, Rantevou.date(k.imerominia)), h('span', {}, k.apo === '00:00' && k.eos === '24:00' ? 'Όλη μέρα' : k.apo + '–' + k.eos), h('span', { cls: 'e' }, k.logos), btn('Άνοιγμα', '', function (b) { act(b, 'anoigma', { id: k.id }, 'Άνοιξε.'); }))); });
   }
   function vS(v) {
-    var R = D.rythmiseis, N = ['', 'Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο', 'Κυριακή'], OR = {}, DI = {}, T = Object.keys(D.topoi);
+    var R = D.rythmiseis, N = ['', 'Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο', 'Κυριακή'], OR = {}, DI = {}, T = seira(), wk = h('div', { cls: 'wk' });
     v.appendChild(h('h2', {}, 'Ρυθμίσεις'));
     var f = h('div', { cls: 'f' }); v.appendChild(f);
     f.appendChild(h('p', { cls: 'e' }, 'Αφήστε κενές τις ώρες όπου δεν δέχεστε. Ημέρα με ραντεβού στη μία πόλη δεν δίνει ώρες στην άλλη.'));
-    T.forEach(function (t) { OR[t] = {}; f.appendChild(h('h3', {}, D.topoi[t].el)); DI[t] = field('Διάρκεια (λεπτά)', { type: 'number', min: 10, max: 240, step: 5, value: R.diarkeia[t] }); DI[t].el.style.maxWidth = '200px';
-      f.appendChild(h('div', { cls: 'tw' }, h('table', {}, h('tbody', {}, [1, 2, 3, 4, 5, 6, 7].map(function (d) { var z = (R.orario[t] || {})[d] || ['', '']; OR[t][d] = z.map(function (x, i) { return h('input', { type: 'time', step: 900, value: x, 'aria-label': D.topoi[t].el + ', ' + N[d] + (i ? ', έως' : ', από') }); }); return h('tr', {}, h('th', { scope: 'row' }, N[d]), h('td', {}, OR[t][d][0]), h('td', {}, OR[t][d][1])); })))));
-      f.appendChild(DI[t].el); });
+    f.appendChild(wk);
+    T.forEach(function (t) { var bx = h('div', {}); wk.appendChild(bx); OR[t] = {}; bx.appendChild(h('h3', {}, D.topoi[t].el)); DI[t] = field('Διάρκεια (λεπτά)', { type: 'number', min: 10, max: 240, step: 5, value: R.diarkeia[t] }); DI[t].el.style.maxWidth = '200px';
+      bx.appendChild(h('div', { cls: 'tw' }, h('table', {}, h('tbody', {}, [1, 2, 3, 4, 5, 6, 7].map(function (d) { var z = (R.orario[t] || {})[d] || ['', '']; OR[t][d] = z.map(function (x, i) { return h('input', { type: 'time', step: 900, value: x, 'aria-label': D.topoi[t].el + ', ' + N[d] + (i ? ', έως' : ', από') }); }); return h('tr', {}, h('th', { scope: 'row' }, N[d]), h('td', {}, OR[t][d][0]), h('td', {}, OR[t][d][1])); })))));
+      bx.appendChild(DI[t].el); });
     f.appendChild(h('h3', {}, 'Κανόνες'));
     var n = { proeidopoiisi_ores: field('Νωρίτερο online ραντεβού (ώρες από τώρα)', { type: 'number', min: 0, max: 168 }), orizontas_imeres: field('Πόσες ημέρες μπροστά', { type: 'number', min: 7, max: 180 }), allagi_ores: field('Αλλαγή/ακύρωση από πελάτη έως (ώρες πριν)', { type: 'number', min: 0, max: 168 }) };
     Object.keys(n).forEach(function (k) { n[k].i.value = R[k]; }); f.appendChild(h('div', { cls: 'g' }, Object.keys(n).map(function (k) { return n[k].el; })));

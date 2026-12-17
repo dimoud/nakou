@@ -217,19 +217,15 @@ html:not(.js) .net-dots{display:none}
 .net-dots button::before{content:'';width:10px;height:10px;border-radius:50%;border:1px solid var(--gold);transition:background .3s}
 .net-dots button[aria-current="true"]::before{background:var(--gold)}
 .net-case{background:var(--panel);border-radius:12px;padding:clamp(24px,3.2vw,42px);display:flex;flex-direction:column}
-.net-eg{font-size:14px;color:var(--gold);margin-bottom:8px}
 .net-title{font-size:var(--t-h3);color:var(--ivory);line-height:1.2;margin-bottom:26px}
 /* η χρυσή γραμμή κατεβαίνει από τα σκέλη και καταλήγει στην υπεύθυνη */
 .net-parts{position:relative;flex:1;padding-left:30px;display:flex;flex-direction:column;gap:20px;padding-bottom:26px}
 .net-parts::before{content:'';position:absolute;left:5px;top:12px;bottom:0;width:1px;background:var(--gold);transform-origin:top}
 .net-part{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:6px 18px;flex-wrap:wrap}
-.net-part::before{content:'';position:absolute;left:-30px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--panel);border:1px solid var(--gold)}
-.net-part.own::before{background:var(--gold)}
+.net-part::before{content:'';position:absolute;left:-30px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--gold)}
 .net-what{font-size:18px;color:var(--ivory)}
-.net-who{font-size:16px;color:#C9BFB1}
-.net-part.own .net-who{color:var(--gold-lt)}
-.net-lead{border-top:1px solid var(--gold);padding-top:18px;font-size:16px;font-weight:600;color:var(--gold-lt);line-height:1.45}
-.net-note{text-align:center;margin-top:clamp(30px,4vw,48px);font-size:18px;color:var(--cream)}
+.net-lead{border-top:1px solid var(--gold);padding-top:20px;font-family:var(--serif);font-size:21px;font-weight:500;color:var(--gold-lt);line-height:1.4}
+.net-note{text-align:center;max-width:680px;margin:clamp(30px,4vw,48px) auto 0;font-size:17px;color:var(--cream)}
 html.js .net-parts::before{transform:scaleY(0);transition:transform 1.6s var(--ease) .35s}
 html.js .net-case.on .net-parts::before{transform:none}
 

@@ -39,7 +39,7 @@
     put('nav.close', 'Κλείσιμο μενού', 'Close menu');
     put('nav.about', 'Προφίλ', 'Profile');
     put('nav.services', 'Υπηρεσίες', 'Services');
-    put('nav.network', 'Συνεργάτες', 'Associates');
+    put('nav.network', 'Προσέγγιση', 'Approach');
     put('nav.reviews', 'Κριτικές', 'Reviews');
     put('nav.contact', 'Επικοινωνία', 'Contact');
     put('brand.name', P.displayNameEl, P.displayNameEn);
@@ -71,13 +71,12 @@
     });
 
     var N = C.network;
-    put('net.label', 'Συνεργάτες', 'Associates');
-    pair('net.heading', N, 'heading'); pair('net.text', N, 'text'); pair('net.lead', N, 'lead'); pair('net.note', N, 'note');
-    put('net.eg', 'Παράδειγμα', 'Example');
+    put('net.label', 'Η προσέγγισή μας', 'Our approach');
+    pair('net.heading', N, 'heading'); pair('net.text', N, 'text'); pair('net.note', N, 'note');
     put('mcb.label', 'Γρήγορη επικοινωνία', 'Quick contact');
     N.cases.forEach(function (c, i) {
-        pair('c' + (i + 1) + '.title', c, 'title');
-        c.parts.forEach(function (p, j) { pair('c' + (i + 1) + '.w' + (j + 1), p, 'what'); pair('c' + (i + 1) + '.o' + (j + 1), p, 'who'); });
+        pair('c' + (i + 1) + '.title', c, 'title'); pair('c' + (i + 1) + '.gain', c, 'gain');
+        c.parts.forEach(function (p, j) { pair('c' + (i + 1) + '.w' + (j + 1), p, 'what'); });
     });
 
     put('journey.label', 'Η πορεία', 'The process');
@@ -225,14 +224,14 @@
             }).join('');
         }
 
-        // Συνεργάτες: κάθε υπόθεση χωρίζεται σε σκέλη που καταλήγουν στην ίδια υπεύθυνη
+        // Προσέγγιση: τι εξετάζουμε σε κάθε υπόθεση και τι κερδίζει ο πελάτης
         if ((el = $('netCases'))) {
             el.innerHTML = N.cases.map(function (c, i) {
                 var n = i + 1;
-                return '<article class="net-case">' + t('p', 'net.eg', 'net-eg') + t('h3', 'c' + n + '.title', 'net-title') +
+                return '<article class="net-case">' + t('h3', 'c' + n + '.title', 'net-title') +
                     '<ul class="net-parts">' + c.parts.map(function (p, j) {
-                        return '<li class="net-part' + (p.own ? ' own' : '') + '">' + t('span', 'c' + n + '.w' + (j + 1), 'net-what') + t('span', 'c' + n + '.o' + (j + 1), 'net-who') + '</li>';
-                    }).join('') + '</ul>' + t('p', 'net.lead', 'net-lead') + '</article>';
+                        return '<li class="net-part">' + t('span', 'c' + n + '.w' + (j + 1), 'net-what') + '</li>';
+                    }).join('') + '</ul>' + t('p', 'c' + n + '.gain', 'net-lead') + '</article>';
             }).join('');
         }
 
