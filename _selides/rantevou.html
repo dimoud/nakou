@@ -43,7 +43,7 @@ body{min-height:100vh;display:flex;flex-direction:column;padding-bottom:0}
   function clear() { $('act').textContent = ''; $('pick').hidden = true; }
   function show(note) {
     clear(); $('m').textContent = note || ''; var dl = $('dl'); dl.hidden = false; dl.textContent = '';
-    [[X.day, Rantevou.date(rv.imerominia)], [X.time, rv.ora], [X.place, X.P[rv.topos]], [X.st, X.S[rv.katastasi] || rv.katastasi]].forEach(function (r) { ['dt', 'dd'].forEach(function (t, i) { var e = document.createElement(t); e.textContent = r[i]; dl.appendChild(e); }); });
+    [[X.day, Rantevou.date(rv.imerominia)], [X.time, rv.ora], [X.place, X.P[rv.topos] + (rv.dieythinsi ? ', ' + rv.dieythinsi : '')], [X.st, X.S[rv.katastasi] || rv.katastasi]].forEach(function (r) { ['dt', 'dd'].forEach(function (t, i) { var e = document.createElement(t); e.textContent = r[i]; dl.appendChild(e); }); });
     if (rv.allazei) { btn(X.ch, true, change); btn(X.ca, false, cancel); } else if (/Αίτημα|Επιβεβαιωμένο/.test(rv.katastasi)) tel(X.late);
   }
   function load(note) {
