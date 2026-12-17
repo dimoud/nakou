@@ -70,7 +70,7 @@
             <button class="nav-close" type="button" aria-label="Κλείσιμο μενού" data-i18n-aria-label="nav.close"><span aria-hidden="true">&times;</span></button>
             <a href="#about"    data-i18n="nav.about"></a>
             <a href="#services" data-i18n="nav.services"></a>
-            <a href="#efka"     data-i18n="nav.efka"></a>
+            <a href="#network"  data-i18n="nav.network"></a>
             <a href="#reviews"  data-i18n="nav.reviews"></a>
             <a href="#contact"  class="nav-cta" data-i18n="nav.contact"></a>
         </div>
@@ -105,7 +105,7 @@
             <div class="hero-rule" aria-hidden="true"></div>
             <p class="hero-tag" data-i18n="hero.tagline"></p>
             <div class="hero-cta-row">
-                <a class="btn btn-gold" href="#contact" data-i18n="hero.cta1"></a>
+                <a class="btn btn-gold" href="#forma" data-appt data-i18n="hero.cta1"></a>
                 <a class="btn btn-ghost" href="#services" data-i18n="hero.cta2"></a>
             </div>
         </div>
@@ -148,6 +148,19 @@
         </div>
     </section>
 
+    <!-- ===== ΣΥΝΕΡΓΑΤΕΣ ===== -->
+    <section class="section network" id="network">
+        <div class="wrap">
+            <div class="net-head">
+                <p class="label" data-reveal data-i18n="net.label"></p>
+                <h2 class="display on-dark" data-reveal data-i18n="net.heading"></h2>
+                <p class="net-text" data-reveal data-i18n="net.text"></p>
+            </div>
+            <div class="net-cases" id="netCases"></div>
+            <p class="net-note" data-reveal data-i18n="net.note"></p>
+        </div>
+    </section>
+
     <!-- ===== ΠΩΣ ΔΟΥΛΕΥΟΥΜΕ ===== -->
     <section class="section journey" id="journey">
         <div class="wrap journey-grid">
@@ -163,17 +176,6 @@
         </div>
     </section>
 
-    <!-- ===== e-ΕΦΚΑ ===== -->
-    <section class="section efka" id="efka">
-        <div class="efka-glow" aria-hidden="true"></div>
-        <div class="wrap efka-inner">
-            <span class="efka-badge" data-reveal data-i18n="efka.badge"></span>
-            <h2 class="efka-title" data-reveal data-i18n="efka.heading"></h2>
-            <p class="efka-desc" data-reveal data-i18n="efka.text"></p>
-            <a class="btn btn-gold" id="efkaLink" href="#" target="_blank" rel="noopener" data-reveal><span data-i18n="efka.cta"></span> <span class="arr" aria-hidden="true">→</span></a>
-        </div>
-    </section>
-
     <!-- ===== ΚΡΙΤΙΚΕΣ ===== -->
     <section class="section reviews" id="reviews">
         <div class="wrap reviews-head">
@@ -181,10 +183,10 @@
                 <p class="label" data-reveal data-i18n="reviews.label"></p>
                 <h2 class="display" data-reveal data-i18n="reviews.heading"></h2>
             </div>
-            <a class="g-badge" id="gBadge" href="#reviews" target="_blank" rel="noopener" data-reveal>
+            <div class="g-badge" data-reveal>
                 <span class="g-logo" aria-hidden="true">G</span>
                 <span><span class="g-stars"><span aria-hidden="true">★★★★★</span> <b>5.0</b></span><span class="g-sub" data-i18n="reviews.sub"></span></span>
-            </a>
+            </div>
         </div>
         <div class="rev-rows" id="reviewRows"></div>
     </section>
@@ -214,12 +216,36 @@
                 <div class="contact-info" id="contactInfo" data-reveal><!-- site-init.js --></div>
 
                 <div class="contact-form-wrap" data-reveal>
-                    <div class="form-card">
+                    <div class="form-card" id="forma">
                         <h3 class="form-card-title" data-i18n="form.title"></h3>
                         <form id="clientContactForm" novalidate>
                             <input type="hidden" name="_to"  value="gnakou.law@gmail.com">
                             <input type="hidden" name="_key" value="k_cXWASfZ8hcqzNoN4pJyfGMGE">
                             <input type="text" name="_hp" value="" autocomplete="off" tabindex="-1" aria-hidden="true" class="hp">
+                            <fieldset class="seg">
+                                <legend data-i18n="form.kind"></legend>
+                                <label><input type="radio" name="kind" value="msg" checked><span data-i18n="form.kindMsg"></span></label>
+                                <label><input type="radio" name="kind" value="appt" id="f-appt"><span data-i18n="form.kindAppt"></span></label>
+                            </fieldset>
+                            <fieldset class="appt" id="apptFields" hidden disabled>
+                                <div class="field">
+                                    <label for="f-place" data-i18n="form.place"></label>
+                                    <select id="f-place" name="place" required>
+                                        <option data-i18n="city.ath"></option><option data-i18n="city.thes"></option><option data-i18n="form.byPhone"></option>
+                                    </select>
+                                </div>
+                                <div class="frow">
+                                    <div class="field">
+                                        <label for="f-date" data-i18n="form.date"></label>
+                                        <input id="f-date" name="date" type="date" required>
+                                    </div>
+                                    <div class="field">
+                                        <label for="f-time" data-i18n="form.time"></label>
+                                        <select id="f-time" name="time" required><option data-i18n="form.am"></option><option data-i18n="form.pm"></option></select>
+                                    </div>
+                                </div>
+                                <p class="appt-note" data-i18n="form.apptNote"></p>
+                            </fieldset>
                             <div class="field">
                                 <label for="f-name" data-i18n="form.name"></label>
                                 <input id="f-name" name="name" type="text" autocomplete="name" required>
@@ -230,7 +256,7 @@
                                     <input id="f-email" name="email" type="email" autocomplete="email" required>
                                 </div>
                                 <div class="field">
-                                    <label for="f-phone" data-i18n="form.phone"></label>
+                                    <label for="f-phone"><span data-i18n="form.phone"></span> <span id="telOpt" data-i18n="form.optional"></span></label>
                                     <input id="f-phone" name="phone" type="tel" autocomplete="tel">
                                 </div>
                             </div>
@@ -244,13 +270,6 @@
                         </form>
                     </div>
                 </div>
-            </div>
-            <div class="contact-map" id="contactMap" data-reveal>
-                <button type="button" class="map-load" id="mapLoad">
-                    <img class="map-emb" src="nakou-monogram-96.webp" alt="" width="64" height="39" loading="lazy">
-                    <span class="map-addr" data-i18n="contact.address"></span>
-                    <span class="btn btn-ghost" data-i18n="map.show"></span>
-                </button>
             </div>
         </div>
     </section>
@@ -301,7 +320,7 @@
     <!-- Μπάρα κινητού: κλήση με ένα πάτημα (μόνο < 861px) -->
     <div class="mcb" id="mobileCallBar">
         <a class="mcb-call" id="mcbCall" href="#contact"><span aria-hidden="true">☎</span> <span data-i18n="mcb.call"></span></a>
-        <a class="mcb-msg" href="#contact"><span aria-hidden="true">✉</span> <span data-i18n="mcb.msg"></span></a>
+        <a class="mcb-msg" href="#forma" data-appt> <span data-i18n="mcb.msg"></span></a>
     </div>
     <button type="button" class="scroll-top" id="backToTop" aria-label="Επιστροφή επάνω" data-i18n-aria-label="a11y.top">↑</button>
 

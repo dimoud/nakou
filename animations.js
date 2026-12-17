@@ -27,7 +27,7 @@
     } else {
         var io = new IntersectionObserver(function (es) {
             es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
-        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        }, { threshold: 0, rootMargin: '0px 0px 12% 0px' });
         rev.forEach(function (e) { io.observe(e); });
     }
 
@@ -149,19 +149,7 @@
         w.addEventListener('focusin', pause); w.addEventListener('focusout', go);
     });
 
-    /* 9. Χάρτης μόνο με πάτημα: χωρίς cookies της Google και χωρίς βάρος στη φόρτωση */
-    var ml = $('mapLoad'), C = window.SITE_CONFIG;
-    if (ml && C && C.contact && C.contact.mapsEmbed) {
-        ml.addEventListener('click', function () {
-            var f = document.createElement('iframe');
-            f.src = C.contact.mapsEmbed; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
-            var tt = C.translations && C.translations['map.title'];
-            f.title = tt ? tt[(root.lang || 'el').slice(0, 2)] || tt.el : 'Χάρτης';
-            ml.parentNode.replaceChild(f, ml);
-        });
-    }
-
-    /* 10. Δρομέας (μόνο με ποντίκι, όχι με μειωμένη κίνηση) */
+    /* 9. Δρομέας (μόνο με ποντίκι, όχι με μειωμένη κίνηση) */
     if (fine && !reduced) {
         var dot = document.createElement('div'), ring = document.createElement('div');
         dot.className = 'cur-dot'; ring.className = 'cur-ring';
@@ -169,7 +157,7 @@
         document.body.appendChild(dot); document.body.appendChild(ring);
         var mx = -100, my = -100, rx = -100, ry = -100;
         window.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)'; }, { passive: true });
-        window.addEventListener('mouseover', function (e) { ring.classList.toggle('big', !!e.target.closest('a,button,input,textarea')); }, { passive: true });
+        window.addEventListener('mouseover', function (e) { ring.classList.toggle('big', !!e.target.closest('a,button,input,textarea,select,label')); }, { passive: true });
         (function loop() { rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16; ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)'; requestAnimationFrame(loop); })();
     }
 })();

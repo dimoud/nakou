@@ -47,29 +47,25 @@ window.SITE_CONFIG = {
 
   contact: {
     phone: '697 473 1607', phoneTel: 'tel:+306974731607',
-    landline: '231 700 7792', landlineTel: 'tel:+302317007792',
     email: 'gnakou.law@gmail.com',
-    addressEl: 'Μαυρομιχάλη 68, Πολίχνη', addressEn: 'Mavromichali 68, Polichni',
     hoursEl: 'Δευτ – Παρ · 09:00 – 18:00', hoursEn: 'Mon – Fri · 09:00 – 18:00',
     facebook: 'https://www.facebook.com/profile.php?id=61579331237666',
-    mapsUrl: 'https://share.google/1sa4DvbyVMADLWPpc',          // το Προφίλ της στο Google (χάρτης, κριτικές)
-    googleProfile: 'https://share.google/1sa4DvbyVMADLWPpc',
-    mapsEmbed: 'https://maps.google.com/maps?q=%CE%9C%CE%B1%CF%85%CF%81%CE%BF%CE%BC%CE%B9%CF%87%CE%AC%CE%BB%CE%B7+68,+%CE%A0%CE%BF%CE%BB%CE%AF%CF%87%CE%BD%CE%B7+%CE%98%CE%B5%CF%83%CF%83%CE%B1%CE%BB%CE%BF%CE%BD%CE%AF%CE%BA%CE%B7%CF%82+565+33&output=embed&hl=el',
   },
 
   hero: {
     badgeEl: 'Δικηγορικό γραφείο\nΑθήνα · Θεσσαλονίκη',
     badgeEn: 'Law office\nAthens · Thessaloniki',
-    taglineEl: 'Εμπιστοσύνη. Γνώση. Αποτέλεσμα.',
-    taglineEn: 'Trust. Knowledge. Results.',
+    taglineEl: 'Δημόσιο δίκαιο, ακίνητα, κληρονομικά και οικογενειακά',
+    taglineEn: 'Public law, property, inheritance and family matters',
   },
 
   marquee: [
-    { el: 'Ακίνητα', en: 'Real estate' },
-    { el: 'Συμβόλαια', en: 'Contracts' },
-    { el: 'Συντάξεις e-ΕΦΚΑ', en: 'e-EFKA pensions' },
-    { el: 'Ιδιωτικά συμφωνητικά', en: 'Private agreements' },
+    { el: 'Δημόσιο δίκαιο', en: 'Public law' },
+    { el: 'Ακίνητα', en: 'Property' },
+    { el: 'Κτηματολόγιο', en: 'Land Registry' },
     { el: 'Κληρονομικά', en: 'Inheritance' },
+    { el: 'Οικογενειακά', en: 'Family law' },
+    { el: 'Συντάξεις e-ΕΦΚΑ', en: 'e-EFKA pensions' },
   ],
 
   about: {
@@ -88,20 +84,59 @@ window.SITE_CONFIG = {
     { el: 'Σαφήνεια σε κάθε βήμα.', en: 'Clarity at every step.' },
   ],
 
+  /* Οι βασικοί τομείς της (μηνύματα 17/12/2026). Το 5ο μένει από τον παλιό κατάλογο μέχρι να απαντήσει αν το κρατά. */
   services: [
-    { titleEl: 'Αγοραπωλησίες Ακινήτων', titleEn: 'Property Purchases &amp; Sales',
-      textEl: 'Πλήρης νομική υποστήριξη σε αγορά και πώληση ακινήτου: έλεγχος τίτλων ιδιοκτησίας, μεταγραφή στο Κτηματολόγιο, σύνταξη προσυμφώνου και οριστικού συμβολαίου, αντιμετώπιση βαρών και υποθηκών.',
-      textEn: 'Full legal support when buying or selling property: title checks, registration with the Land Registry (Ktimatologio), preliminary and final contracts, and clearing liens and mortgages.' },
-    { titleEl: 'Συμβόλαια', titleEn: 'Contracts',
-      textEl: 'Σύνταξη και νομικός έλεγχος συμβολαίων αγοραπωλησίας, δωρεάς, γονικής παροχής και χρησιδανείου, ώστε τα συμφέροντά σας να προστατεύονται από το πρώτο σχέδιο ως την υπογραφή.',
-      textEn: 'Drafting and legal review of sale, donation, parental gift and loan-for-use contracts, protecting your interests from the first draft to the signature.' },
-    { titleEl: 'Ιδιωτικά Συμφωνητικά', titleEn: 'Private Agreements',
-      textEl: 'Εμπορικά συμφωνητικά, μισθώσεις κατοικίας και επαγγελματικής στέγης, συμβάσεις εργασίας. Γραμμένα με σαφείς όρους, ώστε να ξέρετε τι υπογράφετε και τι σας καλύπτει.',
-      textEn: 'Commercial agreements, residential and business leases, employment contracts. Written in clear terms, so you know what you are signing and what protects you.' },
-    { titleEl: 'Συντάξεις e-ΕΦΚΑ', titleEn: 'e-EFKA Pensions',
-      textEl: 'Πιστοποιημένη εκπροσώπηση για αίτηση κύριας και επικουρικής σύνταξης στον e-ΕΦΚΑ: έλεγχος ασφαλιστικού ιστορικού, αναγνώριση χρόνων ασφάλισης και διεκπεραίωση ως την απονομή.',
-      textEn: 'Certified representation for main and supplementary pension applications with e-EFKA: insurance history review, recognition of insured periods and follow-through until the pension is awarded.' },
+    { titleEl: 'Δημόσιο Δίκαιο', titleEn: 'Public Law',
+      textEl: 'Υποθέσεις με το Δημόσιο και τους φορείς του, από την αίτηση ή την ένσταση ως το δικαστήριο.',
+      textEn: 'Cases involving the Greek State and public bodies, from the first application or objection through to court.',
+      points: [
+        { el: 'Διοικητικές υποθέσεις', en: 'Administrative cases' },
+        { el: 'Φορολογικές υποθέσεις', en: 'Tax cases' },
+        { el: 'Συντάξεις: πιστοποιημένη για τον e-ΕΦΚΑ, κύρια και επικουρική', en: 'Pensions: certified for e-EFKA, main and supplementary' },
+        { el: 'Πειθαρχικές υποθέσεις', en: 'Disciplinary cases' },
+      ] },
+    { titleEl: 'Ακίνητα και Κτηματολόγιο', titleEn: 'Property and Land Registry',
+      textEl: 'Αν θέλετε να αγοράσετε ακίνητο, αναλαμβάνουμε όλο τον έλεγχο πριν υπογράψετε: τίτλους, Κτηματολόγιο, προσημειώσεις και βάρη.',
+      textEn: 'If you are buying property, we handle every check before you sign: titles, Land Registry, mortgage notices and encumbrances.',
+      points: [
+        { el: 'Έλεγχος ακινήτου πριν από την αγορά', en: 'Property checks before purchase' },
+        { el: 'Αγοραπωλησίες, δωρεές και γονικές παροχές', en: 'Sales, donations and parental gifts' },
+        { el: 'Εγγραφή και εξάλειψη προσημειώσεων', en: 'Registering and removing mortgage notices' },
+        { el: 'Κάθε πράξη στο Κτηματολόγιο', en: 'All Land Registry procedures' },
+      ] },
+    { titleEl: 'Κληρονομικά', titleEn: 'Inheritance',
+      textEl: 'Χειρισμός της κληρονομικής υπόθεσης από την αρχή ως το τέλος. Αν στην πορεία χρειαστεί ρύθμιση οφειλών ή εξωδικαστικός, το αναλαμβάνουν συνεργάτες μας και η υπόθεση μένει σε εμάς.',
+      textEn: 'We handle the inheritance case from start to finish. If it also needs a debt arrangement or an out-of-court settlement, our associates take that part and the case stays with us.' },
+    { titleEl: 'Οικογενειακά', titleEn: 'Family Law',
+      textEl: 'Οικογενειακές υποθέσεις, όπως τα συναινετικά διαζύγια.',
+      textEn: 'Family matters, such as divorce by mutual consent.' },
+    { titleEl: 'Συμβάσεις και Ιδιωτικά Συμφωνητικά', titleEn: 'Contracts and Private Agreements',
+      textEl: 'Εμπορικά συμφωνητικά, μισθώσεις κατοικίας και επαγγελματικής στέγης, συμβάσεις εργασίας. Γραμμένα με σαφείς όρους, ώστε να ξέρετε τι υπογράφετε.',
+      textEn: 'Commercial agreements, residential and business leases, employment contracts. Written in clear terms, so you know what you are signing.' },
   ],
+
+  /* Συνεργάτες: χωρίς «κορυφαίοι/διακεκριμένοι» — άρθρο 40 §3 Κώδικα Δικηγόρων (προβολή, συγκρίσεις). */
+  network: {
+    headingEl: 'Μία υπόθεση, μία υπεύθυνη', headingEn: 'One case, one lawyer in charge',
+    textEl: 'Συνεργαζόμαστε με δικηγόρους σε όλη την Ελλάδα, τον καθένα με εμπειρία στον δικό του τομέα. Όταν η υπόθεσή σας αγγίζει και άλλο δίκαιο, αναλαμβάνουν εκείνοι το σκέλος τους. Η Γεωργία Νάκου κρατά την εποπτεία και τον συντονισμό.',
+    textEn: 'We work with lawyers across Greece, each experienced in their own field. When your case also touches another area of law, they take on that part. Georgia Nakou supervises and coordinates the whole case.',
+    leadEl: 'Εποπτεία και συντονισμός: Γεωργία Νάκου', leadEn: 'Supervision and coordination: Georgia Nakou',
+    cases: [
+      { titleEl: 'Πειθαρχική υπόθεση που έχει και ποινικό σκέλος', titleEn: 'A disciplinary case with a criminal side',
+        parts: [
+          { whatEl: 'Πειθαρχικό και διοικητικό', whatEn: 'Disciplinary and administrative', whoEl: 'Γεωργία Νάκου', whoEn: 'Georgia Nakou', own: true },
+          { whatEl: 'Ποινικό', whatEn: 'Criminal', whoEl: 'Συνεργάτης δικηγόρος', whoEn: 'Associate lawyer' },
+        ] },
+      { titleEl: 'Κληρονομιά με οφειλές', titleEn: 'An inheritance with debts',
+        parts: [
+          { whatEl: 'Κληρονομικό', whatEn: 'Inheritance', whoEl: 'Γεωργία Νάκου', whoEn: 'Georgia Nakou', own: true },
+          { whatEl: 'Ρύθμιση δανείων', whatEn: 'Loan arrangements', whoEl: 'Συνεργάτης δικηγόρος', whoEn: 'Associate lawyer' },
+          { whatEl: 'Εξωδικαστικός', whatEn: 'Out-of-court settlement', whoEl: 'Συνεργάτης δικηγόρος', whoEn: 'Associate lawyer' },
+        ] },
+    ],
+    noteEl: 'Δεν βλέπετε τον τομέα που σας αφορά; Ρωτήστε μας, θα σας πούμε ποιος μπορεί να τον αναλάβει.',
+    noteEn: 'Can’t see the area you need? Ask us and we will tell you who can take it on.',
+  },
 
   journey: {
     introEl: 'Κάθε υπόθεση είναι μια ιστορία. Βήμα βήμα, με διαφάνεια.',
@@ -120,14 +155,6 @@ window.SITE_CONFIG = {
         textEl: 'Κλείνουμε την υπόθεση και μένουμε δίπλα σας για ό,τι χρειαστεί μετά.',
         textEn: 'We close the case and stay by your side for whatever comes next.' },
     ],
-  },
-
-  efka: {
-    badgeEl: 'Πιστοποιημένη', badgeEn: 'Certified',
-    headingEl: 'Πιστοποιημένη για e-ΕΦΚΑ', headingEn: 'Certified for e-EFKA',
-    textEl: 'Εκπροσώπηση για κύριες και επικουρικές συντάξεις, από τον έλεγχο του ιστορικού ως την απονομή.',
-    textEn: 'Representation for main and supplementary pensions, from the insurance history check to the award.',
-    url: 'https://www.e-efka.gov.gr/el/yperesies-e-ephka',
   },
 
   /* Κριτικές Google (αποσπάσματα από το Προφίλ της· ανανέωση 07/10/2026 — 39 από τις 43, όσες φαίνονται χωρίς σύνδεση.

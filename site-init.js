@@ -39,7 +39,7 @@
     put('nav.close', 'Κλείσιμο μενού', 'Close menu');
     put('nav.about', 'Προφίλ', 'Profile');
     put('nav.services', 'Υπηρεσίες', 'Services');
-    put('nav.efka', 'e-ΕΦΚΑ', 'e-EFKA');
+    put('nav.network', 'Συνεργάτες', 'Associates');
     put('nav.reviews', 'Κριτικές', 'Reviews');
     put('nav.contact', 'Επικοινωνία', 'Contact');
     put('brand.name', P.displayNameEl, P.displayNameEn);
@@ -50,7 +50,7 @@
     put('hero.last', P.lastNameEl, P.lastNameEn);
     pair('hero.role', P, 'fullTitle');
     pair('hero.tagline', C.hero, 'tagline');
-    put('hero.cta1', 'Επικοινωνία', 'Get in touch');
+    put('hero.cta1', 'Ζητήστε ραντεβού', 'Request an appointment');
     put('hero.cta2', 'Υπηρεσίες', 'Services');
 
     put('about.label', 'Προφίλ', 'Profile');
@@ -67,6 +67,16 @@
     (C.services || []).forEach(function (s, i) {
         pair('s' + (i + 1) + '.title', s, 'title');
         pair('s' + (i + 1) + '.text', s, 'text');
+        (s.points || []).forEach(function (p, j) { put('s' + (i + 1) + '.p' + (j + 1), p.el, p.en); });
+    });
+
+    var N = C.network;
+    put('net.label', 'Συνεργάτες', 'Associates');
+    pair('net.heading', N, 'heading'); pair('net.text', N, 'text'); pair('net.lead', N, 'lead'); pair('net.note', N, 'note');
+    put('net.eg', 'Παράδειγμα', 'Example');
+    N.cases.forEach(function (c, i) {
+        pair('c' + (i + 1) + '.title', c, 'title');
+        c.parts.forEach(function (p, j) { pair('c' + (i + 1) + '.w' + (j + 1), p, 'what'); pair('c' + (i + 1) + '.o' + (j + 1), p, 'who'); });
     });
 
     put('journey.label', 'Η πορεία', 'The process');
@@ -76,11 +86,6 @@
         pair('j' + (i + 1) + '.title', s, 'title');
         pair('j' + (i + 1) + '.text', s, 'text');
     });
-
-    pair('efka.badge', C.efka, 'badge');
-    pair('efka.heading', C.efka, 'heading');
-    pair('efka.text', C.efka, 'text');
-    put('efka.cta', 'Μετάβαση στον e-ΕΦΚΑ', 'Go to e-EFKA');
 
     put('reviews.label', 'Κριτικές', 'Reviews');
     put('reviews.heading', 'Η εμπιστοσύνη των πελατών μας', 'The trust of our clients');
@@ -106,9 +111,6 @@
     put('contact.sub', 'Καλέστε απευθείας ή στείλτε μήνυμα. Η πρώτη συνομιλία είναι δωρεάν.', 'Call directly or send a message. The first conversation is free.');
     put('contact.direct', 'Άμεση επικοινωνία', 'Direct contact');
     put('contact.mobile', 'Κινητό', 'Mobile');
-    put('contact.landline', 'Σταθερό', 'Landline');
-    put('contact.addressLabel', 'Γραφείο', 'Office');
-    pair('contact.address', K, 'address');
     put('contact.emailLabel', 'Email', 'Email');
     put('contact.hoursLabel', 'Ώρες', 'Hours');
     pair('contact.hours', K, 'hours');
@@ -116,13 +118,22 @@
     put('contact.byAppt', 'Κατόπιν ραντεβού', 'By appointment');
     put('city.ath', 'Αθήνα', 'Athens');
     put('city.thes', 'Θεσσαλονίκη', 'Thessaloniki');
-    put('map.show', 'Εμφάνιση χάρτη', 'Show map');
-    put('map.title', P.displayNameEl + ' — τοποθεσία γραφείου', P.displayNameEn + ' — office location');
 
-    put('form.title', 'Στείλτε μήνυμα', 'Send a message');
+    put('form.title', 'Μήνυμα ή ραντεβού', 'Message or appointment');
     put('form.name', 'Ονοματεπώνυμο', 'Full name');
     put('form.email', 'Email', 'Email');
-    put('form.phone', 'Τηλέφωνο (προαιρετικό)', 'Phone (optional)');
+    put('form.phone', 'Τηλέφωνο', 'Phone');
+    put('form.optional', '(προαιρετικό)', '(optional)');
+    put('form.kind', 'Τι θα θέλατε;', 'What would you like?');
+    put('form.kindMsg', 'Να στείλω μήνυμα', 'Send a message');
+    put('form.kindAppt', 'Να ζητήσω ραντεβού', 'Request an appointment');
+    put('form.place', 'Πού', 'Where');
+    put('form.byPhone', 'Τηλεφωνικά', 'By phone');
+    put('form.date', 'Ημέρα που σας βολεύει', 'Preferred day');
+    put('form.time', 'Ώρα', 'Time');
+    put('form.am', 'Πρωί', 'Morning');
+    put('form.pm', 'Απόγευμα', 'Afternoon');
+    put('form.apptNote', 'Η ώρα κλείνει μόλις σας απαντήσουμε με email ή τηλέφωνο.', 'Your time is confirmed once we reply by email or phone.');
     put('form.message', 'Λίγα λόγια για την υπόθεσή σας', 'A few words about your case');
     put('form.submit', 'Αποστολή', 'Send');
     put('form.note', 'Απάντηση συνήθως μέσα σε μία εργάσιμη ημέρα.', 'We usually reply within one working day.');
@@ -134,7 +145,7 @@
     put('ec.like', 'Σας αρέσει ο ιστότοπος;', 'Like this site?');
     put('ec.cta', 'Φτιάχνουμε και τον δικό σας', 'Let’s build yours');
     put('mcb.call', 'Κλήση', 'Call');
-    put('mcb.msg', 'Μήνυμα', 'Message');
+    put('mcb.msg', 'Ραντεβού', 'Appointment');
 
     C.translations = T;
 
@@ -151,7 +162,6 @@
     if (!PRE) {
         var el;
         var ic = {
-            phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
             mobile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
             mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>',
             pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
@@ -163,9 +173,8 @@
         if ((el = $('heroInfo'))) {
             el.innerHTML =
                 '<a class="hic" href="' + K.phoneTel + '"><span class="hic-icon" aria-hidden="true">' + ic.mobile + '</span><span class="hic-text">' + t('span', 'contact.mobile', 'hic-label') + '<span class="hic-val">' + K.phone + '</span></span></a>' +
-                '<a class="hic" href="' + K.landlineTel + '"><span class="hic-icon" aria-hidden="true">' + ic.phone + '</span><span class="hic-text">' + t('span', 'contact.landline', 'hic-label') + '<span class="hic-val">' + K.landline + '</span></span></a>' +
                 '<a class="hic" href="mailto:' + K.email + '"><span class="hic-icon" aria-hidden="true">' + ic.mail + '</span><span class="hic-text">' + t('span', 'contact.emailLabel', 'hic-label') + '<span class="hic-val">' + K.email + '</span></span></a>' +
-                '<a class="hic" href="' + esc(K.mapsUrl) + '" target="_blank" rel="noopener"><span class="hic-icon" aria-hidden="true">' + ic.pin + '</span><span class="hic-text">' + t('span', 'contact.addressLabel', 'hic-label') + t('span', 'contact.address', 'hic-val') + '</span></a>';
+                '<div class="hic"><span class="hic-icon" aria-hidden="true">' + ic.pin + '</span><span class="hic-text">' + t('span', 'contact.byAppt', 'hic-label') + '<span class="hic-val">' + t('span', 'city.ath') + ' · ' + t('span', 'city.thes') + '</span></span></div>';
         }
 
         // Ταινία: δύο αντίγραφα για ατέρμονη κύλιση (το δεύτερο κρυφό για αναγνώστες)
@@ -208,7 +217,20 @@
                     '<span class="svc-n" aria-hidden="true">' + pad(n) + '</span>' +
                     t('span', 's' + n + '.title', 'svc-title') +
                     '<span class="svc-arrow" aria-hidden="true">+</span></button></h3>' +
-                    '<div class="svc-detail-wrap" id="svc' + n + '">' + t('p', 's' + n + '.text', 'svc-detail') + '</div></div>';
+                    '<div class="svc-detail-wrap" id="svc' + n + '"><div class="svc-detail">' + t('p', 's' + n + '.text') +
+                    (s.points ? '<ul class="svc-points">' + s.points.map(function (p, j) { return '<li>' + t('span', 's' + n + '.p' + (j + 1)) + '</li>'; }).join('') + '</ul>' : '') +
+                    '</div></div></div>';
+            }).join('');
+        }
+
+        // Συνεργάτες: κάθε υπόθεση χωρίζεται σε σκέλη που καταλήγουν στην ίδια υπεύθυνη
+        if ((el = $('netCases'))) {
+            el.innerHTML = N.cases.map(function (c, i) {
+                var n = i + 1;
+                return '<article class="net-case" data-reveal>' + t('p', 'net.eg', 'net-eg') + t('h3', 'c' + n + '.title', 'net-title') +
+                    '<ul class="net-parts">' + c.parts.map(function (p, j) {
+                        return '<li class="net-part' + (p.own ? ' own' : '') + '">' + t('span', 'c' + n + '.w' + (j + 1), 'net-what') + t('span', 'c' + n + '.o' + (j + 1), 'net-who') + '</li>';
+                    }).join('') + '</ul>' + t('p', 'net.lead', 'net-lead') + '</article>';
             }).join('');
         }
 
@@ -228,7 +250,6 @@
             }).join('') + '</div><div class="jc-bar"><span></span></div>';
         }
 
-        if ((el = $('efkaLink'))) el.href = C.efka.url;
 
         // Κριτικές: δύο σειρές που κυλούν (υπολογιστής) — στο κινητό μία, με σύρσιμο
         if ((el = $('reviewRows'))) {
@@ -281,9 +302,7 @@
             el.innerHTML =
                 '<div class="ci-block">' + t('p', 'contact.direct', 'ci-cap') +
                 ci(K.phoneTel, ic.mobile, 'contact.mobile', K.phone) +
-                ci(K.landlineTel, ic.phone, 'contact.landline', K.landline) +
                 ci('mailto:' + K.email, ic.mail, 'contact.emailLabel', K.email) +
-                ci(K.mapsUrl, ic.pin, 'contact.addressLabel', '', 'contact.address') +
                 ci('', ic.clock, 'contact.hoursLabel', '', 'contact.hours') + '</div>' +
                 '<div class="ci-block">' + t('p', 'contact.cities', 'ci-cap') + '<div class="ci-cities">' +
                 ['city.ath', 'city.thes'].map(function (c) {
@@ -295,7 +314,6 @@
         if ((el = $('footerPhone'))) { el.href = K.phoneTel; el.textContent = K.phone; }
         if ((el = $('footerEmail'))) { el.href = 'mailto:' + K.email; el.textContent = K.email; }
         if ((el = $('mcbCall'))) el.href = K.phoneTel;
-        if ((el = $('gBadge')) && K.googleProfile) el.href = K.googleProfile;
     }
 
     // ── 3. ΜΕΝΟΥ ΚΙΝΗΤΟΥ (σε ΚΑΘΕ σελίδα, και στην προαποδομένη) ──────────────

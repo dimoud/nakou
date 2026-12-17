@@ -18,11 +18,15 @@
     el: { sending: 'Αποστολή…', success: 'Το μήνυμά σας στάλθηκε. Θα επικοινωνήσουμε σύντομα.',
           error: 'Κάτι πήγε στραβά. Δοκιμάστε ξανά ή καλέστε μας.', network: 'Σφάλμα δικτύου. Ελέγξτε τη σύνδεσή σας.',
           timeout: 'Η αποστολή άργησε πολύ. Δοκιμάστε ξανά ή καλέστε μας.', invalid: 'Συμπληρώστε τα σημειωμένα πεδία.',
-          notConfigured: 'Η φόρμα δεν έχει ρυθμιστεί ακόμα.' },
+          notConfigured: 'Η φόρμα δεν έχει ρυθμιστεί ακόμα.',
+          apptSubject: 'Αίτημα ραντεβού', weekend: 'Διαλέξτε ημέρα από Δευτέρα έως Παρασκευή.',
+          apptOk: 'Λάβαμε το αίτημά σας. Θα σας απαντήσουμε για να κλείσουμε την ώρα.' },
     en: { sending: 'Sending…', success: 'Your message was sent. We will be in touch soon.',
           error: 'Something went wrong. Please try again or call us.', network: 'Network error. Check your connection.',
           timeout: 'Sending took too long. Please try again or call us.', invalid: 'Please complete the highlighted fields.',
-          notConfigured: 'The form is not configured yet.' }
+          notConfigured: 'The form is not configured yet.',
+          apptSubject: 'Appointment request', weekend: 'Please choose a day from Monday to Friday.',
+          apptOk: 'We received your request. We will reply to confirm the time.' }
   };
   function T(k) { var l = (document.documentElement.lang || 'el').slice(0, 2); return (MSG[l] || MSG.el)[k]; }
 
@@ -37,6 +41,32 @@
     var form   = document.getElementById('clientContactForm');
     var status = document.getElementById('formStatus');
     if (!form) return;
+
+    /* Αίτημα ραντεβού: ανοίγει τα πεδία πού/πότε. Φεύγει ως «Αντικείμενο» στο ίδιο Apps Script,
+       μέχρι να μπει η εφαρμογή ραντεβού (χαρακτηριστικό kratiseis). */
+    var box = document.getElementById('apptFields'), appt = document.getElementById('f-appt');
+    var day = document.getElementById('f-date'), tel = document.getElementById('f-phone'), msg = document.getElementById('f-message');
+    function isAppt() { return !!(appt && appt.checked); }
+    function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+    function sync() {
+      if (!box) return;
+      var on = isAppt();
+      box.hidden = !on; box.disabled = !on;
+      tel.required = on; msg.required = !on;
+      document.getElementById('telOpt').hidden = on;
+      if (on) { var t = new Date(); t.setDate(t.getDate() + 1); day.min = iso(t); }
+      checkDay();
+    }
+    function checkDay() {   // Σάββατο και Κυριακή κλειστά
+      var p = isAppt() && day.value ? day.value.split('-') : null, w = p ? new Date(+p[0], p[1] - 1, +p[2]).getDay() : 1;
+      day.setCustomValidity(w === 0 || w === 6 ? T('weekend') : '');
+    }
+    if (box) {
+      form.addEventListener('change', sync);
+      day.addEventListener('input', checkDay);
+      document.querySelectorAll('[data-appt]').forEach(function (a) { a.addEventListener('click', function () { appt.checked = true; sync(); }); });
+      sync();
+    }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -61,12 +91,18 @@
       fd.append('_lang', (document.documentElement.lang || 'el').slice(0, 2));   // γλώσσα του αντιγράφου προς τον πελάτη
       var sel = form.querySelector('select[name="subject"]');   // το κείμενο της επιλογής, όχι ο κωδικός (value="4")
       if (sel && sel.selectedIndex > 0) fd.set('subject', sel.options[sel.selectedIndex].text.trim());
+      var wasAppt = isAppt();
+      if (wasAppt) {
+        var d = day.value.split('-');
+        fd.set('subject', T('apptSubject') + ': ' + fd.get('place') + ', ' + d[2] + '/' + d[1] + '/' + d[0] + ', ' + fd.get('time'));
+      }
+      ['kind', 'place', 'date', 'time'].forEach(function (k) { fd.delete(k); });
       fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: fd, signal: ctrl ? ctrl.signal : undefined })
         .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
         .then(function (json) {
           if (!(json && json.result === 'success')) throw new Error((json && json.error) || 'unexpected response');
-          setStatus(status, T('success'), 'success');
-          form.reset();
+          setStatus(status, T(wasAppt ? 'apptOk' : 'success'), 'success');
+          form.reset(); sync();
           if (window.ccEvent) ccEvent('generate_lead', { form_id: 'clientContactForm' });
           done();
         })
