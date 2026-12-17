@@ -116,6 +116,7 @@
     pair('contact.hours', K, 'hours');
     put('contact.cities', 'Εξυπηρέτηση', 'Where we work');
     put('contact.byAppt', 'Κατόπιν ραντεβού', 'By appointment');
+    put('contact.book', 'Κλείστε ραντεβού', 'Book an appointment');
     put('city.ath', 'Αθήνα', 'Athens');
     put('city.thes', 'Θεσσαλονίκη', 'Thessaloniki');
 
@@ -307,7 +308,8 @@
                 '<div class="ci-block">' + t('p', 'contact.cities', 'ci-cap') + '<div class="ci-cities">' +
                 ['city.ath', 'city.thes'].map(function (c) {
                     return '<div class="ci-city"><span class="ci-city-dot" aria-hidden="true"></span><div>' + t('p', c, 'ci-city-name') + t('p', 'contact.byAppt', 'ci-city-note') + '</div></div>';
-                }).join('') + '</div></div>';
+                }).join('') +
+                '<a class="ci-city ci-book" href="#forma" data-appt><span class="ci-city-dot" aria-hidden="true"></span>' + t('span', 'contact.book', 'ci-city-name') + '<span class="ci-go" aria-hidden="true">→</span></a></div></div>';
         }
 
         if ((el = $('mcbCall'))) el.href = K.phoneTel;
