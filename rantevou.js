@@ -25,8 +25,16 @@
     return fetch(url, opt).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (j) { clearTimeout(t); return j; }, function (e) { clearTimeout(t); throw e; });
   }
-  /* μόνο για αναγνώσεις: αν η Google δεν απαντήσει σωστά, μία ακόμη προσπάθεια */
-  function twice(fn) { return fn().catch(function (e) { if (e && e.name === 'AbortError') throw e; return new Promise(function (ok) { setTimeout(ok, 900); }).then(fn); }); }
+  /* Η Google απαντά σε 1–2″, αλλά σπάνια μία κλήση κολλάει 20″ (μετρημένο 17/12/2026). Αν αργήσει ή αποτύχει, φεύγει δεύτερη ίδια
+     και κρατιέται όποια απαντήσει πρώτη. ΜΟΝΟ για αναγνώσεις και για εγγραφές που ο διακομιστής αναγνωρίζει ως ίδιες. */
+  function twice(fn, ms) {
+    return new Promise(function (ok, no) {
+      var trexoun = 0, defteri = false, t = setTimeout(xana, ms || 5000);
+      function xana() { if (defteri) return; defteri = true; clearTimeout(t); pame(); }
+      function pame() { trexoun++; fn().then(function (j) { clearTimeout(t); ok(j); }, function (e) { trexoun--; if (!defteri) setTimeout(xana, 700); else if (!trexoun) no(e); }); }
+      pame();
+    });
+  }
   function get(q) { q.k = G.kleidi; var u = G.api + '?' + Object.keys(q).map(function (k) { return k + '=' + encodeURIComponent(q[k]); }).join('&'); return twice(function () { return timed(u, {}); }); }
   /* Εγγραφές: η απάντηση έρχεται μόλις γραφτεί το ραντεβού (grigora). Email και ημερολόγιο ξεκινούν με δεύτερη κλήση που φεύγει
      ακόμη κι αν κλείσει η σελίδα (keepalive)· αν χαθεί κι αυτή, τα στέλνει ο ωριαίος χρονοδιακόπτης. */
@@ -35,7 +43,8 @@
     o = o || {}; o.f = f; o._key = G.kleidi; if (!read) o.grigora = 1;
     var send = function (x) { return { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(x), keepalive: !read }; };
     if (read) return twice(function () { return timed(G.api, send(o)); });
-    return timed(G.api, send(o)).then(function (j) { if (j.oura) fetch(G.api, send({ f: 'oura', id: j.oura, _key: G.kleidi })).catch(function () { /* ο χρονοδιακόπτης */ }); return j; });
+    var go = function () { return timed(G.api, send(o)); };
+    return (f === 'kratisi' || (f === 'p' && o.fn === 'katastasi') ? twice(go, 9000) : go()).then(function (j) { if (j.oura) fetch(G.api, send({ f: 'oura', id: j.oura, _key: G.kleidi })).catch(function () { /* ο χρονοδιακόπτης */ }); return j; });
   }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
