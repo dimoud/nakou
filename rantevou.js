@@ -28,9 +28,14 @@
   /* μόνο για αναγνώσεις: αν η Google δεν απαντήσει σωστά, μία ακόμη προσπάθεια */
   function twice(fn) { return fn().catch(function (e) { if (e && e.name === 'AbortError') throw e; return new Promise(function (ok) { setTimeout(ok, 900); }).then(fn); }); }
   function get(q) { q.k = G.kleidi; var u = G.api + '?' + Object.keys(q).map(function (k) { return k + '=' + encodeURIComponent(q[k]); }).join('&'); return twice(function () { return timed(u, {}); }); }
+  /* Εγγραφές: η απάντηση έρχεται μόλις γραφτεί το ραντεβού (grigora). Email και ημερολόγιο ξεκινούν με δεύτερη κλήση που φεύγει
+     ακόμη κι αν κλείσει η σελίδα (keepalive)· αν χαθεί κι αυτή, τα στέλνει ο ωριαίος χρονοδιακόπτης. */
   function post(f, o) {
-    o = o || {}; o.f = f; o._key = G.kleidi; var b = JSON.stringify(o), go = function () { return timed(G.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: b }); };
-    return f === 'fere' || (f === 'p' && /^(ola|wres)$/.test(o.fn)) ? twice(go) : go();
+    var read = f === 'fere' || (f === 'p' && /^(ola|wres)$/.test(o && o.fn));
+    o = o || {}; o.f = f; o._key = G.kleidi; if (!read) o.grigora = 1;
+    var send = function (x) { return { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(x), keepalive: !read }; };
+    if (read) return twice(function () { return timed(G.api, send(o)); });
+    return timed(G.api, send(o)).then(function (j) { if (j.oura) fetch(G.api, send({ f: 'oura', id: j.oura, _key: G.kleidi })).catch(function () { /* ο χρονοδιακόπτης */ }); return j; });
   }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 

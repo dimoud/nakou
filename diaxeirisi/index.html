@@ -98,23 +98,38 @@ dialog{margin:auto;max-height:calc(100dvh - 24px);border:0;border-radius:12px;pa
   /* όσο είναι ανοιχτό παράθυρο, το μήνυμα μπαίνει μέσα σε αυτό: αλλιώς μένει κρυμμένο από πίσω */
   var TO = $('toast'), tt; function toast(m) { ($('dlg').open ? $('dlg') : document.body).appendChild(TO); TO.textContent = m; TO.hidden = false; clearTimeout(tt); tt = setTimeout(function () { TO.hidden = true; }, 5000); }
   function call(fn, a, ola) { return Rantevou.post('p', { fn: fn, t: tok, a: a || {}, ola: !!ola }).then(function (j) { if (!j.ok && j.kod === 'syndesi') { keep(null); gate(); throw new Error('syndesi'); } return j; }); }
-  function act(b, fn, a, msg) {
-    if (b) b.disabled = true;
-    sira++;
-    return call(fn, a, true).then(function (j) { if (b) b.disabled = false; if (!j.ok) { toast(KOD[j.kod] || 'Κάτι πήγε στραβά. Δοκιμάστε ξανά.'); if (/^(allaxe|den_vrethike|den_ginetai)$/.test(j.kod)) { if ($('dlg').open) $('dlg').close(); toast(KOD[j.kod]); load(); } return null; } if ($('dlg').open) $('dlg').close(); if (msg) toast(typeof msg === 'function' ? msg(j) : msg); if (j.ola) { sira++; dexou(j.ola); return j; } return load().then(function () { return j; }); },
-      function (e) { if (b) b.disabled = false; if (e.message !== 'syndesi') toast('Πρόβλημα σύνδεσης. Δοκιμάστε ξανά.'); return null; });
+  /* Με «amesa» η οθόνη αλλάζει τη στιγμή του πατήματος και η Google ενημερώνεται από πίσω. Αν αρνηθεί, η εικόνα επιστρέφει όπως ήταν, με μήνυμα. */
+  var trexoun = 0, mazi = false;
+  function act(b, fn, a, msg, amesa) {
+    var prin = amesa ? JSON.stringify(D) : null, say = function (j) { if (msg) toast(typeof msg === 'function' ? msg(j) : msg); };
+    if (amesa) { amesa(); if ($('dlg').open) $('dlg').close(); draw(); say(); } else if (b) b.disabled = true;
+    sira++; mazi = trexoun > 0; trexoun++;
+    function lathos(m, xana) { if (prin && trexoun === 0) { D = JSON.parse(prin); zografise(); } if (xana && $('dlg').open) $('dlg').close(); toast(m); if (xana || prin) load(); return null; }
+    return call(fn, a, true).then(function (j) {
+      trexoun--; if (b) b.disabled = false;
+      if (!j.ok) return lathos(KOD[j.kod] || 'Κάτι πήγε στραβά. Δοκιμάστε ξανά.', /^(allaxe|den_vrethike|den_ginetai)$/.test(j.kod));
+      if (!amesa) { if ($('dlg').open) $('dlg').close(); say(j); }
+      if (trexoun) { mazi = true; return j; }                        // περιμένουν κι άλλες: η εικόνα έρχεται με την τελευταία
+      sira++; if (!j.ola || mazi) { mazi = false; return load(!!amesa).then(function () { return j; }); }
+      dexou(j.ola, !!amesa); return j;
+    }, function (e) { trexoun--; if (b) b.disabled = false; return e.message === 'syndesi' ? null : lathos('Πρόβλημα σύνδεσης. Δοκιμάστε ξανά.', false); });
   }
+  /* δεν ξαναζωγραφίζει πάνω σε φόρμα που συμπληρώνεται (Κλειστές ημέρες, Ρυθμίσεις) */
+  function zografise() { if (!/^(xronos|rythmiseis)$/.test(tab)) draw(); }
+  function rantevou_(id) { return D.rantevou.filter(function (r) { return r.id === id; })[0] || {}; }
+  function kat(b, r, k, msg) { act(b, 'katastasi', { id: r.id, k: k, otan: r.imerominia + ' ' + r.ora }, msg, function () { rantevou_(r.id).katastasi = k; }); }
+  function vgale(ti, id) { return function () { D[ti] = D[ti].filter(function (r) { return r.id !== id; }); }; }
   function gate() { D = null; $('app').hidden = true; $('login').hidden = false; $('pw').value = ''; $('em').focus(); }
   $('login').addEventListener('submit', function (e) {
     e.preventDefault(); var b = e.target.querySelector('button'); b.disabled = true; $('lm').textContent = '';
     Rantevou.post('p', { fn: 'syndesi', email: $('em').value.trim(), kodikos: $('pw').value }).then(function (j) { b.disabled = false; if (!j.ok) { $('lm').textContent = KOD[j.kod] || 'Δεν έγινε σύνδεση.'; return; } keep(j.t); load(); }, function () { b.disabled = false; $('lm').textContent = 'Πρόβλημα σύνδεσης. Δοκιμάστε ξανά.'; });
   });
   var sira = 0, pote = 0;   // παλιά απάντηση δεν σκεπάζει νεότερη
-  function dexou(j) { D = j; pote = Date.now(); $('login').hidden = true; $('app').hidden = false; draw(); }
-  function load() { var my = ++sira; return call('ola').then(function (j) { if (my !== sira) return; if (!j.ok) { toast(KOD[j.kod] || 'Τα δεδομένα δεν φορτώθηκαν.'); return; } dexou(j); }, function (e) { if (e.message !== 'syndesi') { toast('Πρόβλημα σύνδεσης. Δοκιμάστε ανανέωση.'); if (!D) gate(); } }); }
+  function dexou(j, isyxa) { D = j; pote = Date.now(); $('login').hidden = true; $('app').hidden = false; if (isyxa) zografise(); else draw(); }
+  function load(isyxa) { var my = ++sira; return call('ola').then(function (j) { if (my !== sira) return; if (!j.ok) { toast(KOD[j.kod] || 'Τα δεδομένα δεν φορτώθηκαν.'); return; } dexou(j, isyxa); }, function (e) { if (e.message !== 'syndesi') { toast('Πρόβλημα σύνδεσης. Δοκιμάστε ανανέωση.'); if (!D) gate(); } }); }
   $('ref').addEventListener('click', function (e) { var b = e.currentTarget; b.disabled = true; load().then(function () { b.disabled = false; if (Date.now() - pote < 3000) toast('Ενημερώθηκε.'); }); });
   /* νέα αιτήματα χωρίς πάτημα: όταν ξανανοίγει η καρτέλα και κάθε 3 λεπτά όσο φαίνεται. Ποτέ πάνω σε ανοιχτό παράθυρο ή φόρμα. */
-  function fresko(min) { if (D && tok && !document.hidden && !$('dlg').open && /^(aitimata|rantevou|minimata)$/.test(tab) && Date.now() - pote > min) load(); }
+  function fresko(min) { if (D && tok && !trexoun && !document.hidden && !$('dlg').open && /^(aitimata|rantevou|minimata)$/.test(tab) && Date.now() - pote > min) load(); }
   document.addEventListener('visibilitychange', function () { fresko(30000); }); setInterval(function () { fresko(180000); }, 30000);
   $('out').addEventListener('click', function () { call('aposyndesi').catch(function () {}).then(function () { keep(null); gate(); }); });
 
@@ -130,13 +145,13 @@ dialog{margin:auto;max-height:calc(100dvh - 24px);border:0;border-radius:12px;pa
   }
   function row(r) {
     var past = r.imerominia < D.simera, live = /^(Αίτημα|Επιβεβαιωμένο)$/.test(r.katastasi), a = h('div', { cls: 'ac' });
-    if (r.katastasi === 'Αίτημα' && !past) a.appendChild(btn('Επιβεβαίωση', 'k', function (b) { act(b, 'katastasi', { id: r.id, k: 'Επιβεβαιωμένο', otan: r.imerominia + ' ' + r.ora }, 'Επιβεβαιώθηκε.'); }));
+    if (r.katastasi === 'Αίτημα' && !past) a.appendChild(btn('Επιβεβαίωση', 'k', function (b) { kat(b, r, 'Επιβεβαιωμένο', 'Επιβεβαιώθηκε.'); }));
     if (live && !past) a.appendChild(btn('Άλλη ώρα', '', function () { slot('Άλλη ώρα για ' + r.onoma, r.topos, r.id, function (b, x) { act(b, 'metakinisi', { id: r.id, imerominia: x.imerominia, ora: x.ora }, 'Μεταφέρθηκε και επιβεβαιώθηκε.'); }); }));
-    if (r.katastasi === 'Αίτημα') a.appendChild(btn('Απόρριψη', 'r', function () { ask('Να απορριφθεί το αίτημα; ' + (r.email ? 'Θα σταλεί email στον πελάτη.' : ''), 'Απόρριψη', function (b) { act(b, 'katastasi', { id: r.id, k: 'Απορρίφθηκε', otan: r.imerominia + ' ' + r.ora }, 'Απορρίφθηκε.'); }); }));
-    if (r.katastasi === 'Επιβεβαιωμένο' && r.imerominia <= D.simera) ['Έγινε', 'Δεν ήρθε'].forEach(function (k) { a.appendChild(btn(k, '', function (b) { act(b, 'katastasi', { id: r.id, k: k }, 'Σημειώθηκε.'); })); });
-    if (r.katastasi === 'Επιβεβαιωμένο' && !past) a.appendChild(btn('Ακύρωση', 'r', function () { ask('Να ακυρωθεί το ραντεβού; ' + (r.email ? 'Θα σταλεί email στον πελάτη.' : ''), 'Ακύρωση ραντεβού', function (b) { act(b, 'katastasi', { id: r.id, k: 'Ακυρώθηκε', otan: r.imerominia + ' ' + r.ora }, 'Ακυρώθηκε.'); }); }));
+    if (r.katastasi === 'Αίτημα') a.appendChild(btn('Απόρριψη', 'r', function () { ask('Να απορριφθεί το αίτημα; ' + (r.email ? 'Θα σταλεί email στον πελάτη.' : ''), 'Απόρριψη', function (b) { kat(b, r, 'Απορρίφθηκε', 'Απορρίφθηκε.'); }); }));
+    if (r.katastasi === 'Επιβεβαιωμένο' && r.imerominia <= D.simera) ['Έγινε', 'Δεν ήρθε'].forEach(function (k) { a.appendChild(btn(k, '', function (b) { kat(b, r, k, 'Σημειώθηκε.'); })); });
+    if (r.katastasi === 'Επιβεβαιωμένο' && !past) a.appendChild(btn('Ακύρωση', 'r', function () { ask('Να ακυρωθεί το ραντεβού; ' + (r.email ? 'Θα σταλεί email στον πελάτη.' : ''), 'Ακύρωση ραντεβού', function (b) { kat(b, r, 'Ακυρώθηκε', 'Ακυρώθηκε.'); }); }));
     a.appendChild(btn('Σημείωση', '', function () { var t = h('textarea', { rows: 4, value: r.simeiosi, maxLength: 500 }); modal('Σημείωση (τη βλέπετε μόνο εσείς)', [t], 'Αποθήκευση', function (b) { act(b, 'simeiosi', { id: r.id, s: t.value }, 'Αποθηκεύτηκε.'); }); }));
-    if (!live) a.appendChild(btn('Διαγραφή', 'r', function () { ask('Οριστική διαγραφή των στοιχείων; Δεν αναιρείται.', 'Διαγραφή', function (b) { act(b, 'diagrafi', { id: r.id }, 'Διαγράφηκε.'); }); }));
+    if (!live) a.appendChild(btn('Διαγραφή', 'r', function () { ask('Οριστική διαγραφή των στοιχείων; Δεν αναιρείται.', 'Διαγραφή', function (b) { act(b, 'diagrafi', { id: r.id }, 'Διαγράφηκε.', vgale('rantevou', r.id)); }); }));
     var c = r.katastasi === 'Αίτημα' ? 'w' : r.katastasi === 'Επιβεβαιωμένο' || r.katastasi === 'Έγινε' ? 'o' : 'x';
     return h('tr', live ? {} : { cls: 'off' }, h('td', { cls: 'n' }, r.imerominia === D.simera ? 'Σήμερα' : Rantevou.date(r.imerominia)), h('td', { cls: 'n' }, h('strong', {}, r.ora)), h('td', { cls: 'n' }, h('strong', {}, r.onoma)),
       epi(r), h('td', { cls: 'n' }, D.topoi[r.topos].el + ', ' + r.lepta + '′'),
@@ -145,13 +160,13 @@ dialog{margin:auto;max-height:calc(100dvh - 24px);border:0;border-radius:12px;pa
   function epi(r) { return h('td', { cls: 'n ep' }, r.kinito ? h('a', { href: 'tel:' + r.kinito }, r.kinito) : null, r.email ? h('a', { href: 'mailto:' + r.email }, r.email) : null); }
   function table(v, heads, rows) { v.appendChild(h('div', { cls: 'tw' }, h('table', { cls: 'tb' }, h('thead', {}, h('tr', {}, heads.map(function (t) { return h('th', { scope: 'col' }, t); }))), h('tbody', {}, rows)))); }
   var HR = ['Ημέρα', 'Ώρα', 'Όνομα', 'Επικοινωνία', 'Πού', 'Μήνυμα', 'Κατάσταση', ''];
-  /* Αιτήματα: όλα μαζί, και όσα απορρίφθηκαν ή ακυρώθηκαν. Πρώτα όσα περιμένουν, μετά τα πιο πρόσφατα */
-  var FL = [['Όλα', /./], ['Περιμένουν', /^Αίτημα$/], ['Επιβεβαιωμένα', /^(Επιβεβαιωμένο|Έγινε|Δεν ήρθε)$/], ['Απορρίφθηκαν ή ακυρώθηκαν', /^(Απορρίφθηκε|Ακυρώθηκε)$/]], fl = 0;
+  /* Αιτήματα: ανοίγει σε όσα περιμένουν, ώστε όποιο απαντηθεί να φεύγει αμέσως. Απορριφθέντα και ακυρωμένα μένουν στη δική τους λίστα */
+  var FL = [['Περιμένουν', /^Αίτημα$/], ['Επιβεβαιωμένα', /^(Επιβεβαιωμένο|Έγινε|Δεν ήρθε)$/], ['Απορρίφθηκαν ή ακυρώθηκαν', /^(Απορρίφθηκε|Ακυρώθηκε)$/], ['Όλα', /./]], fl = 0;
   function vA(v) {
     var ola = D.rantevou.slice().reverse(), cnt = function (f) { return ola.filter(function (r) { return f[1].test(r.katastasi); }); };
     v.appendChild(h('div', { cls: 'bar' }, h('h2', {}, 'Αιτήματα'), FL.map(function (f, i) { return h('button', { type: 'button', cls: 'fl', 'aria-pressed': String(fl === i), on: ['click', function () { fl = i; draw(); }] }, f[0] + ' (' + cnt(f).length + ')'); })));
     var l = cnt(FL[fl]), w = aitimata().filter(function (r) { return l.indexOf(r) >= 0; }); l = w.concat(l.filter(function (r) { return r.katastasi !== 'Αίτημα'; }));
-    if (l.length) table(v, HR, l.map(row)); else v.appendChild(h('p', { cls: 'e' }, 'Κανένα αίτημα.'));
+    if (l.length) table(v, HR, l.map(row)); else v.appendChild(h('p', { cls: 'e' }, fl === 0 ? 'Κανένα αίτημα δεν περιμένει.' : 'Κανένα αίτημα.'));
   }
   var palia = false;
   function vR(v) {
@@ -184,7 +199,7 @@ dialog{margin:auto;max-height:calc(100dvh - 24px);border:0;border-radius:12px;pa
     if (D.minimata.length) table(v, ['Ημερομηνία', 'Όνομα', 'Επικοινωνία', 'Μήνυμα', 'Κατάσταση', ''], D.minimata.map(function (m) { var neo_ = m.katastasi === 'νέο';
       return h('tr', {}, h('td', { cls: 'n' }, new Date(m.xronos).toLocaleString('el-GR', { dateStyle: 'short', timeStyle: 'short' })), h('td', { cls: 'n' }, h('strong', {}, m.onoma)), epi(m),
         h('td', { cls: 'w9' }, m.minima), h('td', { cls: 'n' }, h('span', { cls: 'st ' + (neo_ ? 'w' : 'o') }, neo_ ? 'Νέο' : 'Απαντήθηκε')),
-        h('td', { cls: 'la' }, h('div', { cls: 'ac' }, btn(neo_ ? 'Απαντήθηκε' : 'Σήμανση ως νέο', '', function (b) { act(b, 'minima', { id: m.id, k: neo_ ? 'απαντήθηκε' : 'νέο' }); }), btn('Διαγραφή', 'r', function () { ask('Οριστική διαγραφή του μηνύματος; Δεν αναιρείται.', 'Διαγραφή', function (b) { act(b, 'diagrafi', { ti: 'minima', id: m.id }, 'Διαγράφηκε.'); }); })))); }));
+        h('td', { cls: 'la' }, h('div', { cls: 'ac' }, btn(neo_ ? 'Απαντήθηκε' : 'Σήμανση ως νέο', '', function (b) { act(b, 'minima', { id: m.id, k: neo_ ? 'απαντήθηκε' : 'νέο' }, '', function () { D.minimata.forEach(function (q) { if (q.id === m.id) q.katastasi = neo_ ? 'απαντήθηκε' : 'νέο'; }); }); }), btn('Διαγραφή', 'r', function () { ask('Οριστική διαγραφή του μηνύματος; Δεν αναιρείται.', 'Διαγραφή', function (b) { act(b, 'diagrafi', { ti: 'minima', id: m.id }, 'Διαγράφηκε.', vgale('minimata', m.id)); }); })))); }));
   }
   function vX(v) {
     var a = field('Από ημέρα', { type: 'date', min: D.simera }), e = field('Έως και (προαιρετικό)', { type: 'date', min: D.simera }), p = field('Από ώρα (κενό = όλη μέρα)', { type: 'time', step: 900 }), q = field('Έως ώρα', { type: 'time', step: 900 }), l = field('Λόγος (προαιρετικό)', {});
