@@ -7,8 +7,8 @@
  * Αλλάζεις κείμενο ΜΟΝΟ εδώ και μετά:  python3 prerender.py <φάκελος>
  * Κάθε ορατό κείμενο έχει ζεύγος …El / …En.  '&amp;' αντί για σκέτο '&'.
  *
- * ΤΟΜΕΑΣ: όταν βγει ο δικός της (π.χ. nakoulaw.gr), αλλάζεις το meta.domain,
- * βάζεις αρχείο CNAME και ξανατρέχεις prerender.py.
+ * ΤΟΜΕΑΣ: nakoulaw.gr (από 17/12/2026). Αν αλλάξει: meta.domain εδώ,
+ * αρχείο CNAME, canonical στο index.src.html και ξανά prerender.py.
  *
  * ΧΩΡΙΣ ΠΑΚΕΤΟ SEO (απόφαση 07/10/2026): δεν έχει ακόμα JSON-LD, sitemap,
  * robots.txt, εικόνα κοινοποίησης ούτε τίτλους για λέξεις-κλειδιά. Το
@@ -19,7 +19,7 @@
 window.SITE_CONFIG = {
 
   meta: {
-    domain: 'expertease.eu/nakou',          // ← προσωρινό· αλλάζει όταν βγει ο τομέας
+    domain: 'nakoulaw.gr',                  // ίδιος με το αρχείο CNAME
     lang: 'el',
     titleEl: 'Γεωργία Νάκου · Δικηγόρος — Αθήνα · Θεσσαλονίκη',
     titleEn: 'Georgia Nakou · Lawyer — Athens · Thessaloniki',

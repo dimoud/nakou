@@ -1,5 +1,5 @@
 /**
- * Φόρμα επικοινωνίας expertease.eu/nakou — Google Apps Script (Εφαρμογή ιστού)
+ * Φόρμα επικοινωνίας nakoulaw.gr — Google Apps Script (Εφαρμογή ιστού)
  *
  * Τι κάνει:
  *   - στέλνει το μήνυμα στο γραφείο (gnakou.law@gmail.com), με λογότυπο
@@ -18,7 +18,7 @@
 var EXPECTED_KEY  = 'k_cXWASfZ8hcqzNoN4pJyfGMGE';
 var ALLOWED_TO    = ['gnakou.law@gmail.com'];
 var PARALIPTIS    = 'gnakou.law@gmail.com';                      // για τη δοκιμή
-var LOGO_URL      = 'https://expertease.eu/nakou/email-logo.png';
+var LOGO_URL      = 'https://nakoulaw.gr/email-logo.png';
 var MAX_FIELD_LEN = 5000;
 
 var BIZ = {
@@ -27,7 +27,7 @@ var BIZ = {
   showName: true,                                    // true = επωνυμία κάτω από το λογότυπο
   phone: '+30 697 473 1607',
   email: 'gnakou.law@gmail.com',
-  site:  'https://expertease.eu/nakou'
+  site:  'https://nakoulaw.gr'
 };
 
 function doPost(e) {
@@ -53,8 +53,8 @@ function doPost(e) {
     MailApp.sendEmail({
       to:       p._to,
       replyTo:  d.email,
-      name:     'Φόρμα ' + 'expertease.eu/nakou',
-      subject:  'Μήνυμα από expertease.eu/nakou — ' + d.name,
+      name:     'Φόρμα ' + 'nakoulaw.gr',
+      subject:  'Μήνυμα από nakoulaw.gr — ' + d.name,
       htmlBody: officeHtml_(d, !!logo),
       body:     officeText_(d),
       inlineImages: inline
@@ -87,7 +87,7 @@ function doGet() { return json({ result: 'ok' }); }
 function dokimi() {
   var d = { name: 'Δοκιμή', email: PARALIPTIS, phone: '', subject: 'Δοκιμή', message: 'Δοκιμαστικό μήνυμα της φόρμας.', lang: 'el' };
   var logo = logoBlob_();
-  MailApp.sendEmail({ to: PARALIPTIS, subject: 'Δοκιμή φόρμας expertease.eu/nakou', htmlBody: officeHtml_(d, !!logo),
+  MailApp.sendEmail({ to: PARALIPTIS, subject: 'Δοκιμή φόρμας nakoulaw.gr', htmlBody: officeHtml_(d, !!logo),
                       body: officeText_(d), inlineImages: logo ? { logo: logo } : {} });
 }
 
