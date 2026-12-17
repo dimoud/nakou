@@ -113,36 +113,48 @@
         js.forEach(function (e) { jo.observe(e); });
     }
 
-    /* 8. Καρουζέλ: κυλούν με το δάχτυλο, χωρίς κώδικα. Εδώ μόνο βέλη, μέτρημα και (data-auto) αργή αλλαγή,
-       που σταματά οριστικά με το πρώτο άγγιγμα, πάτημα ή εστίαση. */
+    /* 8. Καρουζέλ: κινούνται μόνα τους, κάρτα κάρτα, όσο φαίνονται. Σύρονται με δάχτυλο ή ποντίκι· τότε περιμένουν και συνεχίζουν. */
     var en = root.lang === 'en';
     var kar = function (t, auto, label) {
         if (!t || t.children.length < 2) return;
-        var nav = document.createElement('div'), mk = function (ch, lab) { var b = document.createElement('button'); b.type = 'button'; b.textContent = ch; b.setAttribute('aria-label', lab); return b; };
-        var prev = mk('‹', en ? 'Previous' : 'Προηγούμενο'), next = mk('›', en ? 'Next' : 'Επόμενο'), num = document.createElement('span');
-        nav.className = 'kar-nav'; num.className = 'kar-n'; num.setAttribute('aria-hidden', 'true');
-        nav.appendChild(prev); nav.appendChild(num); nav.appendChild(next); t.parentNode.insertBefore(nav, t.nextSibling);
         t.tabIndex = 0; t.setAttribute('aria-label', label); if (t.tagName !== 'UL') t.setAttribute('role', 'group');
-        var N = t.children.length, step = 1, max = 0, k = 0, stopped = reduced || !auto, seen = false, timer = 0;
-        var size = function () { step = t.children[1].offsetLeft - t.children[0].offsetLeft || 1; max = t.scrollWidth - t.clientWidth; nav.style.display = max < 8 ? 'none' : ''; mark(); };
-        var mark = function () {
-            var x = t.scrollLeft; k = x >= max - 4 ? N - 1 : Math.round(x / step);
-            num.textContent = (k + 1) + ' / ' + N; prev.disabled = x < 4; next.disabled = x >= max - 4;
+        var step = 1, max = 0, dir = 1, seen = false, over = false, timer = 0, x0 = null, s0 = 0, moved = false;
+        var size = function () { step = t.children[1].offsetLeft - t.children[0].offsetLeft || 1; max = t.scrollWidth - t.clientWidth; };
+        /* μία κάρτα τη φορά· στην άκρη γυρίζει προς τα πίσω */
+        var go = function () {
+            var x = t.scrollLeft; if (max < 8) return;
+            if (x >= max - 4) dir = -1; else if (x < 4) dir = 1;
+            t.scrollTo({ left: (Math.round(x / step) + dir) * step, behavior: 'smooth' });
         };
-        var go = function (d) { var x = t.scrollLeft; t.scrollTo({ left: d > 0 && x >= max - 4 ? 0 : (Math.round(x / step) + d) * step, behavior: reduced ? 'auto' : 'smooth' }); };
-        var plan = function () { clearTimeout(timer); if (seen && !stopped && !document.hidden) timer = setTimeout(function () { go(1); plan(); }, auto); };
-        var stop = function () { stopped = true; clearTimeout(timer); };
-        prev.addEventListener('click', function () { stop(); go(-1); }); next.addEventListener('click', function () { stop(); go(1); });
-        ['touchstart', 'pointerdown', 'wheel', 'focusin'].forEach(function (e) { t.addEventListener(e, stop, { passive: true }); });
-        t.addEventListener('scroll', frame(mark), { passive: true });
+        var plan = function (ms) { clearTimeout(timer); if (!reduced && auto && seen && !over && !document.hidden) timer = setTimeout(function () { go(); plan(auto); }, ms || auto); };
+        var pause = function () { plan(auto + 3000); };
+        ['touchstart', 'touchmove', 'touchend', 'wheel', 'keydown'].forEach(function (e) { t.addEventListener(e, pause, { passive: true }); });
+        t.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { over = true; plan(); } });
+        t.addEventListener('pointerleave', function () { over = false; plan(); });
+        t.addEventListener('focusin', function () { if (t.matches(':focus-visible') || t.querySelector(':focus-visible')) { over = true; plan(); } });
+        t.addEventListener('focusout', function () { over = false; plan(); });
+        /* με το ποντίκι: κράτα και σύρε */
+        t.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && e.button === 0) { x0 = e.clientX; s0 = t.scrollLeft; moved = false; } });
+        window.addEventListener('pointermove', function (e) {
+            if (x0 === null) return;
+            if (!moved && Math.abs(e.clientX - x0) < 6) return;
+            moved = true; t.classList.add('syrsimo'); t.scrollLeft = s0 - (e.clientX - x0);
+        }, { passive: true });
+        window.addEventListener('pointerup', function () {
+            if (x0 === null) return; x0 = null; if (!moved) return;
+            t.scrollTo({ left: Math.round(t.scrollLeft / step) * step, behavior: reduced ? 'auto' : 'smooth' });
+            setTimeout(function () { t.classList.remove('syrsimo'); }, 450);
+        });
+        t.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+        t.addEventListener('dragstart', function (e) { e.preventDefault(); });
         if ('ResizeObserver' in window) new ResizeObserver(size).observe(t); size();
-        if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; plan(); }, { threshold: 0.5 }).observe(t);
-        document.addEventListener('visibilitychange', plan);
+        if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; plan(Math.min(auto, 2500)); }, { threshold: 0.4 }).observe(t);
+        document.addEventListener('visibilitychange', function () { plan(); });
     };
-    kar($('netCases'), 9000, en ? 'Examples of cases' : 'Παραδείγματα υποθέσεων');
-    kar(document.querySelector('.rev-track'), 6000, en ? 'Client reviews' : 'Κριτικές πελατών');
-    kar($('newsGrid'), 0, en ? 'Legal updates' : 'Νομικές εξελίξεις');
-    kar($('linksTrack'), 0, en ? 'Useful links' : 'Χρήσιμοι σύνδεσμοι');
+    kar($('netCases'), 6500, en ? 'Examples of cases' : 'Παραδείγματα υποθέσεων');
+    kar(document.querySelector('.rev-track'), 4000, en ? 'Client reviews' : 'Κριτικές πελατών');
+    kar($('newsGrid'), 5000, en ? 'Legal updates' : 'Νομικές εξελίξεις');
+    kar($('linksTrack'), 3000, en ? 'Useful links' : 'Χρήσιμοι σύνδεσμοι');
 
     /* 9. Παραδείγματα: όποια κάρτα φαίνεται, το φως κατεβαίνει από ερώτηση σε ερώτηση */
     var cards = document.querySelectorAll('.net-case');

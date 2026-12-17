@@ -247,18 +247,12 @@ html:not(.js) .svc-detail{padding-bottom:28px}
 .g-logo{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line-l);color:#4285F4;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .g-stars{font-size:16px;color:#B07D16;letter-spacing:1px}.g-stars b{color:var(--ink);margin-left:6px}
 .g-sub{font-size:13px;color:var(--muted-d);margin-top:2px}
-/* ═══ ΚΑΡΟΥΖΕΛ: φυσική οριζόντια κύλιση του περιηγητή (δάχτυλο, τροχός, πληκτρολόγιο). Τα βέλη τα βάζει το animations.js ═══ */
+/* ═══ ΚΑΡΟΥΖΕΛ: φυσική οριζόντια κύλιση του περιηγητή (δάχτυλο, τροχός, πληκτρολόγιο). Η αυτόματη κίνηση στο animations.js ═══ */
 .kar{display:flex;gap:22px;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .kar::-webkit-scrollbar{display:none}
 .kar>*{scroll-snap-align:start;flex-shrink:0}
-.kar-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px}
-.kar-nav button{width:48px;height:48px;border:1px solid var(--gold);border-radius:50%;color:var(--gold);font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;transition:background .25s,color .25s}
-.kar-nav button:hover{background:var(--gold);color:var(--ink)}
-.kar-nav button[disabled]{opacity:.35;pointer-events:none}
-.kar-n{min-width:64px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums;color:var(--cream)}
-.reviews .kar-nav button{border-color:var(--gold-ink);color:var(--gold-ink)}
-.reviews .kar-nav button:hover{background:var(--gold-ink);color:var(--ivory)}
-.reviews .kar-n{color:var(--muted-d)}
+@media(hover:hover){.kar{cursor:grab}}
+.kar.syrsimo{scroll-snap-type:none;cursor:grabbing;user-select:none;-webkit-user-select:none}
 .rev-track,.links-track{gap:16px;margin-inline:calc(var(--px)*-1);padding-inline:max(var(--px),calc((100vw - var(--maxw))/2));scroll-padding-inline:max(var(--px),calc((100vw - var(--maxw))/2))}
 .rev-card{width:340px;flex-shrink:0;background:var(--ivory);border:1px solid var(--line-l);border-radius:10px;padding:24px 24px 20px;display:flex;flex-direction:column;gap:12px}
 .rev-stars{color:#B07D16;font-size:14px;letter-spacing:1px}
