@@ -81,9 +81,10 @@ window.SITE_CONFIG = {
     ],
   },
 
+  /* απλό κείμενο, χωρίς κίνηση, έντονες μόνο οι κρίσιμες λέξεις (Δημήτρης, 17/12/2026) */
   manifesto: [
-    { el: 'Ο νόμος είναι περίπλοκος.', en: 'The law is complex.' },
-    { el: 'Σας τον εξηγούμε απλά, σε κάθε στάδιο της υπόθεσης.', en: 'We explain it in plain words, at every stage of your case.' },
+    { el: 'Ο νόμος είναι <strong>περίπλοκος</strong>.', en: 'The law is <strong>complex</strong>.' },
+    { el: 'Η σχέση μας <strong>όχι</strong>.', en: 'Our relationship is <strong>not</strong>.' },
   ],
 
   /* Οι βασικοί τομείς της (μηνύματα 17/12/2026). Το 5ο μένει από τον παλιό κατάλογο μέχρι να απαντήσει αν το κρατά. */

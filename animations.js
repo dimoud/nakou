@@ -58,10 +58,10 @@
         }));
     }
 
-    /* 5. Λέξεις που σχηματίζονται με την κύλιση: δήλωση και «Πίσω από κάθε υπόθεση, ένας άνθρωπος».
+    /* 5. Λέξεις που σχηματίζονται με την κύλιση: «Πίσω από κάθε υπόθεση, ένας άνθρωπος».
        Με animation-timeline: view() τις κινεί το CSS, εκτός κύριου νήματος. Αλλού, λίγες εγγραφές εδώ. Το κείμενο μένει ολόκληρο για αναγνώστες. */
     var css = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
-    document.querySelectorAll('[data-lexeis], .mf-row').forEach(function (el) {
+    document.querySelectorAll('[data-lexeis]').forEach(function (el) {
         if (reduced) return;
         var txt = el.textContent.trim(), ws = txt.split(/\s+/), sp = [];
         el.textContent = ''; el.setAttribute('data-lexeis', ''); el.style.setProperty('--n', ws.length);

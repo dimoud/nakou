@@ -206,7 +206,7 @@
         // Δήλωση: κάθε σειρά, λέξη-λέξη για το φώτισμα με την κύλιση
         if ((el = $('manifestoText'))) {
             el.innerHTML = (C.manifesto || []).map(function (r, i) {
-                return t('span', 'mf.' + (i + 1), 'mf-row');
+                return t('span', 'mf.' + (i + 1), 'mf-row').replace('data-i18n=', 'data-i18n-html=');
             }).join(' ');
         }
 
