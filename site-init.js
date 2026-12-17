@@ -37,7 +37,7 @@
     put('a11y.top', 'Επιστροφή επάνω', 'Back to top');
     put('nav.menu', 'Μενού', 'Menu');
     put('nav.close', 'Κλείσιμο μενού', 'Close menu');
-    put('nav.about', 'Προφίλ', 'Profile');
+    put('nav.about', 'Το γραφείο', 'The office');
     put('nav.services', 'Υπηρεσίες', 'Services');
     put('nav.network', 'Προσέγγιση', 'Approach');
     put('nav.reviews', 'Κριτικές', 'Reviews');
@@ -50,10 +50,11 @@
     put('hero.last', P.lastNameEl, P.lastNameEn);
     pair('hero.role', P, 'fullTitle');
     pair('hero.tagline', C.hero, 'tagline');
-    put('hero.cta1', 'Ζητήστε ραντεβού', 'Request an appointment');
+    put('hero.cta1', 'Κλείστε ραντεβού', 'Book an appointment');
     put('hero.cta2', 'Υπηρεσίες', 'Services');
 
-    put('about.label', 'Προφίλ', 'Profile');
+    put('hero.slogan1', C.footer.taglineEl.split('. ')[0] + '.', C.footer.taglineEn.split('. ')[0] + '.');
+    put('hero.slogan2', C.footer.taglineEl.split('. ')[1], C.footer.taglineEn.split('. ')[1]);
     pair('about.heading', C.about, 'heading');
     put('about.cap', P.displayNameEl + ' · ' + P.fullTitleEl, P.displayNameEn + ' · ' + P.fullTitleEn);
     (C.about.points || []).forEach(function (p, i) { put('about.p' + (i + 1), p.el, p.en); });
@@ -88,7 +89,7 @@
     });
 
     put('reviews.label', 'Κριτικές', 'Reviews');
-    put('reviews.heading', 'Η εμπιστοσύνη των πελατών μας', 'The trust of our clients');
+    put('reviews.heading', 'Τι λένε οι πελάτες μας', 'What our clients say');
     put('reviews.sub', 'Αξιολογήσεις Google', 'Google reviews · translated from Greek');
     (C.reviews || []).forEach(function (r, i) { put('rv.' + (i + 1), r.el, r.en); });
 
@@ -107,8 +108,8 @@
     });
 
     put('contact.label', 'Επικοινωνία', 'Contact');
-    put('contact.heading', 'Ας μιλήσουμε', 'Let’s talk');
-    put('contact.sub', 'Καλέστε απευθείας ή στείλτε μήνυμα.', 'Call directly or send a message.');
+    put('contact.heading', 'Μιλήστε μαζί μας', 'Talk to us');
+    put('contact.sub', 'Καλέστε μας, στείλτε μήνυμα ή κλείστε ραντεβού.', 'Call us, send a message or book an appointment.');
     put('contact.direct', 'Άμεση επικοινωνία', 'Direct contact');
     put('contact.mobile', 'Κινητό', 'Mobile');
     put('contact.emailLabel', 'Email', 'Email');
@@ -120,14 +121,14 @@
     put('city.ath', 'Αθήνα', 'Athens');
     put('city.thes', 'Θεσσαλονίκη', 'Thessaloniki');
 
-    put('form.title', 'Μήνυμα ή ραντεβού', 'Message or appointment');
+    put('form.title', 'Φόρμα επικοινωνίας', 'Contact form');
     put('form.name', 'Ονοματεπώνυμο', 'Full name');
     put('form.email', 'Email', 'Email');
     put('form.phone', 'Τηλέφωνο', 'Phone');
     put('form.optional', '(προαιρετικό)', '(optional)');
-    put('form.kind', 'Τι θα θέλατε;', 'What would you like?');
-    put('form.kindMsg', 'Να στείλω μήνυμα', 'Send a message');
-    put('form.kindAppt', 'Να ζητήσω ραντεβού', 'Request an appointment');
+    put('form.kind', 'Μήνυμα ή ραντεβού', 'Message or appointment');
+    put('form.kindMsg', 'Στείλτε μήνυμα', 'Send a message');
+    put('form.kindAppt', 'Κλείστε ραντεβού', 'Book an appointment');
     put('form.place', 'Πού', 'Where');
     put('form.byPhone', 'Τηλεφωνικά', 'By phone');
     put('form.date', 'Ημέρα που σας βολεύει', 'Preferred day');
@@ -142,7 +143,7 @@
     put('cc.settings', 'Ρυθμίσεις cookies', 'Cookie settings');
     put('footer.lock', 'Είσοδος γραφείου', 'Office sign-in');
     put('footer.privacy', 'Προσωπικά δεδομένα και εμπιστευτικότητα', 'Privacy and confidentiality');
-    put('form.hint', 'Αρκεί μία γενική περιγραφή. Μη γράφετε ευαίσθητα στοιχεία, όπως ΑΦΜ, ΑΜΚΑ, στοιχεία υγείας ή τραπεζικούς λογαριασμούς.', 'A general description is enough. Please do not include sensitive details, such as tax or social security numbers, health details or bank accounts.');
+    put('form.hint', 'Μια γενική περιγραφή αρκεί. Μη γράφετε ευαίσθητα προσωπικά δεδομένα στη φόρμα επικοινωνίας.', 'A general description is enough. Please do not write sensitive personal data in the contact form.');
     put('form.privacy', 'Προσωπικά δεδομένα και εμπιστευτικότητα', 'Privacy and confidentiality');
     put('ec.rights', 'Με επιφύλαξη παντός δικαιώματος', 'All rights reserved');
     put('ec.by', 'Σχεδίαση ιστοτόπου', 'Website by');
@@ -252,44 +253,34 @@
         }
 
 
-        // Κριτικές: δύο σειρές που κυλούν (υπολογιστής) — στο κινητό μία, με σύρσιμο
+        // Κριτικές: ένα καρουζέλ με φυσική κύλιση (δάχτυλο, βέλη, πληκτρολόγιο)
         if ((el = $('reviewRows'))) {
-            var R = C.reviews || [], half = Math.ceil(R.length / 2);
-            var card = function (r, idx, hidden) {
-                return '<li class="rev-card"' + (hidden ? ' aria-hidden="true"' : '') + '>' +
+            el.innerHTML = '<ul class="kar rev-track">' + (C.reviews || []).map(function (r, idx) {
+                return '<li class="rev-card">' +
                     '<p class="rev-stars" aria-hidden="true">★★★★★</p>' +
                     '<blockquote class="rev-text">«<span data-i18n="rv.' + (idx + 1) + '">' + esc(tx('rv.' + (idx + 1))) + '</span>»</blockquote>' +
                     '<p class="rev-foot"><span class="rev-av" aria-hidden="true">' + esc(r.name.charAt(0).toUpperCase()) + '</span><span class="rev-name"' + (/[\u0370-\u03ff]/.test(r.name) ? ' lang="el"' : '') + ' translate="no">' + esc(r.name) + '</span></p></li>';
-            };
-            var row = function (from, to, cls) {
-                var a = '', b = '';
-                for (var i = from; i < to; i++) { a += card(R[i], i, false); b += card(R[i], i, true); }
-                return '<div class="rev-rowwrap"><ul class="rev-track ' + cls + '">' + a + b + '</ul></div>';
-            };
-            el.innerHTML = row(0, half, '') + row(half, R.length, 'rev');
+            }).join('') + '</ul>';
         }
 
         // Νέα: μόνο δικές της αναρτήσεις
         if ((el = $('newsGrid'))) {
             el.innerHTML = (C.articles || []).map(function (a, i) {
                 var n = i + 1;
-                return '<article class="news-card" data-reveal>' + t('span', 'n' + n + '.cat', 'news-tag') +
+                return '<article class="news-card">' + t('span', 'n' + n + '.cat', 'news-tag') +
                     t('h3', 'n' + n + '.title', 'news-title') + t('p', 'n' + n + '.text', 'news-desc') +
                     '<a class="news-link" href="' + esc(a.url) + '" target="_blank" rel="noopener">' + t('span', 'news.more') + ' <span aria-hidden="true">→</span></a></article>';
             }).join('');
         }
 
-        // Χρήσιμοι σύνδεσμοι: δύο αντίγραφα για τη συνεχή κύλιση
+        // Χρήσιμοι σύνδεσμοι
         if ((el = $('linksTrack'))) {
-            var lk = function (hidden) {
-                return (C.links || []).map(function (l, i) {
-                    var n = i + 1;
-                    return '<li><a class="link-pill" href="' + esc(l.url) + '" target="_blank" rel="noopener"' + (hidden ? ' tabindex="-1" aria-hidden="true"' : '') + '>' +
+            el.innerHTML = (C.links || []).map(function (l, i) {
+                var n = i + 1;
+                return '<li><a class="link-pill" href="' + esc(l.url) + '" target="_blank" rel="noopener">' +
                         t('span', 'l' + n + '.title', 'link-pill-title') + t('span', 'l' + n + '.desc', 'link-pill-desc') +
                         '<span class="link-pill-arr" aria-hidden="true">↗</span></a></li>';
-                }).join('');
-            };
-            el.innerHTML = lk(false) + lk(true);
+            }).join('');
         }
 
         // Επικοινωνία: ορατή ΚΑΙ στο κινητό

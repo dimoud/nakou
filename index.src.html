@@ -87,9 +87,6 @@
 
     <!-- ===== ΠΡΩΤΗ ΟΘΟΝΗ ===== -->
     <header class="hero" id="top">
-        <canvas class="hero-particles" id="heroParticles" aria-hidden="true"></canvas>
-        <div class="hero-beam" aria-hidden="true"></div>
-        <div class="hero-beam hero-beam-2" aria-hidden="true"></div>
         <div class="hero-glow" aria-hidden="true"></div>
         <div class="hero-emblem-bg" aria-hidden="true"><div class="zygaria" data-zygaria data-zg-tilt="14"></div></div>
         <div class="hero-inner" id="heroInner">
@@ -102,6 +99,7 @@
             <p class="hero-role" data-i18n="hero.role"></p>
             <div class="hero-rule" aria-hidden="true"></div>
             <p class="hero-tag" data-i18n="hero.tagline"></p>
+            <p class="hero-slogan"><span data-i18n="hero.slogan1"></span> <span data-i18n="hero.slogan2"></span></p>
             <div class="hero-cta-row">
                 <a class="btn btn-gold" href="#forma" data-appt data-i18n="hero.cta1"></a>
                 <a class="btn btn-ghost" href="#services" data-i18n="hero.cta2"></a>
@@ -116,16 +114,15 @@
     <!-- ===== ΠΡΟΦΙΛ ===== -->
     <section class="section about" id="about">
         <div class="wrap about-grid">
-            <div class="about-portrait" data-reveal>
+            <div class="about-portrait">
                 <div class="portrait-frame">
                     <img id="portrait" src="" srcset="" sizes="(max-width: 860px) 324px, 486px" alt="" data-i18n-alt="img.person" width="486" height="486" loading="lazy" decoding="async">
                 </div>
                 <p class="portrait-cap"><img class="cap-emblem" src="nakou-monogram-96.webp" alt="" width="28" height="17" loading="lazy"><span data-i18n="about.cap"></span></p>
             </div>
             <div class="about-text">
-                <p class="label" data-reveal data-i18n="about.label"></p>
-                <h2 class="display" data-reveal data-i18n="about.heading"></h2>
-                <ul class="about-bio-list" id="aboutPoints" data-reveal></ul>
+                <h2 class="display" data-lexeis data-i18n="about.heading"></h2>
+                <ul class="about-bio-list" id="aboutPoints"></ul>
             </div>
         </div>
     </section>
@@ -154,8 +151,7 @@
                 <h2 class="display on-dark" data-reveal data-i18n="net.heading"></h2>
                 <p class="net-text" data-reveal data-i18n="net.text"></p>
             </div>
-            <div class="net-cases" id="netCases" data-reveal></div>
-            <div class="net-dots" id="netDots"></div>
+            <div class="kar net-cases" id="netCases"></div>
             <p class="net-note" data-reveal data-i18n="net.note"></p>
         </div>
     </section>
@@ -195,10 +191,10 @@
         <div class="wrap">
             <p class="label" data-reveal data-i18n="news.label"></p>
             <h2 class="display" data-reveal data-i18n="news.heading"></h2>
-            <div class="nl-news-grid" id="newsGrid"></div>
+            <div class="kar nl-news-grid" id="newsGrid"></div>
             <div class="nl-divider"><span class="nl-divider-label" data-i18n="links.label"></span></div>
         </div>
-        <div class="links-scroll-wrap" id="linksWrap"><ul class="links-track" id="linksTrack"></ul></div>
+        <ul class="kar links-track" id="linksTrack"></ul>
     </section>
 
     <!-- ===== ΕΠΙΚΟΙΝΩΝΙΑ ===== -->
@@ -222,7 +218,7 @@
                             <input type="hidden" name="_key" value="k_cXWASfZ8hcqzNoN4pJyfGMGE">
                             <input type="text" name="_hp" value="" autocomplete="off" tabindex="-1" aria-hidden="true" class="hp">
                             <fieldset class="seg">
-                                <legend data-i18n="form.kind"></legend>
+                                <legend class="sr-only" data-i18n="form.kind"></legend>
                                 <label><input type="radio" name="kind" value="msg" autocomplete="off" checked><span data-i18n="form.kindMsg"></span></label>
                                 <label><input type="radio" name="kind" value="appt" id="f-appt" autocomplete="off"><span data-i18n="form.kindAppt"></span></label>
                             </fieldset>

@@ -34,10 +34,6 @@
             '<linearGradient id="zgG@" x1="0" y1="0" x2="1" y2="1">' +
               '<stop offset="0" stop-color="#F6E3B4"/><stop offset=".35" stop-color="#C9A35E"/>' +
               '<stop offset=".7" stop-color="#8A6526"/><stop offset="1" stop-color="#E6C988"/></linearGradient>' +
-            '<linearGradient id="zgS@" gradientUnits="userSpaceOnUse" x1="-200" y1="0" x2="0" y2="0">' +
-              '<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/>' +
-              '<stop offset="1" stop-color="#fff" stop-opacity="0"/>' +
-              '<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="800 0" dur="5.5s" begin="2.2s" repeatCount="indefinite"/></linearGradient>' +
             '<radialGradient id="zgH@"><stop offset="0" stop-color="#F6E3B4" stop-opacity=".9"/><stop offset="1" stop-color="#C9A35E" stop-opacity="0"/></radialGradient>' +
             '<linearGradient id="zgP@" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6C988" stop-opacity=".55"/><stop offset="1" stop-color="#8A6526" stop-opacity=".25"/></linearGradient>' +
           '</defs>' + html + '</svg>').replace(/@/g, n);
@@ -73,15 +69,14 @@
         };
         el.innerHTML = svg(
             '<circle class="zg-halo" cx="' + CX + '" cy="' + CY + '" r="70" fill="url(#zgH@)"/>' +
-            '<g class="zg-gold">' + g('url(#zgG@)') + '</g>' +
-            '<g class="zg-shine">' + g('url(#zgS@)', ' stroke-opacity=".9"') + '</g>');
+            '<g class="zg-gold">' + g('url(#zgG@)') + '</g>');
     }
 
     function mount(el) {
         if (!el || el.__zg) return; el.__zg = true;
         build(el);
         var root = el.querySelector('svg');
-        var gold = root.querySelector('.zg-gold'), shine = root.querySelector('.zg-shine');
+        var gold = root.querySelector('.zg-gold');
         var beams = root.querySelectorAll('.zg-beam');
         var pansL = root.querySelectorAll('.zg-pan-l'), pansR = root.querySelectorAll('.zg-pan-r');
         var halo = root.querySelector('.zg-halo');
@@ -140,19 +135,23 @@
             if (still && Math.abs(target) < 0.001 && !settledOnce) {
                 settledOnce = true; el.classList.add('zg-balanced');
             }
+            /* ηρεμία: κανένα καρέ μέχρι να υπάρξει λόγος (κύλιση, δείκτης). Πριν έτρεχε 60 φορές το δευτερόλεπτο για πάντα */
+            if (still && released && Math.abs(push) < 0.01 && Math.abs(pL) + Math.abs(pR) + Math.abs(vL) + Math.abs(vR) < 0.004) { running = false; return; }
             raf = requestAnimationFrame(step);
         }
 
+        var vis = false;
         function start() { if (running) return; running = true; last = 0; raf = requestAnimationFrame(step); }
         function stop() { running = false; cancelAnimationFrame(raf); }
 
         /* μόνο όταν φαίνεται */
         if ('IntersectionObserver' in window) {
             new IntersectionObserver(function (es) {
-                if (es[0].isIntersecting) {
+                vis = es[0].isIntersecting;
+                if (vis) {
                     if (!el.classList.contains('zg-drawn')) {
                         el.classList.add('zg-drawn');
-                        if (mode !== 'scroll') setTimeout(function () { released = true; }, 1700);
+                        if (mode !== 'scroll') setTimeout(function () { released = true; start(); }, 1700);
                     }
                     start();
                 } else stop();
@@ -166,7 +165,7 @@
             var onMove = function (e) {
                 var r = el.getBoundingClientRect();
                 var x = (e.clientX - (r.left + r.width / 2)) / Math.max(200, r.width);
-                push = Math.max(-1.2, Math.min(1.2, x * 1.6));
+                push = Math.max(-1.2, Math.min(1.2, x * 1.6)); if (vis) start();
             };
             zone.addEventListener('pointermove', onMove, { passive: true });
         }
@@ -174,7 +173,7 @@
         var ly = window.scrollY;
         function onScroll() {
             var d = window.scrollY - ly; ly = window.scrollY;
-            if (running) w += Math.max(-0.6, Math.min(0.6, d * 0.004));
+            if (vis) { w += Math.max(-0.6, Math.min(0.6, d * 0.004)); start(); }
         }
         window.addEventListener('scroll', onScroll, { passive: true });
     }
