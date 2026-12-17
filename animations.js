@@ -20,6 +20,14 @@
     var y = document.getElementById('ecYear');
     if (y) y.textContent = new Date().getFullYear();
 
+    /* Υπογραφή Expertease: το σήμα συναρμολογείται μία φορά, όταν φανεί */
+    var ec = $('ecCredit');
+    if (ec && !reduced && 'IntersectionObserver' in window) {
+        ec.classList.add('ec-wait');
+        var eo = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { ec.classList.remove('ec-wait'); ec.classList.add('ec-go'); eo.disconnect(); } }, { threshold: 0.45 });
+        eo.observe(ec);
+    }
+
     /* 1. Εμφάνιση με την κύλιση ([data-reveal] → .visible) */
     var rev = document.querySelectorAll('[data-reveal]');
     if (reduced || !('IntersectionObserver' in window)) {

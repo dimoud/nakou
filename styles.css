@@ -343,7 +343,7 @@ a.ci:hover .ci-go{opacity:1}
 .rv-msg{font-size:16px;color:#C9BFB1}.rv-msg:empty{display:none}
 
 /* ═══ ΥΠΟΣΕΛΙΔΟ ═══ */
-.footer{background:#0E0B07;padding:clamp(52px,7vw,80px) var(--px) 28px;border-top:1px solid var(--line)}
+.footer{background:#0E0B07;padding:clamp(52px,7vw,80px) var(--px) 28px;border-top:1px solid var(--line);overflow-x:clip;padding-bottom:0}
 .footer-top{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid var(--line)}
 .footer-brand{display:flex;align-items:center;gap:14px}
 .footer-emblem{width:96px;height:auto}
@@ -355,7 +355,7 @@ a.ci:hover .ci-go{opacity:1}
 .footer-lock:hover,.footer-lock:focus-visible{color:var(--gold)}
 .footer-priv{min-height:44px;display:inline-flex;align-items:center;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .cc-settings-link{font-size:13px;color:var(--muted);min-height:44px;text-decoration:underline;text-underline-offset:3px}
-.expertease-credit{background:#0E0B07}
+
 
 /* ═══ ΜΠΑΡΑ ΚΙΝΗΤΟΥ ═══ */
 .mcb{display:none}
@@ -427,15 +427,8 @@ a.ci:hover .ci-go{opacity:1}
   .rev-track,.links-track,.marquee-track{animation:none!important}
 }
 
-/* Υπογραφή Expertease: στόχος αφής 44px και γράμματα ≥ 12px και στο κινητό/τάμπλετ */
-.footer .expertease-credit .ec-brand{min-height:44px;display:inline-flex;align-items:center}
-@media(max-width:1024px){
-  .footer .expertease-credit .ec-copy,.footer .expertease-credit .ec-label,.footer .expertease-credit .ec-name,
-  .footer .expertease-credit .ec-ad-question,.footer .expertease-credit .ec-ad-cta{font-size:13px}
-}
 /* κινήσεις μόνο όσο φαίνεται η ενότητα (το animations.js βάζει .anim-off) */
 .anim-off,.anim-off *,.anim-off *::before,.anim-off *::after{animation-play-state:paused!important}
-.footer .expertease-credit .ec-ad-cta{min-height:44px;display:inline-flex;align-items:center}
 .form-priv{text-align:center;font-size:14px}
 .form-priv a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
 .form-hint{font-size:14px;line-height:1.5;color:#C9BFB1;margin-top:8px}

@@ -225,7 +225,7 @@
                                 <div class="field">
                                     <label for="f-place" data-i18n="form.place">Πού</label>
                                     <select id="f-place" name="place" required="">
-                                        <option data-i18n="city.ath">Αθήνα</option><option data-i18n="city.thes">Θεσσαλονίκη</option><option data-i18n="form.byPhone">Τηλεφωνικά</option>
+                                        <option data-i18n="city.thes">Θεσσαλονίκη</option><option data-i18n="city.ath">Αθήνα</option><option data-i18n="form.byPhone">Τηλεφωνικά</option>
                                     </select>
                                 </div>
                                 <div id="apptLive" hidden=""></div>
@@ -289,28 +289,18 @@
             </div>
         </div>
 
-        <hr class="ec-rule">
-        <div class="expertease-credit">
-          <div class="ec-layer ec-layer--credit">
-            <span class="ec-copy">© <span id="ecYear">2026</span> · <span data-i18n="ec.rights">Με επιφύλαξη παντός δικαιώματος</span></span>
-            <span class="ec-divider"></span>
-            <a href="https://expertease.eu/webdesign" target="_blank" rel="noopener" class="ec-brand">
-              <span class="ec-label" data-i18n="ec.by">Σχεδίαση</span>
-              <img src="logo_expertease.webp" alt="" class="ec-logo" width="20" height="20" loading="lazy">
+        <a class="expertease-credit" id="ecCredit" href="https://expertease.eu/webdesign" target="_blank" rel="noopener">
+          <span class="ec-in">
+            <span class="ec-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="ec-txt">
+              <span class="ec-label" data-i18n="ec.by">Σχεδίαση ιστοτόπου</span>
               <span class="ec-name">Expertease Designs</span>
-            </a>
-          </div>
-          <div class="ec-layer ec-layer--ad">
-            <div class="ec-ad-ring"><div class="ec-ad-logo"><img src="logo_expertease.webp" alt="" width="16" height="16" loading="lazy"></div></div>
-            <div class="ec-ad-text">
-              <span class="ec-ad-question" data-i18n="ec.like">Σας αρέσει ο ιστότοπος;</span>
-              <a href="https://expertease.eu/webdesign" target="_blank" rel="noopener" class="ec-ad-cta">
-                <span data-i18n="ec.cta">Φτιάχνουμε και τον δικό σας</span>
-                <span class="ec-ad-arrow"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="6.5" x2="11" y2="6.5"></line><polyline points="7,2.5 11,6.5 7,10.5"></polyline></svg></span>
-              </a>
-            </div>
-          </div>
-        </div>
+            </span>
+            <span class="ec-cta"><span data-i18n="ec.cta">Φτιάχνουμε και τον δικό σας</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span>
+          </span>
+          <span class="ec-copy">© <span id="ecYear">2026</span> · <span data-i18n="ec.rights">Με επιφύλαξη παντός δικαιώματος</span></span>
+        </a>
     </footer>
 
     

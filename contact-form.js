@@ -53,7 +53,7 @@
     var box = document.getElementById('apptFields'), appt = document.getElementById('f-appt');
     var day = document.getElementById('f-date'), tel = document.getElementById('f-phone'), msg = document.getElementById('f-message');
     /* Ζωντανές ώρες όταν υπάρχει config.google.api, αλλιώς ημέρα + πρωί/απόγευμα */
-    var LIVE = !!(window.Rantevou && Rantevou.live), TOPOI = ['athina', 'thessaloniki', 'tilefono'], pick = null;
+    var LIVE = !!(window.Rantevou && Rantevou.live), TOPOI = ['thessaloniki', 'athina', 'tilefono'], pick = null;
     var place = document.getElementById('f-place'), liveBox = document.getElementById('apptLive');
     if (LIVE && box) {
       document.getElementById('apptManual').remove(); day = null; liveBox.hidden = false;

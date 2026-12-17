@@ -145,8 +145,7 @@
     put('form.hint', 'Αρκεί μία γενική περιγραφή. Μη γράφετε ευαίσθητα στοιχεία, όπως ΑΦΜ, ΑΜΚΑ, στοιχεία υγείας ή τραπεζικούς λογαριασμούς.', 'A general description is enough. Please do not include sensitive details, such as tax or social security numbers, health details or bank accounts.');
     put('form.privacy', 'Προσωπικά δεδομένα και εμπιστευτικότητα', 'Privacy and confidentiality');
     put('ec.rights', 'Με επιφύλαξη παντός δικαιώματος', 'All rights reserved');
-    put('ec.by', 'Σχεδίαση', 'Designed by');
-    put('ec.like', 'Σας αρέσει ο ιστότοπος;', 'Like this site?');
+    put('ec.by', 'Σχεδίαση ιστοτόπου', 'Website by');
     put('ec.cta', 'Φτιάχνουμε και τον δικό σας', 'Let’s build yours');
     put('mcb.call', 'Κλήση', 'Call');
     put('mcb.msg', 'Ραντεβού', 'Appointment');
