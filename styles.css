@@ -388,6 +388,7 @@ a.ci:hover .ci-go{opacity:1}
   .nl-news-grid,.net-cases{grid-template-columns:1fr}
   html.js .net-case:nth-child(n){grid-column:1}
 
+  .mcb{transition:transform .3s,visibility .3s}.mcb-off{transform:translateY(110%);visibility:hidden}
   .mcb{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:650;background:rgba(14,11,7,.96);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
   .mcb a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:6px;font-size:16px;font-weight:600}
   .mcb-call{background:var(--gold);color:var(--ink)}

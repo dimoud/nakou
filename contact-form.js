@@ -62,6 +62,9 @@
       /* οι ώρες ζητούνται όταν η φόρμα πλησιάζει στην οθόνη, όχι όταν πατηθεί η επιλογή: ο επισκέπτης δεν περιμένει */
       if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) return; io.disconnect(); if (!pick.loaded) { pick.loaded = true; pick.reload(); } }, { rootMargin: '700px 0px' }); io.observe(form); }
     }
+    /* κινητό: η κάτω μπάρα «Κλήση | Ραντεβού» σκέπαζε τα πεδία· φεύγει όσο η φόρμα είναι στην οθόνη */
+    var mcb = document.querySelector('.mcb');
+    if (mcb && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { mcb.classList.toggle('mcb-off', es[es.length - 1].isIntersecting); }, { rootMargin: '0px 0px -25% 0px' }).observe(form);
     function isAppt() { return !!(appt && appt.checked); }
     function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
     function sync() {
