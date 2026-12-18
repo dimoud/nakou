@@ -67,6 +67,15 @@
         };
         window.addEventListener('scroll', frame(draw), { passive: true });
     });
+    /* 5. Ιδιότητα με χοντρά κεφαλαία και φαρδιά διάκενα, σε όλο το πλάτος του ονόματος */
+    document.querySelectorAll('[data-fardia]').forEach(function (el) {
+        var t = el.textContent.trim(); if (!t || window.__PRERENDER || el.querySelector('i')) return;
+        /* κεφαλαία χωρίς τόνους, όπως κάνει το text-transform σε ολόκληρη λέξη (σε μεμονωμένο γράμμα θα τους κρατούσε) */
+        var k = t.normalize('NFD').replace(/[\u0300\u0301]/g, '').normalize('NFC').toUpperCase();
+        el.textContent = ''; el.classList.add('fardia-on');
+        var s = document.createElement('span'); s.className = 'sr-only'; s.textContent = t; el.appendChild(s);
+        k.split('').forEach(function (c) { var i = document.createElement('i'); i.setAttribute('aria-hidden', 'true'); i.textContent = c === ' ' ? '\u00a0' : c; el.appendChild(i); });
+    });
     /* 5α. «περίπλοκος» και «όχι»: ένα μικρό φούσκωμα της λέξης (CSS), μόνο όσο φαίνονται */
     var mt = document.querySelector('.manifesto-text');
     if (mt && !reduced && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { mt.classList.toggle('mf-on', es[0].isIntersecting); }, { threshold: 0.2 }).observe(mt);
