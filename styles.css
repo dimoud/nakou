@@ -165,17 +165,12 @@ html.js .hero-cta-row{animation-delay:1.15s}
 .manifesto-text{position:relative;max-width:1000px;margin:0 auto;text-align:center;font-family:var(--serif);font-weight:400;font-size:var(--t-h2);line-height:1.25;color:var(--ivory)}
 .mf-row{display:block}
 .mf-row strong{font-weight:700;color:var(--gold-lt);display:inline-block;position:relative;white-space:nowrap}
-/* «περίπλοκος»: τα γράμματα μπλέκονται και ξεμπλέκονται · «όχι»: έρχεται στη θέση του και υπογραμμίζεται. Μόνο όσο φαίνονται (.mf-on) */
+/* «περίπλοκος» και «όχι»: τα γράμματα μπλέκονται και ξεμπλέκονται. Μόνο όσο φαίνονται (.mf-on) */
 .mf-g{display:inline-block}
-.mf-oxi::after{content:'';position:absolute;left:0;right:0;bottom:-.04em;height:3px;border-radius:2px;background:var(--gold);transform-origin:0 50%}
 @media(prefers-reduced-motion:no-preference){
-  .mf-on .mf-g{animation:mplegma 7s cubic-bezier(.35,0,.2,1) infinite;animation-delay:calc(var(--k)*45ms)}
-  .mf-on .mf-oxi{animation:oxi 7s cubic-bezier(.2,.9,.3,1) infinite}
-  .mf-on .mf-oxi::after{animation:grammi 7s cubic-bezier(.3,0,.1,1) infinite}
+  .mf-on .mf-g{animation:mplegma 7s cubic-bezier(.35,0,.2,1) infinite backwards;animation-delay:calc(var(--k)*45ms)}
 }
 @keyframes mplegma{0%,9%,100%{transform:translate(var(--mx),var(--my)) rotate(var(--mr))}26%,88%{transform:none}}
-@keyframes oxi{0%,30%{transform:none}35%{transform:scale(1.32)}41%{transform:scale(.96)}45%,100%{transform:none}}
-@keyframes grammi{0%,36%{transform:scaleX(0)}48%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
 
 /* ═══ ΥΠΗΡΕΣΙΕΣ ═══ */
 .services{background:var(--ivory);color:var(--ink)}
