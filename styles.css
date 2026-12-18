@@ -275,13 +275,14 @@ html:not(.js) .svc-detail{padding-bottom:28px}
 /* ═══ ΝΕΑ + ΣΥΝΔΕΣΜΟΙ ═══ */
 .news-links{background:var(--bg)}
 .news-links .display{color:var(--ivory);margin-bottom:clamp(28px,4vw,44px)}
-.news-card{flex:0 0 min(440px,82vw)}
-.news-card{border:1px solid var(--line);border-radius:10px;background:var(--bg2);padding:clamp(26px,3.2vw,42px);display:flex;flex-direction:column;gap:14px;transition:border-color .35s,background .35s}
+.kar-roi{padding-inline:0!important}
+.news-card{flex:0 0 min(300px,74vw)}
+.news-card{border:1px solid var(--line);border-radius:10px;background:var(--bg2);padding:20px 22px 12px;display:flex;flex-direction:column;gap:10px;transition:border-color .35s,background .35s}
 .news-card:hover{border-color:var(--gold);background:var(--panel)}
-.news-tag{font-size:14px;color:var(--gold);border:1px solid var(--line);padding:5px 12px;align-self:flex-start;border-radius:40px}
-.news-title{font-size:var(--t-h3);color:var(--ivory)}
-.news-desc{font-size:16px;color:#C9BFB1;line-height:1.7;flex:1}
-.news-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:16px;color:var(--gold);font-weight:600;align-self:flex-start}
+.news-tag{font-size:13px;color:var(--gold);border:1px solid var(--line);padding:3px 10px;align-self:flex-start;border-radius:40px}
+.news-title{font-size:21px;line-height:1.25;color:var(--ivory)}
+.news-desc{font-size:15px;color:#C9BFB1;line-height:1.55;flex:1}
+.news-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;color:var(--gold);font-weight:600;align-self:flex-start}
 .news-link:hover{color:var(--gold-lt)}
 .nl-divider{display:flex;align-items:center;margin:clamp(48px,7vw,80px) 0 clamp(16px,2vw,24px);border-top:1px solid var(--line)}
 .nl-divider-label{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-top:-10px;background:var(--bg);padding:0 16px 0 0}
@@ -299,8 +300,11 @@ html:not(.js) .svc-detail{padding-bottom:28px}
 .contact .wrap{position:relative;z-index:1}
 .contact-head{margin:0 auto clamp(40px,6vw,60px);max-width:60ch;text-align:center}
 .contact-sub{font-family:var(--serif);font-weight:400;font-size:var(--t-lead);color:var(--cream);margin-top:16px;line-height:1.5}
-.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(34px,5vw,72px);align-items:start}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(34px,5vw,72px);align-items:stretch}
 .contact-info{display:flex;flex-direction:column;gap:clamp(26px,3.4vw,40px)}
+/* το κάτω άκρο των στοιχείων συμπίπτει με το κάτω άκρο της φόρμας */
+.contact-info>:last-child{margin-top:auto}
+@media(min-width:861px){.contact-info>:first-child,.contact-info>:first-child .ci{flex:1 1 auto}.contact-info .ci{align-content:center}}
 .ci-cap{font-size:16px;color:var(--gold);margin-bottom:12px;font-weight:600}
 .ci-block{display:flex;flex-direction:column}
 /* εικονίδιο και τίτλος στην ίδια γραμμή· η τιμή από κάτω, στοιχισμένη αριστερά με το εικονίδιο */
