@@ -245,7 +245,7 @@ html:not(.js) .svc-detail{padding-bottom:28px}
 .js .net-parts::before{transform:scaleY(0)}
 .js .net-part::before{transform:scale(.45);opacity:.5}
 .js .net-what{display:block;opacity:.35;transform:translateX(10px)}
-.js .net-lead{opacity:.35}
+.js .net-lead{opacity:.68}
 .js .on .net-parts::before{transform:none;transition:transform 2.3s linear .2s}
 .js .on .net-parts::after{animation:fos 2.3s linear .2s both}
 .js .on .net-part::before{transform:none;opacity:1;transition:transform .45s cubic-bezier(.3,1.8,.5,1) calc(.2s + var(--d,0s)),opacity .3s calc(.2s + var(--d,0s))}
