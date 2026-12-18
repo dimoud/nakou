@@ -100,9 +100,10 @@ svg use{color:inherit}
 .hero-emblem{width:84px;height:auto;margin:0 -11px 0 -15px}
 .hero-name{font-size:clamp(38px,14.3cqi,96px);font-weight:500;color:var(--ivory);line-height:1.04;display:flex;flex-wrap:nowrap;gap:0 .22em;white-space:nowrap;margin-left:-.03em}
 .hero-name.hl .hl-line{display:inline-block}
-.hero-role{font-size:clamp(22px,7cqi,48px);color:var(--gold);margin-top:10px}
+.hero-role{font-size:clamp(22px,10.6cqi,72px);color:var(--gold);margin-top:clamp(16px,2.6vh,26px)}
+:lang(en) .hero-role{font-size:clamp(20px,9cqi,61px)}
 /* χοντρά κεφαλαία: πρώτο και τελευταίο γράμμα στα άκρα του ονόματος (animations.js §5) */
-.fardia{font-weight:800;text-transform:uppercase;letter-spacing:.3em;line-height:1.2}
+.fardia{font-weight:800;text-transform:uppercase;letter-spacing:.3em;line-height:1}
 .fardia-on{display:flex;justify-content:space-between;width:100%;letter-spacing:0;padding:0}
 .fardia-on i{font-style:normal}
 .hero-rule{width:100%;height:1px;background:linear-gradient(90deg,var(--gold),rgba(201,163,94,.15));margin:clamp(20px,3.4vh,32px) 0}
@@ -441,7 +442,8 @@ a.ci:hover .ci-go{opacity:1}
   .hero-top::before,.hero-top::after{content:'';flex:1;max-width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.hero-top::after{transform:scaleX(-1)}
   .hero-badge{font-size:12px;letter-spacing:.2em;line-height:1.7}
   .hero-name{font-size:clamp(42px,12.4vw,76px);justify-content:center;margin:0}
-  .hero-role{font-size:clamp(20px,6.2vw,38px);max-width:min(87vw,534px);margin-top:4px}
+  .hero-role{font-size:clamp(26px,9.2vw,57px);max-width:min(87vw,534px);margin-top:12px}
+  :lang(en) .hero-role{font-size:clamp(24px,7.9vw,48px)}
   .hero-rule{width:120px;margin:14px 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
   .hero-tag{font-size:18px;line-height:1.4;text-wrap:balance}
   .hero-slogan{font-size:clamp(23px,6.6vw,32px);margin-top:10px}

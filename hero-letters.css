@@ -12,7 +12,12 @@
 @keyframes hlFail { to { opacity: 1; } }
 
 /* Τα γράμματα ανεβαίνουν από «κάτω από τη γραμμή» */
-.hl-run .hl-line { overflow: hidden; padding-top: .12em; margin-top: -.12em; }
+/* περιθώριο γύρω γύρω, ώστε να μην κόβονται τα άκρα των γραμμάτων (γ, ρ, ύ) και να μη «γεμίζουν» στο τέλος */
+.hl-run .hl-line { overflow: hidden; padding: .12em .12em .3em; margin: -.12em -.12em -.3em; }
+/* ίδια εξομάλυνση γραμμάτων πριν και μετά: χωρίς αυτό τα Windows τα ξαναζωγραφίζουν λίγο αλλιώς στο τέλος */
+.hl[data-letters] { will-change: transform; }
+
+.hl-ch::before { content: attr(data-c); }
 .hl-run .hl-ch { display: inline-block; opacity: 0; transform: translateY(110%) rotate(6deg);
                  animation: hlCh .9s cubic-bezier(.2,.8,.2,1) calc(.25s + var(--i) * var(--hl-step, 45ms)) forwards; }
 @keyframes hlCh { to { opacity: 1; transform: none; } }
