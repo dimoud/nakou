@@ -80,20 +80,9 @@
         };
         window.addEventListener('scroll', frame(draw), { passive: true });
     });
-    /* 5α. «περίπλοκος» και «όχι»: χωρίζονται σε γράμματα, η κίνηση είναι CSS και τρέχει μόνο όσο φαίνονται */
-    var mf = document.querySelectorAll('.mf-row strong');
-    if (mf.length > 1) {
-        var k = 0, MX = [.1, -.22, .3, -.16, .2, -.3, .14, -.2, .26, -.12], MY = [-.34, .3, -.18, .4, -.42, .22, -.3, .36, -.2, .28], MR = [-38, 52, -24, 70, -60, 34, -48, 26, -70, 44];
-        mf.forEach(function (el) {
-            var w = el.textContent, sw = document.createElement('span'); sw.className = 'sr-only'; sw.textContent = w; el.textContent = ''; el.appendChild(sw);
-            w.split('').forEach(function (c, i) {
-                var g = document.createElement('span'), n = i % 10; g.className = 'mf-g'; g.setAttribute('aria-hidden', 'true'); g.textContent = c;
-                g.style.cssText = '--k:' + (k++) + ';--mx:' + MX[n] + 'em;--my:' + MY[n] + 'em;--mr:' + MR[n] + 'deg'; el.appendChild(g);
-            });
-        });
-        var mt = mf[0].parentNode.parentNode;
-        if (!reduced && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { mt.classList.toggle('mf-on', es[0].isIntersecting); }, { threshold: 0.2 }).observe(mt);
-    }
+    /* 5α. «περίπλοκος» και «όχι»: ένα μικρό φούσκωμα της λέξης (CSS), μόνο όσο φαίνονται */
+    var mt = document.querySelector('.manifesto-text');
+    if (mt && !reduced && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { mt.classList.toggle('mf-on', es[0].isIntersecting); }, { threshold: 0.2 }).observe(mt);
     /* τα στοιχεία της μπαίνουν από δεξιά, ένα ένα */
     var bio = $('aboutPoints');
     if (bio) {

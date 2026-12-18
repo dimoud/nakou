@@ -165,12 +165,12 @@ html.js .hero-cta-row{animation-delay:1.15s}
 .manifesto-text{position:relative;max-width:1000px;margin:0 auto;text-align:center;font-family:var(--serif);font-weight:400;font-size:var(--t-h2);line-height:1.25;color:var(--ivory)}
 .mf-row{display:block}
 .mf-row strong{font-weight:700;color:var(--gold-lt);display:inline-block;position:relative;white-space:nowrap}
-/* «περίπλοκος» και «όχι»: τα γράμματα μπλέκονται και ξεμπλέκονται. Μόνο όσο φαίνονται (.mf-on) */
-.mf-g{display:inline-block}
+/* «περίπλοκος» και «όχι»: πολύ μικρό φούσκωμα, το ένα μετά το άλλο, ανά 5". Μόνο όσο φαίνονται (.mf-on) */
 @media(prefers-reduced-motion:no-preference){
-  .mf-on .mf-g{animation:mplegma 7s cubic-bezier(.35,0,.2,1) infinite backwards;animation-delay:calc(var(--k)*45ms)}
+  .mf-on .mf-row strong{animation:bump 5s ease-in-out .6s infinite}
+  .mf-on .mf-row+.mf-row strong{animation-delay:1.1s}
 }
-@keyframes mplegma{0%,9%,100%{transform:translate(var(--mx),var(--my)) rotate(var(--mr))}26%,88%{transform:none}}
+@keyframes bump{0%,16%,100%{transform:none}8%{transform:scale(1.05)}}
 
 /* ═══ ΥΠΗΡΕΣΙΕΣ ═══ */
 .services{background:var(--ivory);color:var(--ink)}
