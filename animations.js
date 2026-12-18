@@ -113,26 +113,52 @@
         js.forEach(function (e) { jo.observe(e); });
     }
 
-    /* 8. Καρουζέλ: κινούνται μόνα τους, κάρτα κάρτα, όσο φαίνονται. Σύρονται με δάχτυλο ή ποντίκι· τότε περιμένουν και συνεχίζουν. */
+    /* 8. Καρουζέλ: κινούνται μόνα τους όσο φαίνονται (κριτικές, νέα, σύνδεσμοι συνεχόμενα, παραδείγματα κάρτα κάρτα). Σύρονται με δάχτυλο ή ποντίκι· τότε περιμένουν και συνεχίζουν. */
     var en = root.lang === 'en';
-    var kar = function (t, auto, label) {
+    var kar = function (t, how, label) {
         if (!t || t.children.length < 2) return;
         t.tabIndex = 0; t.setAttribute('aria-label', label); if (t.tagName !== 'UL') t.setAttribute('role', 'group');
-        var step = 1, max = 0, dir = 1, seen = false, over = false, timer = 0, x0 = null, s0 = 0, moved = false;
+        /* how.roi = συνεχής αργή κύλιση (px/s) · how.vima = μία κάρτα κάθε τόσα ms.
+           Γράφουμε εμείς το scrollLeft: το scrollTo({behavior:'smooth'}) με scroll-snap δεν κινείται σε όλα τα κινητά.
+           Με «Μείωση κίνησης» οι κάρτες αλλάζουν χωρίς ολίσθηση. */
+        var roi = reduced ? 0 : how.roi || 0, vima = how.vima || 5000;
+        var step = 1, max = 0, dir = 1, pos = 0, last = 0, raf = 0, timer = 0, seen = false, held = false, over = false, x0 = null, s0 = 0, moved = false;
+        if (how.roi) t.classList.add('kar-roi');
         var size = function () { step = t.children[1].offsetLeft - t.children[0].offsetLeft || 1; max = t.scrollWidth - t.clientWidth; };
-        /* μία κάρτα τη φορά· στην άκρη γυρίζει προς τα πίσω */
-        var go = function () {
-            var x = t.scrollLeft; if (max < 8) return;
-            if (x >= max - 4) dir = -1; else if (x < 4) dir = 1;
-            t.scrollTo({ left: (Math.round(x / step) + dir) * step, behavior: 'smooth' });
+        var halt = function () { cancelAnimationFrame(raf); raf = 0; clearTimeout(timer); t.classList.remove('kar-go'); };
+        var free = function () { return seen && !held && !over && !document.hidden && max > 8; };
+        var drift = function (now) {
+            var dt = Math.min(50, now - last); last = now; pos += dir * roi * dt / 1000;
+            if (pos >= max) { pos = max; dir = -1; } else if (pos <= 0) { pos = 0; dir = 1; }
+            t.scrollLeft = pos; raf = requestAnimationFrame(drift);
         };
-        var plan = function (ms) { clearTimeout(timer); if (!reduced && auto && seen && !over && !document.hidden) timer = setTimeout(function () { go(); plan(auto); }, ms || auto); };
-        var pause = function () { plan(auto + 3000); };
-        ['touchstart', 'touchmove', 'touchend', 'wheel', 'keydown'].forEach(function (e) { t.addEventListener(e, pause, { passive: true }); });
-        t.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { over = true; plan(); } });
-        t.addEventListener('pointerleave', function () { over = false; plan(); });
-        t.addEventListener('focusin', function () { if (t.matches(':focus-visible') || t.querySelector(':focus-visible')) { over = true; plan(); } });
-        t.addEventListener('focusout', function () { over = false; plan(); });
+        var next = function () {
+            var a = t.scrollLeft; if (a >= max - 4) dir = -1; else if (a < 4) dir = 1;
+            var b = Math.max(0, Math.min(max, (Math.round(a / step) + dir) * step)), t0 = performance.now();
+            if (reduced) { t.scrollLeft = b; return run(vima); }
+            t.classList.add('kar-go');
+            (function f(now) {
+                var p = Math.max(0, Math.min(1, (now - t0) / 700)), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+                t.scrollLeft = a + (b - a) * e;
+                if (p < 1) raf = requestAnimationFrame(f); else { raf = 0; t.classList.remove('kar-go'); run(vima); }
+            })(t0);
+        };
+        var run = function (ms) {
+            halt(); if (!free()) return;
+            timer = setTimeout(function () {
+                if (!free()) return;
+                if (roi) { pos = t.scrollLeft; last = performance.now(); raf = requestAnimationFrame(drift); } else next();
+            }, ms);
+        };
+        /* ο επισκέπτης έχει πάντα προτεραιότητα: σταματά στο άγγιγμα, συνεχίζει 2,5″ αφού ηρεμήσει */
+        t.addEventListener('touchstart', function () { held = true; halt(); }, { passive: true });
+        ['touchend', 'touchcancel'].forEach(function (e) { t.addEventListener(e, function () { held = false; run(2500); }, { passive: true }); });
+        ['wheel', 'keydown'].forEach(function (e) { t.addEventListener(e, function () { run(2500); }, { passive: true }); });
+        t.addEventListener('scroll', function () { if (!raf && !held) run(Math.max(2500, roi ? 0 : vima)); }, { passive: true });
+        t.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { over = true; halt(); } });
+        t.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { over = false; run(600); } });
+        t.addEventListener('focusin', function () { if (t.querySelector(':focus-visible') || t.matches(':focus-visible')) { over = true; halt(); } });
+        t.addEventListener('focusout', function () { over = false; run(1500); });
         /* με το ποντίκι: κράτα και σύρε */
         t.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && e.button === 0) { x0 = e.clientX; s0 = t.scrollLeft; moved = false; } });
         window.addEventListener('pointermove', function (e) {
@@ -140,21 +166,17 @@
             if (!moved && Math.abs(e.clientX - x0) < 6) return;
             moved = true; t.classList.add('syrsimo'); t.scrollLeft = s0 - (e.clientX - x0);
         }, { passive: true });
-        window.addEventListener('pointerup', function () {
-            if (x0 === null) return; x0 = null; if (!moved) return;
-            t.scrollTo({ left: Math.round(t.scrollLeft / step) * step, behavior: reduced ? 'auto' : 'smooth' });
-            setTimeout(function () { t.classList.remove('syrsimo'); }, 450);
-        });
+        window.addEventListener('pointerup', function () { if (x0 === null) return; x0 = null; t.classList.remove('syrsimo'); });
         t.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
         t.addEventListener('dragstart', function (e) { e.preventDefault(); });
-        if ('ResizeObserver' in window) new ResizeObserver(size).observe(t); size();
-        if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; plan(Math.min(auto, 2500)); }, { threshold: 0.4 }).observe(t);
-        document.addEventListener('visibilitychange', function () { plan(); });
+        if ('ResizeObserver' in window) new ResizeObserver(size).observe(t); size(); window.addEventListener('load', size);
+        var io = new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; if (seen) run(roi ? 300 : vima / 2); else halt(); }, { threshold: 0.15 }); io.observe(t);
+        document.addEventListener('visibilitychange', function () { run(600); });
     };
-    kar($('netCases'), 6500, en ? 'Examples of cases' : 'Παραδείγματα υποθέσεων');
-    kar(document.querySelector('.rev-track'), 4000, en ? 'Client reviews' : 'Κριτικές πελατών');
-    kar($('newsGrid'), 5000, en ? 'Legal updates' : 'Νομικές εξελίξεις');
-    kar($('linksTrack'), 3000, en ? 'Useful links' : 'Χρήσιμοι σύνδεσμοι');
+    kar($('netCases'), { vima: 6500 }, en ? 'Examples of cases' : 'Παραδείγματα υποθέσεων');
+    kar(document.querySelector('.rev-track'), { roi: 38, vima: 4000 }, en ? 'Client reviews' : 'Κριτικές πελατών');
+    kar($('newsGrid'), { roi: 32, vima: 5000 }, en ? 'Legal updates' : 'Νομικές εξελίξεις');
+    kar($('linksTrack'), { roi: 38, vima: 3000 }, en ? 'Useful links' : 'Χρήσιμοι σύνδεσμοι');
 
     /* 9. Παραδείγματα: όποια κάρτα φαίνεται, το φως κατεβαίνει από ερώτηση σε ερώτηση */
     var cards = document.querySelectorAll('.net-case');

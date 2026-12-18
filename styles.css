@@ -252,6 +252,8 @@ html:not(.js) .svc-detail{padding-bottom:28px}
 .kar::-webkit-scrollbar{display:none}
 .kar>*{scroll-snap-align:start;flex-shrink:0}
 @media(hover:hover){.kar{cursor:grab}}
+.kar-roi,.kar-go{scroll-snap-type:none!important}
+.kar,.kar *{scroll-behavior:auto}
 .kar.syrsimo{scroll-snap-type:none;cursor:grabbing;user-select:none;-webkit-user-select:none}
 .rev-track,.links-track{gap:16px;margin-inline:calc(var(--px)*-1);padding-inline:max(var(--px),calc((100vw - var(--maxw))/2));scroll-padding-inline:max(var(--px),calc((100vw - var(--maxw))/2))}
 .rev-card{width:340px;flex-shrink:0;background:var(--ivory);border:1px solid var(--line-l);border-radius:10px;padding:24px 24px 20px;display:flex;flex-direction:column;gap:12px}
