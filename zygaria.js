@@ -9,6 +9,7 @@
  *   <div class="zygaria" data-zygaria="scroll" data-zg-target="#section"></div>
  *        ← «scroll»: η φάλαγγα γέρνει και ισορροπεί όσο προχωρά η κύλιση στο #section
  *   data-zg-tilt="16"   αρχική κλίση σε μοίρες (προεπιλογή 15)
+ *   data-zg-kontos="118" κοντύτερος κίονας κατά τόσες μονάδες· η βάση φτάνει ως το κάτω άκρο του στοιχείου
  *
  * Τι κάνει: SVG με χρυσή διαβάθμιση· οι γραμμές «σχεδιάζονται», μια λάμψη περνά
  * από πάνω, οι δίσκοι κρέμονται σαν εκκρεμή (μένουν κατακόρυφοι, ταλαντεύονται
@@ -27,9 +28,9 @@
     var uid = 0;
     var CX = 200, CY = 74, ARM = 140;                      /* άξονας και μήκος βραχίονα */
 
-    function svg(html) {
+    function svg(html, H) {
         var n = uid++;
-        return ('<svg class="zg-svg" viewBox="0 0 400 430" aria-hidden="true" focusable="false">' +
+        return ('<svg class="zg-svg" viewBox="0 0 400 ' + H + '" aria-hidden="true" focusable="false">' +
           '<defs>' +
             '<linearGradient id="zgG@" x1="0" y1="0" x2="1" y2="1">' +
               '<stop offset="0" stop-color="#F6E3B4"/><stop offset=".35" stop-color="#C9A35E"/>' +
@@ -50,13 +51,15 @@
     }
 
     function build(el) {
+        var cut = parseFloat(el.getAttribute('data-zg-kontos')) || 0, B = 418 - cut, H = cut ? B + 1 : 430;
+        if (cut) el.style.aspectRatio = '400/' + H;
         var g = function (stroke, extra) {
             extra = extra || '';
             return '<g fill="none" stroke-linecap="round" stroke-linejoin="round">' +
                 /* βάση: δύο σκαλοπάτια */
-                '<path class="zg-draw" d="M120 404 H280 V418 H120 Z M140 392 H260 V404 H140 Z" stroke="' + stroke + '" stroke-width="2"' + extra + '/>' +
+                '<path class="zg-draw" d="M120 ' + (B - 14) + ' H280 V' + B + ' H120 Z M140 ' + (B - 26) + ' H260 V' + (B - 14) + ' H140 Z" stroke="' + stroke + '" stroke-width="2"' + extra + '/>' +
                 /* κίονας με ραβδώσεις — ίδιο μοτίβο με το «N» του λογότυπου */
-                '<path class="zg-draw" d="M188 104 V392 M212 104 V392 M196 112 V384 M204 112 V384" stroke="' + stroke + '" stroke-width="2.4"' + extra + '/>' +
+                '<path class="zg-draw" d="M188 104 V' + (B - 26) + ' M212 104 V' + (B - 26) + ' M196 112 V' + (B - 34) + ' M204 112 V' + (B - 34) + '" stroke="' + stroke + '" stroke-width="2.4"' + extra + '/>' +
                 '<path class="zg-draw" d="M176 92 H224 L218 104 H182 Z" stroke="' + stroke + '" stroke-width="2"' + extra + '/>' +
                 /* κορυφή */
                 '<path class="zg-draw" d="M200 22 L210 36 L200 50 L190 36 Z M200 50 V64" stroke="' + stroke + '" stroke-width="2"' + extra + '/>' +
@@ -69,7 +72,7 @@
         };
         el.innerHTML = svg(
             '<circle class="zg-halo" cx="' + CX + '" cy="' + CY + '" r="70" fill="url(#zgH@)"/>' +
-            '<g class="zg-gold">' + g('url(#zgG@)') + '</g>');
+            '<g class="zg-gold">' + g('url(#zgG@)') + '</g>', H);
     }
 
     function mount(el) {

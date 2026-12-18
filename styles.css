@@ -71,7 +71,7 @@ svg use{color:inherit}
 .nav{position:fixed;top:0;left:0;right:0;z-index:500;height:70px;padding:0 var(--px);display:flex;align-items:center;justify-content:space-between;gap:30px;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
 .nav.solid,html.nav-open .nav{background:#14100B;border-bottom-color:var(--line)}
 .nav-brand{display:flex;align-items:center;gap:11px;min-height:44px}
-.nav-emblem{width:48px;height:auto}
+.nav-emblem{width:48px;height:auto;margin-left:-9px}/* το αρχείο έχει κενό στα πλάγια: το Ν πατά στο ίδιο άκρο με τα κείμενα */
 .nav-brand-name{font-family:var(--serif);font-size:18px;color:var(--ivory);white-space:nowrap}
 .nav-links{display:flex;align-items:center;gap:30px}
 .nav-links a{font-size:16px;color:var(--cream);opacity:.92;position:relative;padding:12px 0}
@@ -90,31 +90,37 @@ svg use{color:inherit}
 .nav-backdrop{position:fixed;inset:0;z-index:540;background:rgba(0,0,0,.45)}
 
 /* ═══ ΠΡΩΤΗ ΟΘΟΝΗ ═══ */
-.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px var(--px) 150px;position:relative;overflow:hidden;background:radial-gradient(140% 120% at 50% -10%,#2E1E0A 0%,#1A1208 35%,var(--bg) 65%)}
-.hero-glow{position:absolute;top:-20%;left:50%;transform:translateX(-50%);width:80vw;height:80vw;max-width:900px;max-height:900px;background:radial-gradient(circle,rgba(201,163,94,.13) 0%,transparent 60%);pointer-events:none}
-.hero-emblem-bg{position:absolute;width:min(66vh,560px);opacity:.2;top:50%;left:50%;transform:translate(-50%,-46%);pointer-events:none}
-.hero-emblem-bg svg{width:100%;height:auto;aspect-ratio:100/104;display:block}
-.hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;max-width:960px}
-.hero-badge{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:28px;font-weight:600;white-space:pre-line;line-height:1.9}
-.hero-emblem{width:100px;height:auto;margin-bottom:26px;filter:drop-shadow(0 6px 18px rgba(201,163,94,.25));animation:emblemIn 1.3s var(--ease) .15s both}
-@keyframes emblemIn{from{opacity:0;transform:scale(.4) rotate(-12deg)}60%{opacity:1}to{opacity:1;transform:none}}
-.hero-name{font-size:clamp(46px,9.4vw,128px);font-weight:500;color:var(--ivory);line-height:1;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .24em}
+/* Υπολογιστής: κείμενα αριστερά σε ενιαίο άκρο, Θέμιδα δεξιά, ανάμεσα σε μενού και λωρίδα επικοινωνίας */
+.hero{position:relative;overflow:hidden;background:var(--bg);display:grid;grid-template-columns:45fr 55fr;grid-template-rows:1fr auto;min-height:max(100vh,640px);min-height:max(100svh,640px);padding-top:70px}
+.hero-inner{grid-area:1/1;align-self:center;justify-self:center;width:min(100% - 2*var(--px),680px);padding:36px 0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;container-type:inline-size}
+.hero-foto{grid-area:1/2;position:relative;min-height:0;overflow:hidden;border-left:1px solid var(--gold)}
+.hero-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:47% 40%}
+.hero-top{display:flex;align-items:center;gap:20px;margin-bottom:clamp(20px,3.6vh,36px)}
+.hero-badge{font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:600;white-space:pre-line;line-height:1.9}
+.hero-emblem{width:84px;height:auto;margin:0 -11px 0 -15px}
+.hero-name{font-size:clamp(38px,14.15cqi,96px);font-weight:500;color:var(--ivory);line-height:1.04;display:flex;flex-wrap:nowrap;gap:0 .22em;white-space:nowrap;margin-left:-.03em}
 .hero-name.hl .hl-line{display:inline-block}
-.hero-role{font-size:clamp(14px,1.6vw,18px);letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-top:18px;padding-left:.5em;font-weight:500}
-.hero-rule{width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:28px 0}
-.hero-tag{font-family:var(--serif);font-size:var(--t-lead);color:var(--cream);font-weight:400}
-.hero-slogan{font-family:var(--serif);font-size:clamp(25px,3vw,40px);line-height:1.25;font-weight:500;color:var(--gold-lt);margin-top:18px}
+.hero-role{font-size:clamp(20px,4.6cqi,29px);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:12px;font-weight:500}
+.hero-rule{width:100%;height:1px;background:linear-gradient(90deg,var(--gold),rgba(201,163,94,.15));margin:clamp(20px,3.4vh,32px) 0}
+.hero-tag{font-family:var(--serif);font-size:clamp(16px,3.84cqi,26px);line-height:1.4;color:var(--cream);font-weight:400}
+.hero-slogan{font-family:var(--serif);font-size:clamp(19px,5.12cqi,35px);line-height:1.25;font-weight:500;color:var(--gold-lt);margin-top:10px}
 .hero-slogan span{display:inline-block}
-.hero-cta-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px;width:min(100%,600px)}
-.hero-cta-row .btn{width:100%;padding:14px 8px}
-html.js .hero-badge,html.js .hero-role,html.js .hero-rule,html.js .hero-tag,html.js .hero-slogan,html.js .hero-cta-row{animation:fadeUp 1s var(--ease) both}
+.hero-cta-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(22px,3.8vh,36px);width:100%}
+.hero-cta-row .btn{width:100%;padding:14px 6px}
+.hb-ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:no-preference){html.js .hero-foto img{animation:foto 1.8s var(--ease) both}}
+@container (max-width:500px){.hero-cta-row{gap:10px}.hero-cta-row .btn{flex-direction:column;gap:5px;padding:10px 4px}}
+/* τετράγωνη οθόνη υπολογιστή ή οριζόντιο τάμπλετ: χαμηλότερη πρώτη οθόνη, ώστε ζυγαριά και πρόσωπο να χωρούν */
+@media(min-width:861px) and (max-aspect-ratio:3/2){.hero{min-height:0}.hero-foto{min-height:calc(55vw/1.24)}.hero-foto img{object-position:30% 40%}}
+@keyframes foto{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+html.js .hero-top,html.js .hero-role,html.js .hero-rule,html.js .hero-tag,html.js .hero-slogan,html.js .hero-cta-row{animation:fadeUp 1s var(--ease) both}
 html.js .hero-role,html.js .hero-rule{animation-delay:.8s}
 html.js .hero-tag{animation-delay:.95s}
 html.js .hero-slogan{animation-delay:1.05s}
 html.js .hero-cta-row{animation-delay:1.15s}
 @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.hero-info{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;border-top:1px solid rgba(201,163,94,.18);background:rgba(14,11,7,.72);z-index:2}
-.hic{display:flex;align-items:center;gap:14px;padding:18px clamp(20px,3vw,44px);transition:background .3s}
+.hero-info{grid-area:2/1/3/3;position:relative;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(201,163,94,.18);background:rgba(14,11,7,.72);z-index:2}
+.hic{display:flex;align-items:center;justify-content:center;gap:14px;padding:18px clamp(20px,3vw,44px);transition:background .3s}
 .hic:not(:last-child){border-right:1px solid rgba(201,163,94,.18)}
 .hic:hover{background:rgba(201,163,94,.06)}
 .hic:hover .hic-val{color:var(--gold-lt)}
@@ -409,7 +415,6 @@ a.ci:hover .ci-go{opacity:1}
   .nav-close{display:flex;position:absolute;top:14px;right:16px;width:48px;height:48px;align-items:center;justify-content:center;font-size:34px;line-height:1;color:var(--cream)}
   .nav-links .nav-cta{color:var(--gold);opacity:1}
 
-  .hero{padding-bottom:100px}
   .hero-info{display:none}
   .about-grid{grid-template-columns:1fr;gap:40px}
   .about-text{text-align:center}
@@ -422,10 +427,24 @@ a.ci:hover .ci-go{opacity:1}
   /* καρουζέλ ως την άκρη της οθόνης, με την επόμενη κάρτα να φαίνεται */
   .net-cases{gap:14px;margin-inline:calc(var(--px)*-1);padding-inline:var(--px);scroll-padding-inline:var(--px)}
   .net-case{flex-basis:86%}
-  .hero{padding-top:92px}
-  .hero-badge{margin-bottom:18px}.hero-emblem{margin-bottom:18px}.hero-rule{margin:20px 0}
+  /* κινητό: η Θέμιδα επάνω σβήνει μέσα στη σελίδα, τα κείμενα στον ίδιο κεντρικό άξονα */
+  .hero{display:flex;flex-direction:column;align-items:center;min-height:100svh;padding:70px 0 18px}
+  .hero-foto{width:100%;flex:1 1 170px;min-height:170px;max-height:min(46svh,480px);border:0;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+  .hero-foto img{object-position:50% 0}
+  .hero-inner{width:auto;align-self:stretch;margin:0;padding:0 var(--px);align-items:center;text-align:center;container-type:normal}
+  .hero-emblem{display:none}
+  .hero-top{width:100%;justify-content:center;gap:14px;margin:0 0 6px}
+  .hero-top::before,.hero-top::after{content:'';flex:1;max-width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.hero-top::after{transform:scaleX(-1)}
+  .hero-badge{font-size:12px;letter-spacing:.2em;line-height:1.7}
+  .hero-name{font-size:clamp(42px,12.4vw,76px);justify-content:center;margin:0}
+  .hero-role{font-size:clamp(18px,5vw,24px);letter-spacing:.26em;padding-left:.26em;margin-top:6px}
+  .hero-rule{width:120px;margin:14px 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .hero-tag{font-size:18px;line-height:1.4;text-wrap:balance}
+  .hero-slogan{font-size:clamp(23px,6.6vw,32px);margin-top:10px}
   .hero-slogan span{display:block}
-  .hero-cta-row{margin-top:26px}
+  .hero-cta-row{margin-top:18px;gap:8px;max-width:560px}
+  .hero-cta-row .btn{flex-direction:column;gap:5px;padding:10px 2px;font-size:15px;min-height:64px}
+  .hb-ic{width:22px;height:22px}
   .manifesto-text{font-size:min(var(--t-h2),6.9vw)}
   .services .display{white-space:nowrap;font-size:min(var(--t-h2),6.3vw)}
 
@@ -441,12 +460,8 @@ a.ci:hover .ci-go{opacity:1}
 }
 @media(max-width:560px){
   .seg span{font-size:15px;padding:8px 2px}
-  .hero-badge{letter-spacing:.22em}
   .nav-brand-name{font-size:18px}
   .lang-btn{min-width:40px}
-  .hero-role{letter-spacing:.38em}
-  .hero-cta-row{gap:8px}
-  .hero-cta-row .btn{padding:14px 2px;font-size:15px;min-height:52px}
   .frow{grid-template-columns:1fr}
   .ci-cities{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .ci-city{padding:16px 12px}.ci-city-name{font-size:17px}.ci-city-note{font-size:13.5px;white-space:nowrap}
@@ -475,7 +490,7 @@ a.ci:hover .ci-go{opacity:1}
 .form-priv a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
 .form-hint{font-size:14px;line-height:1.5;color:#C9BFB1;margin-top:8px}
 @media(max-width:560px){.footer-bottom{padding-left:40px}}
-@media(max-width:380px){.nav{gap:10px}.nav-brand{gap:8px}.nav-emblem{width:40px}.nav-brand-name{font-size:16px}.hero{padding-top:84px}}
+@media(max-width:380px){.nav{gap:10px}.nav-brand{gap:8px}.nav-emblem{width:40px}.nav-brand-name{font-size:16px}}
 /* υπογραφή: πιο χαμηλά, με αέρα από τα στοιχεία του υποσέλιδου */
 .footer{--xsig-pad:34px 20px 18px}
 @media(max-width:860px){.footer{--xsig-pad:30px 12px 0}}

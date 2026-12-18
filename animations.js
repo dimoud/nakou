@@ -45,19 +45,6 @@
     }));
     if (top) top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); });
 
-    /* 4. Παράλλαξη πρώτης οθόνης (μόνο με ποντίκι) */
-    var inner = $('heroInner'), embBg = document.querySelector('.hero-emblem-bg');
-    if (fine && !reduced && inner) {
-        onScroll(frame(function () {
-            var s = window.scrollY, vh = window.innerHeight;
-            if (s > vh * 1.25) return;
-            var p = Math.min(s / vh, 1);
-            inner.style.transform = 'translateY(' + (s * 0.3) + 'px)';
-            inner.style.opacity = String(Math.max(0, 1 - p * 1.3));
-            if (embBg) embBg.style.transform = 'translate(-50%, calc(-46% + ' + (s * 0.14) + 'px)) scale(' + (1 + p * 0.14) + ')';
-        }));
-    }
-
     /* 5. Λέξεις που σχηματίζονται με την κύλιση: «Πίσω από κάθε υπόθεση, ένας άνθρωπος».
        Με animation-timeline: view() τις κινεί το CSS, εκτός κύριου νήματος. Αλλού, λίγες εγγραφές εδώ. Το κείμενο μένει ολόκληρο για αναγνώστες. */
     var css = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
