@@ -50,7 +50,8 @@
     put('hero.last', P.lastNameEl, P.lastNameEn);
     pair('hero.role', P, 'fullTitle');
     pair('hero.tagline', C.hero, 'tagline');
-    put('hero.cta1', 'Κλείστε ραντεβού', 'Book an appointment');
+    put('hero.call', 'Τηλέφωνο', 'Call');
+    put('hero.cta1', 'Ραντεβού', 'Appointment');
     put('hero.cta2', 'Υπηρεσίες', 'Services');
 
     put('hero.slogan1', C.footer.taglineEl.split('. ')[0] + '.', C.footer.taglineEn.split('. ')[0] + '.');
@@ -304,6 +305,7 @@
         }
 
         if ((el = $('mcbCall'))) el.href = K.phoneTel;
+        if ((el = $('heroCall'))) el.href = K.phoneTel;
     }
 
     // ── 3. ΜΕΝΟΥ ΚΙΝΗΤΟΥ (σε ΚΑΘΕ σελίδα, και στην προαποδομένη) ──────────────

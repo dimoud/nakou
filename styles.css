@@ -105,7 +105,8 @@ svg use{color:inherit}
 .hero-tag{font-family:var(--serif);font-size:var(--t-lead);color:var(--cream);font-weight:400}
 .hero-slogan{font-family:var(--serif);font-size:clamp(25px,3vw,40px);line-height:1.25;font-weight:500;color:var(--gold-lt);margin-top:18px}
 .hero-slogan span{display:inline-block}
-.hero-cta-row{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;justify-content:center}
+.hero-cta-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px;width:min(100%,600px)}
+.hero-cta-row .btn{width:100%;padding:14px 8px}
 html.js .hero-badge,html.js .hero-role,html.js .hero-rule,html.js .hero-tag,html.js .hero-slogan,html.js .hero-cta-row{animation:fadeUp 1s var(--ease) both}
 html.js .hero-role,html.js .hero-rule{animation-delay:.8s}
 html.js .hero-tag{animation-delay:.95s}
@@ -163,7 +164,18 @@ html.js .hero-cta-row{animation-delay:1.15s}
 .manifesto-zygaria{position:relative;width:min(340px,70vw);margin:0 auto clamp(28px,5vw,48px)}
 .manifesto-text{position:relative;max-width:1000px;margin:0 auto;text-align:center;font-family:var(--serif);font-weight:400;font-size:var(--t-h2);line-height:1.25;color:var(--ivory)}
 .mf-row{display:block}
-.mf-row strong{font-weight:700;color:var(--gold-lt)}
+.mf-row strong{font-weight:700;color:var(--gold-lt);display:inline-block;position:relative;white-space:nowrap}
+/* «περίπλοκος»: τα γράμματα μπλέκονται και ξεμπλέκονται · «όχι»: έρχεται στη θέση του και υπογραμμίζεται. Μόνο όσο φαίνονται (.mf-on) */
+.mf-g{display:inline-block}
+.mf-oxi::after{content:'';position:absolute;left:0;right:0;bottom:-.04em;height:3px;border-radius:2px;background:var(--gold);transform-origin:0 50%}
+@media(prefers-reduced-motion:no-preference){
+  .mf-on .mf-g{animation:mplegma 7s cubic-bezier(.35,0,.2,1) infinite;animation-delay:calc(var(--k)*45ms)}
+  .mf-on .mf-oxi{animation:oxi 7s cubic-bezier(.2,.9,.3,1) infinite}
+  .mf-on .mf-oxi::after{animation:grammi 7s cubic-bezier(.3,0,.1,1) infinite}
+}
+@keyframes mplegma{0%,9%,100%{transform:translate(var(--mx),var(--my)) rotate(var(--mr))}26%,88%{transform:none}}
+@keyframes oxi{0%,30%{transform:none}35%{transform:scale(1.32)}41%{transform:scale(.96)}45%,100%{transform:none}}
+@keyframes grammi{0%,36%{transform:scaleX(0)}48%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
 
 /* ═══ ΥΠΗΡΕΣΙΕΣ ═══ */
 .services{background:var(--ivory);color:var(--ink)}
@@ -236,7 +248,9 @@ html:not(.js) .svc-detail{padding-bottom:28px}
 .js .on .net-lead{opacity:1;transition:opacity .7s ease 2.4s}
 @keyframes fos{0%{opacity:0;transform:none}6%,90%{opacity:1}100%{opacity:0;transform:translateY(100%)}}
 .net-lead{border-top:1px solid var(--gold);padding-top:20px;font-family:var(--serif);font-size:21px;font-weight:500;color:var(--gold-lt);line-height:1.4}
-.net-note{text-align:center;max-width:680px;margin:clamp(30px,4vw,48px) auto 0;font-size:17px;color:var(--cream)}
+.net-note{text-align:center;margin:clamp(34px,4vw,54px) auto 0;font-family:var(--serif);font-size:21px;line-height:1.45;text-wrap:balance;color:var(--ivory)}
+.net-note strong{font-weight:700;color:var(--gold-lt)}
+@media(min-width:861px){.net-note{white-space:nowrap;font-size:clamp(17px,2.1vw,26px)}}
 
 /* ═══ ΚΡΙΤΙΚΕΣ ═══ */
 .reviews{background:var(--parch);color:var(--ink);overflow:hidden}
@@ -255,7 +269,7 @@ html:not(.js) .svc-detail{padding-bottom:28px}
 .kar-roi,.kar-go{scroll-snap-type:none!important}
 .kar,.kar *{scroll-behavior:auto}
 .kar.syrsimo{scroll-snap-type:none;cursor:grabbing;user-select:none;-webkit-user-select:none}
-.rev-track,.links-track{gap:16px;margin-inline:calc(var(--px)*-1);padding-inline:max(var(--px),calc((100vw - var(--maxw))/2));scroll-padding-inline:max(var(--px),calc((100vw - var(--maxw))/2))}
+.rev-track,.links-track,.nl-news-grid{gap:16px;margin-inline:calc(var(--px)*-1);padding-inline:max(var(--px),calc((100vw - var(--maxw))/2));scroll-padding-inline:max(var(--px),calc((100vw - var(--maxw))/2))}
 .rev-card{width:340px;flex-shrink:0;background:var(--ivory);border:1px solid var(--line-l);border-radius:10px;padding:24px 24px 20px;display:flex;flex-direction:column;gap:12px}
 .rev-stars{color:#B07D16;font-size:14px;letter-spacing:1px}
 .rev-text{font-family:var(--serif);font-size:18px;line-height:1.5;color:#3A332A;flex:1;font-weight:400}
@@ -266,7 +280,7 @@ html:not(.js) .svc-detail{padding-bottom:28px}
 /* ═══ ΝΕΑ + ΣΥΝΔΕΣΜΟΙ ═══ */
 .news-links{background:var(--bg)}
 .news-links .display{color:var(--ivory);margin-bottom:clamp(28px,4vw,44px)}
-.news-card{flex:0 0 calc(50% - 11px)}
+.news-card{flex:0 0 min(440px,82vw)}
 .news-card{border:1px solid var(--line);border-radius:10px;background:var(--bg2);padding:clamp(26px,3.2vw,42px);display:flex;flex-direction:column;gap:14px;transition:border-color .35s,background .35s}
 .news-card:hover{border-color:var(--gold);background:var(--panel)}
 .news-tag{font-size:14px;color:var(--gold);border:1px solid var(--line);padding:5px 12px;align-self:flex-start;border-radius:40px}
@@ -294,21 +308,25 @@ html:not(.js) .svc-detail{padding-bottom:28px}
 .contact-info{display:flex;flex-direction:column;gap:clamp(26px,3.4vw,40px)}
 .ci-cap{font-size:16px;color:var(--gold);margin-bottom:12px;font-weight:600}
 .ci-block{display:flex;flex-direction:column}
-.ci{display:flex;align-items:center;gap:16px;min-height:64px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--cream);transition:padding-left .35s var(--ease),color .35s}
+/* εικονίδιο και τίτλος στην ίδια γραμμή· η τιμή από κάτω, στοιχισμένη αριστερά με το εικονίδιο */
+.ci{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px 14px;padding:18px 0;border-bottom:1px solid var(--line);color:var(--cream);transition:padding-left .35s var(--ease),color .35s}
 a.ci:hover{padding-left:8px;color:var(--gold-lt)}
 .ci-ic{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0}
 .ci-ic svg{width:18px;height:18px}
 a.ci:hover .ci-ic{border-color:var(--gold);background:var(--gold-dim)}
-.ci-txt{display:flex;flex-direction:column;gap:3px;font-size:16px}
-.ci-txt b{font-weight:600;font-size:14px;color:var(--muted)}
+.ci-txt{display:contents;font-size:19px}
+.ci-txt>:not(b){grid-column:1/3;grid-row:2;font-size:19px;color:var(--ivory)}
+.ci-txt b{font-weight:600;font-size:16px;color:var(--cream)}
+.ci>.ci-go{grid-column:3;grid-row:1/3}
 .ci-go{margin-left:auto;color:var(--gold);opacity:.5;transition:.35s var(--ease)}
 a.ci:hover .ci-go{opacity:1}
 .ci-cities{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ci-city{display:flex;align-items:center;gap:12px;padding:16px 18px;border:1px solid var(--line);border-radius:8px;background:rgba(20,16,11,.4)}
-.ci-city-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;box-shadow:0 0 0 4px var(--gold-dim)}
+.ci-city{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 12px;padding:16px 18px;border:1px solid var(--line);border-radius:8px;background:rgba(20,16,11,.4)}
+.ci-city>div{display:contents}
+.ci-city-dot{margin-left:4px;width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;box-shadow:0 0 0 4px var(--gold-dim)}
 .ci-city-name{font-family:var(--serif);font-size:18px;color:var(--ivory);line-height:1.1}
-.ci-city-note{font-size:13px;color:var(--muted);margin-top:4px}
-.ci-book{grid-column:1/-1;min-height:64px;border-color:var(--gold);background:var(--gold-dim);transition:background .3s,border-color .3s}
+.ci-city-note{grid-column:1/-1;font-size:14px;color:var(--muted)}
+.ci-book{grid-column:1/-1;grid-template-columns:auto 1fr auto;min-height:64px;border-color:var(--gold);background:var(--gold-dim);transition:background .3s,border-color .3s}
 .ci-book .ci-city-name{color:var(--gold-lt)}
 .ci-book .ci-go{opacity:1}
 .ci-book:hover{background:var(--gold);border-color:var(--gold)}
@@ -403,8 +421,8 @@ a.ci:hover .ci-go{opacity:1}
   .about-bio-item{text-align:left}
   .contact-grid{grid-template-columns:1fr;gap:40px}
   /* καρουζέλ ως την άκρη της οθόνης, με την επόμενη κάρτα να φαίνεται */
-  .net-cases,.nl-news-grid{gap:14px;margin-inline:calc(var(--px)*-1);padding-inline:var(--px);scroll-padding-inline:var(--px)}
-  .net-case,.news-card{flex-basis:86%}
+  .net-cases{gap:14px;margin-inline:calc(var(--px)*-1);padding-inline:var(--px);scroll-padding-inline:var(--px)}
+  .net-case{flex-basis:86%}
   .hero{padding-top:92px}
   .hero-badge{margin-bottom:18px}.hero-emblem{margin-bottom:18px}.hero-rule{margin:20px 0}
   .hero-slogan span{display:block}
@@ -428,10 +446,11 @@ a.ci:hover .ci-go{opacity:1}
   .nav-brand-name{font-size:18px}
   .lang-btn{min-width:40px}
   .hero-role{letter-spacing:.38em}
-  .hero-cta-row{width:100%;flex-direction:column;gap:12px}
-  .hero-cta-row .btn{width:100%;padding:14px 18px}
+  .hero-cta-row{gap:8px}
+  .hero-cta-row .btn{padding:14px 2px;font-size:15px;min-height:52px}
   .frow{grid-template-columns:1fr}
-  .ci-cities{grid-template-columns:1fr 1fr}
+  .ci-cities{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ci-city{padding:16px 12px}.ci-city-name{font-size:17px}.ci-city-note{font-size:13.5px;white-space:nowrap}
   .rev-card{width:78vw;max-width:320px;padding:20px}
   .rev-text{font-size:18px}
   .link-pill{width:68vw;max-width:260px}
@@ -458,3 +477,6 @@ a.ci:hover .ci-go{opacity:1}
 .form-hint{font-size:14px;line-height:1.5;color:#C9BFB1;margin-top:8px}
 @media(max-width:560px){.footer-bottom{padding-left:40px}}
 @media(max-width:380px){.nav{gap:10px}.nav-brand{gap:8px}.nav-emblem{width:40px}.nav-brand-name{font-size:16px}.hero{padding-top:84px}}
+/* υπογραφή: πιο χαμηλά, με αέρα από τα στοιχεία του υποσέλιδου */
+.footer{--xsig-pad:34px 20px 18px}
+@media(max-width:860px){.footer{--xsig-pad:30px 12px 0}}

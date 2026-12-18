@@ -64,7 +64,13 @@
     }
     /* κινητό: η κάτω μπάρα «Κλήση | Ραντεβού» σκέπαζε τα πεδία· φεύγει όσο η φόρμα είναι στην οθόνη */
     var mcb = document.querySelector('.mcb');
-    if (mcb && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { mcb.classList.toggle('mcb-off', es[es.length - 1].isIntersecting); }, { rootMargin: '0px 0px -25% 0px' }).observe(form);
+    /* κρύβεται όσο φαίνεται η φόρμα ή τα τρία ίδια κουμπιά της πρώτης οθόνης */
+    if (mcb && 'IntersectionObserver' in window) {
+        var vis = {}, look = function (k, el, m) {
+            if (el) new IntersectionObserver(function (es) { vis[k] = es[es.length - 1].isIntersecting; mcb.classList.toggle('mcb-off', !!(vis.f || vis.h)); }, { rootMargin: m }).observe(el);
+        };
+        look('f', form, '0px 0px -25% 0px'); look('h', document.querySelector('.hero-cta-row'), '0px');
+    }
     function isAppt() { return !!(appt && appt.checked); }
     function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
     function sync() {

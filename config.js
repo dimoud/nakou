@@ -81,7 +81,7 @@ window.SITE_CONFIG = {
     ],
   },
 
-  /* απλό κείμενο, χωρίς κίνηση, έντονες μόνο οι κρίσιμες λέξεις (Δημήτρης, 17/12/2026) */
+  /* απλό κείμενο, κίνηση μόνο στις δύο έντονες λέξεις (Δημήτρης, 18/12/2026) */
   manifesto: [
     { el: 'Ο νόμος είναι <strong>περίπλοκος</strong>.', en: 'The law is <strong>complex</strong>.' },
     { el: 'Η σχέση μας <strong>όχι</strong>.', en: 'Our relationship is <strong>not</strong>.' },
@@ -169,8 +169,8 @@ window.SITE_CONFIG = {
         ],
         gainEl: 'Τα σημαντικά συμφωνούνται γραπτά από την αρχή.', gainEn: 'The important points are agreed in writing from the start.' },
     ],
-    noteEl: 'Όταν χρειάζεται και άλλη ειδικότητα, συνεργαζόμαστε με δικηγόρους σε όλη την Ελλάδα.',
-    noteEn: 'When another specialty is needed, we work with lawyers across Greece.',
+    noteEl: 'Όταν χρειάζεται και άλλη ειδικότητα, συνεργαζόμαστε με δικηγόρους σε <strong>όλη την Ελλάδα</strong>.',
+    noteEn: 'When another specialty is needed, we work with lawyers <strong>all over Greece</strong>.',
   },
 
   journey: {
