@@ -63,12 +63,13 @@ window.SITE_CONFIG = {
   },
 
   marquee: [
+    { el: 'Συντάξεις e-ΕΦΚΑ', en: 'e-EFKA pensions' },
+    { el: 'Φορολογικές διαφορές', en: 'Tax disputes' },
     { el: 'Δημόσιο δίκαιο', en: 'Public law' },
     { el: 'Ακίνητα', en: 'Property' },
     { el: 'Κτηματολόγιο', en: 'Land Registry' },
     { el: 'Κληρονομικά', en: 'Inheritance' },
     { el: 'Οικογενειακά', en: 'Family law' },
-    { el: 'Συντάξεις e-ΕΦΚΑ', en: 'e-EFKA pensions' },
   ],
 
   about: {
@@ -93,9 +94,9 @@ window.SITE_CONFIG = {
       textEl: 'Αναλαμβάνουμε υποθέσεις με το Δημόσιο και τους φορείς του, από την αίτηση ή την ένσταση ως το δικαστήριο.',
       textEn: 'We take on cases involving the Greek State and public bodies, from the first application or objection through to court.',
       points: [
+        { el: 'Συνταξιοδοτικά: πιστοποιημένη για τον e-ΕΦΚΑ, κύρια και επικουρική σύνταξη', en: 'Pensions: certified for e-EFKA, main and supplementary pension' },
+        { el: 'Φορολογικές διαφορές: ενστάσεις, προσφυγές, ανακοπές', en: 'Tax disputes: objections, appeals, challenges to enforcement' },
         { el: 'Διοικητικές υποθέσεις', en: 'Administrative cases' },
-        { el: 'Φορολογικές υποθέσεις', en: 'Tax cases' },
-        { el: 'Συντάξεις: πιστοποιημένη για τον e-ΕΦΚΑ, κύρια και επικουρική', en: 'Pensions: certified for e-EFKA, main and supplementary' },
         { el: 'Πειθαρχικές υποθέσεις', en: 'Disciplinary cases' },
       ] },
     { titleEl: 'Ακίνητα και Κτηματολόγιο', titleEn: 'Property and Land Registry',
