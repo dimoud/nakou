@@ -16,31 +16,39 @@
 
   var MSG = {
     el: { sending: 'Αποστολή…', success: 'Το μήνυμά σας στάλθηκε. Θα επικοινωνήσουμε σύντομα.',
-          error: 'Κάτι πήγε στραβά. Δοκιμάστε ξανά ή καλέστε μας.', network: 'Σφάλμα δικτύου. Ελέγξτε τη σύνδεσή σας.',
-          timeout: 'Η απάντηση άργησε. Πατήστε ξανά: αν έχει ήδη σταλεί, δεν θα σταλεί δεύτερη φορά.', invalid: 'Συμπληρώστε τα σημειωμένα πεδία.',
+          error: 'Δεν στάλθηκε. Δοκιμάστε ξανά ή καλέστε μας στο {tel}.', network: 'Δεν στάλθηκε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά, ή καλέστε μας στο {tel}.',
+          timeout: 'Η απάντηση άργησε. Πατήστε ξανά: αν έχει ήδη σταλεί, δεν θα σταλεί δεύτερη φορά. Ή καλέστε μας στο {tel}.', mail: 'Μήπως εννοείτε {x}; Διορθώστε το email ή πατήστε ξανά για να σταλεί όπως είναι.', invalid: 'Συμπληρώστε τα σημειωμένα πεδία.',
           notConfigured: 'Η φόρμα δεν έχει ρυθμιστεί ακόμα.',
           pickTime: 'Διαλέξτε ημέρα και ώρα για το ραντεβού.', apptHeld: 'Κρατήσαμε την ώρα και θα σας την επιβεβαιώσουμε με email:', apptSure: 'Το ραντεβού σας έκλεισε:',
           k_piasmeno: 'Η ώρα μόλις κλείστηκε. Διαλέξτε μία από τις ελεύθερες.', k_ora: 'Διαλέξτε ξανά ημέρα και ώρα.', k_stoixeia: 'Ελέγξτε όνομα, email και τηλέφωνο.',
-          k_orio: 'Έχετε ήδη ενεργά ραντεβού με αυτό το τηλέφωνο ή email. Για άλλο ένα, καλέστε μας.', k_sygxna: 'Δοκιμάστε ξανά σε λίγο ή καλέστε μας.', k_apasxolimeno: 'Δοκιμάστε ξανά σε λίγα δευτερόλεπτα.',
+          k_orio: 'Έχετε ήδη ενεργά ραντεβού με αυτό το τηλέφωνο ή email. Για άλλο ένα, καλέστε μας στο {tel}.', k_sygxna: 'Δοκιμάστε ξανά σε λίγο ή καλέστε μας στο {tel}.', k_apasxolimeno: 'Δοκιμάστε ξανά σε λίγα δευτερόλεπτα.',
           apptSubject: 'Αίτημα ραντεβού', weekend: 'Διαλέξτε ημέρα από Δευτέρα έως Παρασκευή.',
           apptOk: 'Λάβαμε το αίτημά σας. Θα σας απαντήσουμε για να κλείσουμε την ώρα.' },
     en: { sending: 'Sending…', success: 'Your message was sent. We will be in touch soon.',
-          error: 'Something went wrong. Please try again or call us.', network: 'Network error. Check your connection.',
-          timeout: 'The reply took too long. Press again: if it was already sent, it will not be sent twice.', invalid: 'Please complete the highlighted fields.',
+          error: 'It was not sent. Please try again or call us on {tel}.', network: 'It was not sent. Check your connection and try again, or call us on {tel}.',
+          timeout: 'The reply took too long. Press again: if it was already sent, it will not be sent twice. Or call us on {tel}.', mail: 'Did you mean {x}? Correct the email, or press again to send it as it is.', invalid: 'Please complete the highlighted fields.',
           notConfigured: 'The form is not configured yet.',
           pickTime: 'Please choose a day and time.', apptHeld: 'We are holding this time and will confirm it by email:', apptSure: 'Your appointment is booked:',
           k_piasmeno: 'That time was just taken. Please choose another.', k_ora: 'Please choose the day and time again.', k_stoixeia: 'Please check your name, email and phone.',
-          k_orio: 'You already have active appointments with this phone number or email. Please call us for another one.', k_sygxna: 'Please try again shortly or call us.', k_apasxolimeno: 'Please try again in a few seconds.',
+          k_orio: 'You already have active appointments with this phone number or email. For another one, please call us on {tel}.', k_sygxna: 'Please try again shortly or call us on {tel}.', k_apasxolimeno: 'Please try again in a few seconds.',
           apptSubject: 'Appointment request', weekend: 'Please choose a day from Monday to Friday.',
           apptOk: 'We received your request. We will reply to confirm the time.' }
   };
-  function T(k) { var l = (document.documentElement.lang || 'el').slice(0, 2); return (MSG[l] || MSG.el)[k]; }
+  function T(k, x) { var l = (document.documentElement.lang || 'el').slice(0, 2), c = (window.SITE_CONFIG || {}).contact || {}, m = (MSG[l] || MSG.el)[k]; return m && m.replace('{tel}', c.phone || '').replace('{x}', x || ''); }
+  /* Συνηθισμένα λάθη στο email: το αίτημα γράφεται, αλλά ο πελάτης δεν παίρνει ποτέ επιβεβαίωση και κανείς δεν το μαθαίνει */
+  function mailFix(e) {
+    var m = String(e).toLowerCase().match(/^([^@]+)@(.+)$/); if (!m) return '';
+    var d = m[2], n = d.replace(/\.(con|cim|vom|comm|cmo|ocm|co|om|cm|gr\.com)$/, '.com');
+    n = n.replace(/^(gmial|gmai|gmil|gamil|gmal|gnail|gmaill|gmali|gemail)\.com$/, 'gmail.com').replace(/^gmail\.gr$/, 'gmail.com').replace(/^(yaho|yahho|yhoo|yahooo)\.(com|gr)$/, 'yahoo.$2').replace(/^(hotmai|hotmial|homail|hotmal|hotmil)\.(com|gr)$/, 'hotmail.$2').replace(/^(outlok|outloo|outlock)\.com(\.gr)?$/, 'outlook.com$2');
+    return n !== d && /^(gmail|yahoo|hotmail|outlook|icloud|live|windowslive)\.(com|gr)$/.test(n) ? m[1] + '@' + n : '';
+  }
 
   function setStatus(el, msg, type) {
     if (!el) return;
     el.textContent = msg;
     el.className = type === 'success' ? 'status-success' : 'status-error';
     el.style.display = 'block';
+    var r = el.getBoundingClientRect(); if (r.bottom > innerHeight - 20 || r.top < 80) el.scrollIntoView({ block: 'center', behavior: 'smooth' });   // το μήνυμα να φαίνεται πάντα
   }
 
   function init() {
@@ -104,6 +112,8 @@
         return;
       }
 
+      var ml = form.elements.email, fix = ml ? mailFix(ml.value.trim()) : '';
+      if (fix && form.__mail !== ml.value) { form.__mail = ml.value; setStatus(status, T('mail', fix), 'error'); return; }
       if (LIVE && isAppt() && !pick.value()) { pick.ask(); setStatus(status, T('pickTime'), 'error'); return; }
       var btn = form.querySelector('[type="submit"]');
       var label = btn ? btn.textContent : '';
@@ -122,7 +132,7 @@
           setStatus(status, ap ? (j.katastasi === 'Επιβεβαιωμένο' ? T('apptSure') : T('apptHeld')) + ' ' + Rantevou.date(o.imerominia) + ', ' + o.ora + '.' : T('success'), 'success');
           form.reset(); if (ap) { pick.loaded = false; pick.reload(true); } sync();
           if (window.ccEvent) ccEvent('generate_lead', { form_id: ap ? 'rantevou' : 'clientContactForm' });
-        }, function (err) { free(); setStatus(status, T(err && err.name === 'AbortError' ? 'timeout' : 'network'), 'error'); });
+        }, function (err) { free(); setStatus(status, T(err && err.name === 'AbortError' ? 'timeout' : err instanceof TypeError ? 'network' : 'error'), 'error'); });
         return;
       }
 

@@ -369,6 +369,7 @@ a.ci:hover .ci-go{opacity:1}
 /* ελεύθερες ώρες (rantevou.js) */
 .rv{display:flex;flex-direction:column;gap:14px}
 .rv[hidden],.rv [hidden]{display:none!important}
+.rv-zone{font-size:15px;color:#C9BFB1;margin:0}
 .rv-head{font-size:16px;font-weight:600;color:var(--gold)}
 .rv-days{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
 .rv-hours{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}

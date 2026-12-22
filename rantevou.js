@@ -12,12 +12,14 @@
   var DAYS = { el: ['Κυρ', 'Δευ', 'Τρί', 'Τετ', 'Πέμ', 'Παρ', 'Σάβ'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };
   var FULL = { el: ['Κυριακή', 'Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
   var TX = {
-    el: { load: 'Φόρτωση ελεύθερων ωρών…', day: 'Διαλέξτε ημέρα', time: 'Διαλέξτε ώρα', none: 'Δεν υπάρχουν ελεύθερες ώρες σε αυτές τις ημέρες. Δείτε τις επόμενες.', prev: 'Προηγούμενες', next: 'Επόμενες', fail: 'Οι ώρες δεν φορτώθηκαν.', again: 'Δοκιμάστε ξανά' },
-    en: { load: 'Loading available times…', day: 'Choose a day', time: 'Choose a time', none: 'No available times on these days. Try the next ones.', prev: 'Previous', next: 'Next', fail: 'Times could not be loaded.', again: 'Try again' }
+    el: { load: 'Φόρτωση ελεύθερων ωρών…', day: 'Διαλέξτε ημέρα', time: 'Διαλέξτε ώρα', none: 'Δεν υπάρχουν ελεύθερες ώρες σε αυτές τις ημέρες. Δείτε τις επόμενες.', prev: 'Προηγούμενες', next: 'Επόμενες', fail: 'Οι ώρες δεν φορτώθηκαν. Δοκιμάστε ξανά ή καλέστε μας στο ', again: 'Δοκιμάστε ξανά', zone: 'Οι ώρες είναι ώρα Ελλάδας.' },
+    en: { load: 'Loading available times…', day: 'Choose a day', time: 'Choose a time', none: 'No available times on these days. Try the next ones.', prev: 'Previous', next: 'Next', fail: 'Times could not be loaded. Try again or call us on ', again: 'Try again', zone: 'All times are Greek time (Athens).' }
   };
   function lang() { return (document.documentElement.lang || 'el').slice(0, 2) === 'en' ? 'en' : 'el'; }
   function d(iso) { var p = iso.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); }
   function add(iso, n) { var x = d(iso); x.setDate(x.getDate() + n); return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); }
+  /* Επισκέπτης σε άλλη ζώνη ώρας (π.χ. ομογενής): να μην περάσει την ώρα για δική του */
+  function xeni() { try { var n = new Date(), f = function (z) { return n.toLocaleString('en-GB', { timeZone: z, day: '2-digit', hour: '2-digit', minute: '2-digit' }); }; return f('Europe/Athens') !== f(undefined); } catch (e) { return false; } }
   function dm(iso) { var p = iso.split('-'); return +p[2] + '/' + +p[1]; }
   function timed(url, opt) {
     var c = window.AbortController ? new AbortController() : null, t = c && setTimeout(function () { c.abort(); }, 45000);
@@ -57,6 +59,7 @@
     prev.type = next.type = 'button'; nav.appendChild(prev); nav.appendChild(next);
     msg.setAttribute('role', 'status'); hours.setAttribute('role', 'group'); hours.setAttribute('aria-label', t.time); strip.setAttribute('role', 'group'); strip.setAttribute('aria-label', t.day);
     [head, strip, nav, msg, hours].forEach(function (x) { root.appendChild(x); });
+    if (xeni()) root.insertBefore(el('p', 'rv-zone', t.zone), strip);
     prev.addEventListener('click', function () { var n = add(apo, -14); load(n < first ? first : n); });
     next.addEventListener('click', function () { load(add(apo, 14)); });
     function changed() { if (opt.onChange) opt.onChange(api.value()); }
@@ -74,7 +77,7 @@
         draw();
       }).catch(function () {
         if (my !== req) return;
-        msg.textContent = t.fail + ' '; var b = el('button', 'rv-go', t.again); b.type = 'button'; b.addEventListener('click', function () { load(from); }); msg.appendChild(b);
+        msg.textContent = t.fail + (((window.SITE_CONFIG || {}).contact || {}).phone || '') + '. '; var b = el('button', 'rv-go', t.again); b.type = 'button'; b.addEventListener('click', function () { load(from); }); msg.appendChild(b);
       });
     }
     function draw() {

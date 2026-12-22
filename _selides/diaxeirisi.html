@@ -141,6 +141,9 @@ dialog{margin:auto;max-height:calc(100dvh - 24px);border:0;border-radius:12px;pa
     TABS.forEach(function (t) { $('tabs').appendChild(h('button', { type: 'button', 'aria-current': String(tab === t[0]), on: ['click', function () { tab = t[0]; draw(); }] }, t[1], n[t[0]] ? h('i', {}, String(n[t[0]])) : null)); });
     var v = $('v'); v.textContent = '';
     if (D.ypoloipo_email <= 15) v.appendChild(h('p', { cls: 'c' }, 'Απομένουν ' + D.ypoloipo_email + ' email για σήμερα. Οι πελάτες ίσως δεν ειδοποιηθούν αυτόματα.'));
+    /* πόλη που δέχεται ραντεβού χωρίς διεύθυνση: ο πελάτης παίρνει «θα σας τη στείλουμε» */
+    seira().forEach(function (t) { var o = D.rythmiseis.orario[t] || {}; if (t === 'tilefono' || D.rythmiseis.dieythinsi[t] || !Object.keys(o).some(function (d) { return o[d]; })) return;
+      v.appendChild(h('p', { cls: 'c' }, 'Κλείνονται ραντεβού για ' + D.topoi[t].el + ' χωρίς διεύθυνση: ο πελάτης δεν ξέρει πού να έρθει. ', btn('Συμπλήρωση', '', function () { tab = 'rythmiseis'; draw(); }))); });
     ({ aitimata: vA, rantevou: vR, minimata: vM, xronos: vX, rythmiseis: vS })[tab](v);
   }
   function row(r) {
@@ -181,9 +184,15 @@ dialog{margin:auto;max-height:calc(100dvh - 24px);border:0;border-radius:12px;pa
     var box = h('div', { cls: 'hrs' }), m = h('p', { cls: 'e', role: 'status' }), x = null, q = 0;
     var d = h('input', { type: 'date', min: D.simera, on: ['change', go] });
     function go() { x = null; onx(null); box.textContent = ''; if (!d.value) return; var my = ++q; m.textContent = 'Φόρτωση…';
-      call('wres', { topos: topos(), apo: d.value, imeres: 1, ektos: ektos }).then(function (j) { if (my !== q) return; var w = j.ok && j.imeres[0].imerominia === d.value ? j.imeres[0].wres : []; m.textContent = w.length ? '' : 'Καμία ελεύθερη ώρα αυτή την ημέρα.';
+      call('wres', { topos: topos(), apo: d.value, imeres: 1, ektos: ektos }).then(function (j) { if (my !== q) return; var w = j.ok && j.imeres[0].imerominia === d.value ? j.imeres[0].wres : []; m.textContent = w.length ? '' : giati(topos(), d.value, ektos);
         w.forEach(function (t) { var b = h('button', { type: 'button', 'aria-pressed': 'false', on: ['click', function () { box.querySelectorAll('button').forEach(function (k) { k.setAttribute('aria-pressed', String(k === b)); }); x = { imerominia: d.value, ora: t }; onx(x); }] }, t); box.appendChild(b); }); }, function () { m.textContent = 'Δεν φορτώθηκαν οι ώρες.'; }); }
     return { el: h('div', {}, h('label', {}, 'Ημέρα', d), box, m), go: go };
+  }
+  /* γιατί δεν βγήκε ώρα: κλειστή ημέρα, άλλη πόλη ή γεμάτη */
+  function giati(topos, imer, ektos) {
+    if (D.kleisimata.some(function (k) { return k.imerominia === imer && k.apo === '00:00' && k.eos === '24:00'; })) return 'Η ημέρα είναι κλειστή. Ανοίγει από τις «Κλειστές ημέρες».';
+    var a = D.rantevou.filter(function (r) { return r.imerominia === imer && r.id !== ektos && /^(Αίτημα|Επιβεβαιωμένο)$/.test(r.katastasi) && topos !== 'tilefono' && r.topos !== 'tilefono' && r.topos !== topos; })[0];
+    return a ? 'Υπάρχει ήδη ' + (a.katastasi === 'Αίτημα' ? 'αίτημα' : 'ραντεβού') + ' στην άλλη πόλη: ' + D.topoi[a.topos].el + ', ' + a.ora + ', ' + a.onoma + '.' : 'Καμία ελεύθερη ώρα αυτή την ημέρα.';
   }
   function slot(title, topos, id, fn) { var x = null, b; var s = slotPick(function () { return topos; }, id, function (v) { x = v; if (b) b.disabled = !v; }); b = modal(title, [s.el], 'Αποθήκευση', function (k) { fn(k, x); }); b.disabled = true; }
   function field(l, at) { var i = h('input', at); return { i: i, el: h('label', { style: 'margin-top:12px' }, l, i) }; }

@@ -8,7 +8,7 @@
 <title>Το ραντεβού σας · Γεωργία Νάκου</title>
 <script>if(/[?&]lang=en/.test(location.search))document.documentElement.lang='en';</script>
 <link rel="icon" href="../favicon.png" type="image/png">
-<link rel="stylesheet" href="../styles.css?v=7041f4a3">
+<link rel="stylesheet" href="../styles.css?v=7e8bb68a">
 <style>
 body{min-height:100vh;display:flex;flex-direction:column;padding-bottom:0}
 .rp-top{display:flex;align-items:center;justify-content:center;gap:12px;padding:26px 20px;font-family:var(--serif);font-size:22px}
@@ -25,16 +25,16 @@ body{min-height:100vh;display:flex;flex-direction:column;padding-bottom:0}
 <a class="rp-top" href="../"><img src="../nakou-monogram-96.webp" alt="" width="48" height="29">Γεωργία Νάκου</a>
 <main class="rp" id="main"><h1 id="h">Το ραντεβού σας</h1><p id="m" role="status"></p><dl id="dl" hidden></dl><div id="pick" hidden></div><div class="rp-act" id="act"></div></main>
 <script src="../config.js?v=d3679890"></script>
-<script src="../rantevou.js?v=f4f220d7"></script>
+<script src="../rantevou.js?v=4ee3db47"></script>
 <script>
 (function () {
   'use strict';
   var L = Rantevou.lang(), en = L === 'en', C = window.SITE_CONFIG, tok = location.hash.slice(1), rv = null;
   var X = en ? { t: 'Your appointment', load: 'Loading…', no: 'We could not find this appointment. Please call us on ', net: 'Connection problem. Please try again or call us on ', day: 'Day', time: 'Time', place: 'Where', st: 'Status',
-      ch: 'Change time', ca: 'Cancel appointment', sure: 'Cancel this appointment?', yes: 'Yes, cancel it', back: 'Go back', save: 'Keep this time', late: 'It is too late to change this online. Please call us on ', done: 'Your appointment was cancelled.', moved: 'Your new time was sent.', taken: 'That time was just taken. Please choose another.',
+      ch: 'Change time', ca: 'Cancel appointment', sure: 'Cancel this appointment?', yes: 'Yes, cancel it', back: 'Go back', lose: 'Your current time is released as soon as you choose another. The new time needs our confirmation.', save: 'Keep this time', late: 'It is too late to change this online. Please call us on ', done: 'Your appointment was cancelled.', moved: 'Your new time was sent.', taken: 'That time was just taken. Please choose another.',
       S: { 'Αίτημα': 'Waiting for confirmation', 'Επιβεβαιωμένο': 'Confirmed', 'Ακυρώθηκε': 'Cancelled', 'Απορρίφθηκε': 'Not possible', 'Έγινε': 'Completed', 'Δεν ήρθε': 'Missed' }, P: { athina: 'Athens', thessaloniki: 'Thessaloniki', tilefono: 'By phone' } }
     : { t: 'Το ραντεβού σας', load: 'Φόρτωση…', no: 'Δεν βρήκαμε αυτό το ραντεβού. Καλέστε μας στο ', net: 'Πρόβλημα σύνδεσης. Δοκιμάστε ξανά ή καλέστε μας στο ', day: 'Ημέρα', time: 'Ώρα', place: 'Πού', st: 'Κατάσταση',
-      ch: 'Αλλαγή ώρας', ca: 'Ακύρωση ραντεβού', sure: 'Να ακυρωθεί το ραντεβού;', yes: 'Ναι, ακύρωση', back: 'Πίσω', save: 'Θέλω αυτή την ώρα', late: 'Η αλλαγή δεν γίνεται πια από εδώ. Καλέστε μας στο ', done: 'Το ραντεβού ακυρώθηκε.', moved: 'Η νέα ώρα στάλθηκε.', taken: 'Η ώρα μόλις κλείστηκε. Διαλέξτε άλλη.',
+      ch: 'Αλλαγή ώρας', ca: 'Ακύρωση ραντεβού', sure: 'Να ακυρωθεί το ραντεβού;', yes: 'Ναι, ακύρωση', back: 'Πίσω', lose: 'Μόλις διαλέξετε άλλη ώρα, η τωρινή αποδεσμεύεται. Η νέα χρειάζεται δική μας επιβεβαίωση.', save: 'Θέλω αυτή την ώρα', late: 'Η αλλαγή δεν γίνεται πια από εδώ. Καλέστε μας στο ', done: 'Το ραντεβού ακυρώθηκε.', moved: 'Η νέα ώρα στάλθηκε.', taken: 'Η ώρα μόλις κλείστηκε. Διαλέξτε άλλη.',
       S: { 'Αίτημα': 'Περιμένει επιβεβαίωση', 'Επιβεβαιωμένο': 'Επιβεβαιωμένο', 'Ακυρώθηκε': 'Ακυρώθηκε', 'Απορρίφθηκε': 'Δεν έγινε δεκτό', 'Έγινε': 'Ολοκληρώθηκε', 'Δεν ήρθε': 'Δεν πραγματοποιήθηκε' }, P: { athina: 'Αθήνα', thessaloniki: 'Θεσσαλονίκη', tilefono: 'Τηλεφωνικά' } };
   var $ = function (i) { return document.getElementById(i); };
   document.title = X.t + ' · ' + (en ? C.profile.displayNameEn : C.profile.displayNameEl); $('h').textContent = X.t;
@@ -54,7 +54,7 @@ body{min-height:100vh;display:flex;flex-direction:column;padding-bottom:0}
   function cancel() { clear(); $('m').textContent = X.sure; btn(X.yes, true, function (b) { run(b, 'akyrosi', {}, X.done); }); btn(X.back, false, function () { show(); }); }
   var pk = null;
   function change() {
-    clear(); $('pick').hidden = false; $('m').textContent = '';
+    clear(); $('pick').hidden = false; $('m').textContent = rv.katastasi === 'Επιβεβαιωμένο' ? X.lose : '';
     var s = btn(X.save, true, function (b) { run(b, 'allagi', pk.value(), X.moved); }); s.disabled = true; btn(X.back, false, function () { show(); });
     pk = Rantevou.picker($('pick'), { topos: function () { return rv.topos; }, onChange: function (v) { s.disabled = !v; } }); pk.reload();
   }
