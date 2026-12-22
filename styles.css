@@ -192,14 +192,14 @@ html.js .hero-cta-row{animation-delay:1.15s}
 .svc-h{font:inherit}
 .svc-row{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:clamp(18px,4vw,56px);align-items:baseline;padding:clamp(24px,3.2vw,38px) 0;text-align:left;transition:padding-left .4s var(--ease),background .4s}
 .svc-row:hover{padding-left:16px;background:linear-gradient(90deg,var(--gold-dim),transparent)}
-.svc-n{font-family:var(--serif);font-size:var(--t-lead);color:var(--gold-ink)}
+.svc-n{width:14px;font-size:11px;line-height:1;color:var(--gold-ink);transform:translateY(-.15em)}  /* κουκκίδα αντί για αρίθμηση (Γεωργία 22/12/2026) */
 .svc-title{font-family:var(--serif);font-weight:500;font-size:var(--t-h3);line-height:1.15;color:var(--ink)}
 .svc-arrow{font-size:28px;line-height:1;color:var(--gold-ink);transition:transform .4s var(--ease)}
 .svc-open .svc-arrow{transform:rotate(45deg)}
 .svc-detail-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
 .svc-detail-wrap>*{overflow:hidden}
 .svc-open .svc-detail-wrap{grid-template-rows:1fr}
-.svc-detail{font-size:16px;color:var(--muted-d);line-height:1.75;max-width:70ch;padding:0 0 0 calc(clamp(18px,4vw,56px) + 2.2em)}
+.svc-detail{font-size:16px;color:var(--muted-d);line-height:1.75;max-width:70ch;padding:0 0 0 calc(clamp(18px,4vw,56px) + 14px)}
 .svc-open .svc-detail{padding-bottom:28px}
 .svc-points{margin-top:14px;display:grid;gap:8px}
 .svc-points li{position:relative;padding-left:20px;color:var(--ink)}
@@ -256,7 +256,7 @@ html:not(.js) .svc-detail{padding-bottom:28px}
 .net-lead{border-top:1px solid var(--gold);padding-top:20px;font-family:var(--serif);font-size:21px;font-weight:500;color:var(--gold-lt);line-height:1.4}
 .net-note{text-align:center;margin:clamp(34px,4vw,54px) auto 0;font-family:var(--serif);font-size:21px;line-height:1.45;text-wrap:balance;color:var(--ivory)}
 .net-note strong{font-weight:700;color:var(--gold-lt)}
-@media(min-width:861px){.net-note{white-space:nowrap;font-size:clamp(17px,2.1vw,26px)}}
+@media(min-width:861px){.net-note{max-width:46ch;font-size:clamp(19px,1.7vw,24px)}}  /* μεγαλύτερο κείμενο από 22/12: σε γραμμές, ισορροπημένο */
 
 /* ═══ ΚΡΙΤΙΚΕΣ ═══ */
 .reviews{background:var(--parch);color:var(--ink);overflow:hidden}

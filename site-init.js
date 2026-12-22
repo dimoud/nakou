@@ -217,7 +217,7 @@
                 var n = i + 1;
                 return '<div class="svc-item" data-reveal>' +
                     '<h3 class="svc-h"><button class="svc-row" type="button" aria-expanded="false" aria-controls="svc' + n + '">' +
-                    '<span class="svc-n" aria-hidden="true">' + pad(n) + '</span>' +
+                    '<span class="svc-n" aria-hidden="true">◆</span>' +
                     t('span', 's' + n + '.title', 'svc-title') +
                     '<span class="svc-arrow" aria-hidden="true">+</span></button></h3>' +
                     '<div class="svc-detail-wrap" id="svc' + n + '"><div class="svc-detail">' + t('p', 's' + n + '.text') +

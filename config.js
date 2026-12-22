@@ -90,11 +90,22 @@ window.SITE_CONFIG = {
 
   /* Οι βασικοί τομείς της (μηνύματα 17/12/2026). Το 5ο μένει από τον παλιό κατάλογο μέχρι να απαντήσει αν το κρατά. */
   services: [
+    /* Πρώτο κατά απαίτηση της Γεωργίας (22/12/2026), με τα βήματα της παλιάς ενότητας e-ΕΦΚΑ */
+    { titleEl: 'Συνταξιοδοτικό, Κοινωνικοασφαλιστικό και Εργατικό Δίκαιο', titleEn: 'Pension, Social Security and Labour Law',
+      textEl: 'Πιστοποιημένη για τον e-ΕΦΚΑ. Αναλαμβάνουμε κύριες και επικουρικές συντάξεις, ασφαλιστικές και εργατικές υποθέσεις.',
+      textEn: 'Certified for e-EFKA. We handle main and supplementary pensions, social security and employment cases.',
+      points: [
+        { el: 'Καταμέτρηση ενσήμων και έλεγχος ασφαλιστικού ιστορικού', en: 'Counting your contribution stamps and reviewing your insurance history' },
+        { el: 'Αναγνώριση χρόνων ασφάλισης', en: 'Recognition of insured periods' },
+        { el: 'Υπολογισμός του ποσού της σύνταξης', en: 'Calculating the pension amount' },
+        { el: 'Σενάρια συνταξιοδότησης: πότε και πώς σας συμφέρει', en: 'Retirement scenarios: when and how it pays to retire' },
+        { el: 'Αίτηση κύριας και επικουρικής σύνταξης', en: 'Main and supplementary pension application' },
+        { el: 'Διεκπεραίωση ως την απονομή', en: 'Follow-through until the pension is awarded' },
+      ] },
     { titleEl: 'Δημόσιο Δίκαιο', titleEn: 'Public Law',
       textEl: 'Αναλαμβάνουμε υποθέσεις με το Δημόσιο και τους φορείς του, από την αίτηση ή την ένσταση ως το δικαστήριο.',
       textEn: 'We take on cases involving the Greek State and public bodies, from the first application or objection through to court.',
       points: [
-        { el: 'Συνταξιοδοτικά: πιστοποιημένη για τον e-ΕΦΚΑ, κύρια και επικουρική σύνταξη', en: 'Pensions: certified for e-EFKA, main and supplementary pension' },
         { el: 'Φορολογικές διαφορές: ενστάσεις, προσφυγές, ανακοπές', en: 'Tax disputes: objections, appeals, challenges to enforcement' },
         { el: 'Διοικητικές υποθέσεις', en: 'Administrative cases' },
         { el: 'Πειθαρχικές υποθέσεις', en: 'Disciplinary cases' },
@@ -170,8 +181,8 @@ window.SITE_CONFIG = {
         ],
         gainEl: 'Τα σημαντικά συμφωνούνται γραπτά από την αρχή.', gainEn: 'The important points are agreed in writing from the start.' },
     ],
-    noteEl: 'Όταν χρειάζεται και άλλη ειδικότητα, συνεργαζόμαστε με δικηγόρους σε <strong>όλη την Ελλάδα</strong>.',
-    noteEn: 'When another specialty is needed, we work with lawyers <strong>all over Greece</strong>.',
+    noteEl: 'Διαρκής συνεργασία με δίκτυο δικηγόρων <strong>σε όλη την Ελλάδα</strong> για υποθέσεις τις οποίες δεν μπορεί να αναλάβει το γραφείο μας (διατηρώντας πάντοτε την εποπτεία της υπόθεσης και την άμεση επικοινωνία σας μαζί μας).',
+    noteEn: 'Ongoing cooperation with a network of lawyers <strong>throughout Greece</strong> for cases our office cannot take on (we always keep oversight of the case, and you stay in direct contact with us).',
   },
 
   journey: {
