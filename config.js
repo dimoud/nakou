@@ -44,8 +44,8 @@ window.SITE_CONFIG = {
 
   assets: {
     logo: 'nakou-monogram-200.webp',
-    photo: 'georgia-nakou-960.webp',
-    photoSmall: 'georgia-nakou-560.webp',
+    photo: 'georgia-nakou-b-960.webp',
+    photoSmall: 'georgia-nakou-b-560.webp',
     heroSlides: [],
   },
 
@@ -136,8 +136,21 @@ window.SITE_CONFIG = {
     headingEl: 'Βλέπουμε ολόκληρη την υπόθεση', headingEn: 'We look at the whole case',
     textEl: 'Εξετάζουμε κάθε πλευρά από την αρχή και μένουμε υπεύθυνοι ως το τέλος. Μια κληρονομιά μπορεί να κρύβει χρέη και ένα ακίνητο προσημειώσεις.',
     textEn: 'We examine every side from the start and stay responsible to the end. An inheritance can hide debts, and a property can hide mortgage notices.',
-    /* 6 περιπτώσεις σε καρουζέλ. Τίτλος = η κατάσταση του πελάτη, σημεία = οι ερωτήσεις που απαντάμε (17/12/2026) */
+    /* 7 περιπτώσεις σε καρουζέλ, σειρά Γεωργίας 26/12/2026: σύνταξη, Δημόσιο, ακίνητο, οι υπόλοιπες. Τίτλος = η κατάσταση του πελάτη, σημεία = οι ερωτήσεις που απαντάμε (17/12/2026) */
     cases: [
+      { titleEl: 'Ετοιμάζεστε για σύνταξη', titleEn: 'You are preparing to retire',
+        parts: [
+          { whatEl: 'Πόσα χρόνια ασφάλισης έχετε;', whatEn: 'How many insurance years do you have?' },
+          { whatEl: 'Δικαιούστε και επικουρική;', whatEn: 'Are you entitled to a supplementary pension?' },
+          { whatEl: 'Πότε συμφέρει να καταθέσετε;', whatEn: 'When is the best time to apply?' },
+        ],
+        gainEl: 'Ξέρετε τι δικαιούστε πριν καταθέσετε την αίτηση.', gainEn: 'You know what you are entitled to before you apply.' },
+      { titleEl: 'Έχετε υποθέσεις με το Δημόσιο', titleEn: 'You have a case with the State',
+        parts: [
+          { whatEl: 'Σας έχει επιβληθεί πρόστιμο;', whatEn: 'Have you been fined?' },
+          { whatEl: 'Πώς προσβάλλεται;', whatEn: 'How can it be challenged?' },
+        ],
+        gainEl: 'Ενστάσεις και δικαστική προστασία από τον πρώτο έως τον τελευταίο βαθμό.', gainEn: 'Administrative objections and court protection, from the first to the final instance.' },
       { titleEl: 'Αγοράζετε ακίνητο', titleEn: 'You are buying a property',
         parts: [
           { whatEl: 'Είναι καθαροί οι τίτλοι;', whatEn: 'Are the titles clear?' },
@@ -166,14 +179,7 @@ window.SITE_CONFIG = {
           { whatEl: 'Τι χρειάζεται για την εξάλειψη;', whatEn: 'What is needed to remove it?' },
         ],
         gainEl: 'Παρακολουθούμε τη διαδικασία ως την τελική εγγραφή.', gainEn: 'We follow the procedure through to the final entry.' },
-      { titleEl: 'Ετοιμάζεστε για σύνταξη', titleEn: 'You are preparing to retire',
-        parts: [
-          { whatEl: 'Πόσα χρόνια ασφάλισης έχετε;', whatEn: 'How many insurance years do you have?' },
-          { whatEl: 'Δικαιούστε και επικουρική;', whatEn: 'Are you entitled to a supplementary pension?' },
-          { whatEl: 'Πότε συμφέρει να καταθέσετε;', whatEn: 'When is the best time to apply?' },
-        ],
-        gainEl: 'Ξέρετε τι δικαιούστε πριν καταθέσετε την αίτηση.', gainEn: 'You know what you are entitled to before you apply.' },
-      { titleEl: 'Χωρίζετε με κοινή συμφωνία', titleEn: 'You are divorcing by mutual consent',
+      { titleEl: 'Χωρίζετε με διαζύγιο ή λύση συμφώνου συμβίωσης', titleEn: 'You are separating by divorce or by dissolving a civil partnership',
         parts: [
           { whatEl: 'Σε τι έχετε ήδη συμφωνήσει;', whatEn: 'What have you already agreed on?' },
           { whatEl: 'Τι θα ισχύει για επιμέλεια και διατροφή;', whatEn: 'What will apply to custody and maintenance?' },
