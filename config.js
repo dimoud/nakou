@@ -76,7 +76,7 @@ window.SITE_CONFIG = {
     headingEl: 'Πίσω από κάθε υπόθεση, ένας άνθρωπος.',
     headingEn: 'Behind every case, a person.',
     points: [
-      { el: 'Δικηγόρος του Δικηγορικού Συλλόγου Αθηνών', en: 'Member of the Athens Bar Association' },
+      { el: 'Δικηγόρος Παρ’ Αρείω Πάγω', en: 'Lawyer at the Supreme Court' },
       { el: 'Πιστοποιημένη για συντάξεις e-ΕΦΚΑ', en: 'Certified for e-EFKA pension cases' },
       { el: 'Σαφής ενημέρωση σε κάθε στάδιο', en: 'Clear updates at every stage' },
     ],
