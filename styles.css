@@ -93,8 +93,15 @@ svg use{color:inherit}
 /* Υπολογιστής: κείμενα αριστερά σε ενιαίο άκρο, Θέμιδα δεξιά, ανάμεσα σε μενού και λωρίδα επικοινωνίας */
 .hero{position:relative;overflow:hidden;background:var(--bg);display:grid;grid-template-columns:45fr 55fr;grid-template-rows:1fr auto;min-height:max(100vh,640px);min-height:max(100svh,640px);padding-top:70px}
 .hero-inner{grid-area:1/1;align-self:center;justify-self:center;width:min(100% - 2*var(--px),680px);padding:36px 0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;container-type:inline-size}
-.hero-foto{grid-area:1/2;position:relative;min-height:0;overflow:hidden;border-left:1px solid var(--gold)}
-.hero-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:36% 40%}
+.hero-foto{--fx:36%;--fy:40%;grid-area:1/2;position:relative;min-height:0;overflow:hidden;border-left:1px solid var(--gold);container-type:size}
+.hero-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fx) var(--fy)}
+/* themida.js: κουτί ίδιο με το object-fit:cover της φωτογραφίας */
+.tz{--w:max(100cqw,150cqh);position:absolute;width:var(--w);height:calc(var(--w)/1.5);left:calc((100cqw - var(--w))*var(--nx,.36));top:calc((100cqh - var(--w)/1.5)*var(--ny,.4));pointer-events:none}
+.tz span{position:absolute;display:block}
+.tz-z{inset:0}
+.tz-p{left:0;top:0;height:100%;overflow:hidden;-webkit-mask:linear-gradient(100deg,transparent 6%,#000 50%,transparent 94%);mask:linear-gradient(100deg,transparent 6%,#000 50%,transparent 94%)}
+.tz-m{left:0;top:0;height:100%}
+html .hero-foto .tz img{position:static;display:block;width:100%;height:100%;max-width:none;object-fit:fill;animation:none!important}
 .hero-top{display:flex;align-items:center;gap:20px;margin-bottom:clamp(20px,3.6vh,36px)}
 .hero-badge{font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:600;white-space:pre-line;line-height:1.9}
 .hero-emblem{width:84px;height:auto;margin:0 -11px 0 -15px}
@@ -116,7 +123,7 @@ svg use{color:inherit}
 @media(prefers-reduced-motion:no-preference){html.js .hero-foto img{animation:foto 1.8s var(--ease) both}}
 @container (max-width:500px){.hero-cta-row{gap:10px}.hero-cta-row .btn{flex-direction:column;gap:5px;padding:10px 4px}}
 /* τετράγωνη οθόνη υπολογιστή ή οριζόντιο τάμπλετ: χαμηλότερη πρώτη οθόνη, ώστε ζυγαριά και πρόσωπο να χωρούν */
-@media(min-width:861px) and (max-aspect-ratio:3/2){.hero{min-height:0}.hero-foto{min-height:calc(55vw/1.24)}.hero-foto img{object-position:30% 40%}}
+@media(min-width:861px) and (max-aspect-ratio:3/2){.hero{min-height:0}.hero-foto{min-height:calc(55vw/1.24)}.hero-foto{--fx:30%;--nx:.3}}
 @keyframes foto{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
 html.js .hero-top,html.js .hero-role,html.js .hero-rule,html.js .hero-tag,html.js .hero-slogan,html.js .hero-cta-row{animation:fadeUp 1s var(--ease) both}
 html.js .hero-role,html.js .hero-rule{animation-delay:.8s}
@@ -436,7 +443,7 @@ a.ci:hover .ci-go{opacity:1}
   /* κινητό: η Θέμιδα επάνω σβήνει μέσα στη σελίδα, τα κείμενα στον ίδιο κεντρικό άξονα */
   .hero{display:flex;flex-direction:column;align-items:center;min-height:100svh;padding:70px 0 18px}
   .hero-foto{width:100%;flex:1 1 170px;min-height:170px;max-height:min(46svh,480px);border:0;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
-  .hero-foto img{object-position:50% 0}
+  .hero-foto{--fx:50%;--fy:0%;--nx:.5;--ny:0}
   .hero-inner{width:auto;align-self:stretch;margin:0;padding:0 var(--px);align-items:center;text-align:center;container-type:normal}
   .hero-emblem{display:none}
   .hero-top{width:100%;justify-content:center;gap:14px;margin:0 0 6px}
