@@ -51,7 +51,7 @@
     pair('hero.role', P, 'fullTitle');
     pair('hero.tagline', C.hero, 'tagline');
     put('hero.call', 'Τηλέφωνο', 'Call');
-    put('hero.cta1', 'Ραντεβού', 'Appointment');
+    put('hero.cta1', 'Ραντεβού', 'Booking');
     put('hero.cta2', 'Υπηρεσίες', 'Services');
 
     put('hero.slogan1', C.footer.taglineEl.split('. ')[0] + '.', C.footer.taglineEn.split('. ')[0] + '.');

@@ -449,15 +449,14 @@ a.ci:hover .ci-go{opacity:1}
   .hero-inner{width:auto;align-self:stretch;margin:auto 0;padding:0 var(--px);align-items:center;text-align:center;container-type:normal}
   .hero-emblem{display:none}
   .hero-top{width:100%;justify-content:center;gap:14px;margin:clamp(0px,1.2svh,12px) 0 clamp(6px,1.1svh,12px)}
-  .hero-top::before,.hero-top::after{content:'';flex:1;max-width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.hero-top::after{transform:scaleX(-1)}
-  .hero-badge{flex:none;white-space:pre;font-size:12px;letter-spacing:.2em;line-height:1.7}
-  .hero-name{font-size:clamp(38px,12.65vw,76px);justify-content:center;margin:0}
-  .hero-role{font-size:clamp(26px,9.2vw,57px);max-width:min(100%,534px);margin-top:12px}
+  /* κινητό: τρεις φωνές μόνο. Όνομα (serif), ιδιότητα (χοντρά κεφαλαία), και τα υπόλοιπα ήσυχα. Όνομα, ιδιότητα, σύνθημα και κουμπιά έχουν τα ίδια άκρα */
+  .hero-badge{flex:none;white-space:pre;font-size:12px;font-weight:500;letter-spacing:.22em;margin-right:-.22em;line-height:1.75;color:var(--cream);opacity:.72}
+  .hero-name{font-weight:400;font-size:clamp(38px,12.85vw,76px);justify-content:center;margin:0}
+  .hero-role{font-size:clamp(26px,9.2vw,57px);max-width:min(100%,534px);margin-top:clamp(12px,1.9svh,18px)}
   :lang(en) .hero-role{font-size:clamp(24px,7.9vw,48px)}
-  .hero-rule{width:120px;margin:clamp(12px,2.1svh,22px) 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-  .hero-tag{font-size:18px;line-height:1.4;text-wrap:balance}
-  .hero-slogan{font-size:clamp(21px,6.4vw,32px);margin-top:clamp(8px,1.5svh,16px)}
-  .hero-slogan span{display:block}
+  .hero-rule{width:64px;margin:clamp(16px,2.7svh,26px) 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .hero-tag{font-family:var(--sans);font-size:clamp(15px,4.1vw,20px);line-height:1.6;text-wrap:balance;opacity:.86}
+  .hero-slogan{font-size:clamp(14px,4.62vw,27px);font-weight:400;margin-top:clamp(12px,2svh,20px);white-space:nowrap}
   .hero-cta-row{margin-top:clamp(16px,3.2svh,32px);gap:8px;max-width:560px}
   .hero-cta-row .btn{flex-direction:row;gap:6px;padding:0 2px;font-size:clamp(12.5px,3.65vw,15px);min-height:46px;white-space:nowrap}
   :lang(en) .hero-cta-row .btn{font-size:clamp(12px,3.4vw,15px)}
@@ -509,7 +508,7 @@ a.ci:hover .ci-go{opacity:1}
 .form-hint{font-size:14px;line-height:1.5;color:#C9BFB1;margin-top:8px}
 @media(max-width:560px){.footer-bottom{padding-left:40px}}
 @media(max-width:380px){.nav{gap:10px}.nav-brand{gap:8px}.nav-emblem{width:40px}.nav-brand-name{font-size:16px}}
-@media(max-width:340px){.nav-brand-name{font-size:14px}.hero-foto{min-height:47vw}.hero-tag{font-size:16px}.hero-slogan{font-size:20px}}
+@media(max-width:340px){.nav-brand-name{font-size:14px}.hero-foto{min-height:47vw}}
 /* υπογραφή: πιο χαμηλά, με αέρα από τα στοιχεία του υποσέλιδου */
 .footer{--xsig-pad:34px 20px 18px}
 @media(max-width:860px){.footer{--xsig-pad:30px 12px 0}}
