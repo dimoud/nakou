@@ -119,8 +119,8 @@
         t.tabIndex = 0; t.setAttribute('aria-label', label); if (t.tagName !== 'UL') t.setAttribute('role', 'group');
         /* how.roi = συνεχής αργή κύλιση (px/s) σε ατέλειωτη λούπα, how.dir = φορά (1 προς τα αριστερά, -1 προς τα δεξιά) · how.vima = μία κάρτα κάθε τόσα ms.
            Γράφουμε εμείς το scrollLeft: το scrollTo({behavior:'smooth'}) με scroll-snap δεν κινείται σε όλα τα κινητά.
-           Με «Μείωση κίνησης» οι κάρτες αλλάζουν χωρίς ολίσθηση. */
-        var roi = reduced ? 0 : how.roi || 0, vima = how.vima || 5000;
+           Με «Μείωση κίνησης» (στο Android ανάβει και με την εξοικονόμηση μπαταρίας) η λωρίδα κυλά πιο αργά, δεν σταματά· οι κάρτες αλλάζουν χωρίς ολίσθηση. */
+        var roi = (how.roi || 0) * (reduced ? 0.6 : 1), vima = how.vima || 5000;
         var step = 1, max = 0, W = 0, dir = how.dir || 1, pos = 0, last = 0, raf = 0, timer = 0, seen = false, held = false, over = false, x0 = null, s0 = 0, moved = false;
         /* λούπα: οι κάρτες επαναλαμβάνονται πριν και μετά τις αρχικές και η θέση γυρίζει κατά ένα πλήρες σετ (W), χωρίς να φαίνεται */
         var N = t.children.length, set = [].slice.call(t.children);
@@ -174,13 +174,19 @@
             }, ms);
         };
         /* ο επισκέπτης έχει πάντα προτεραιότητα: σταματά στο άγγιγμα, συνεχίζει 2,5″ αφού ηρεμήσει */
-        t.addEventListener('touchstart', function () { held = true; halt(); }, { passive: true });
-        ['touchend', 'touchcancel'].forEach(function (e) { t.addEventListener(e, function () { held = false; run(2500); }, { passive: true }); });
+        /* στο κινητό το δάχτυλο που κατεβάζει τη σελίδα πέφτει πάνω στις κάρτες: κατακόρυφη κίνηση = συνεχίζει αμέσως, δεν μετρά ως άγγιγμα του καρουζέλ */
+        var tx = 0, ty = 0, kato = false;
+        t.addEventListener('touchstart', function (e) { held = true; kato = false; tx = e.touches[0].clientX; ty = e.touches[0].clientY; halt(); }, { passive: true });
+        t.addEventListener('touchmove', function (e) {
+            var dx = Math.abs(e.touches[0].clientX - tx), dy = Math.abs(e.touches[0].clientY - ty);
+            if (!kato && dy > 8 && dy > dx * 1.2) { kato = true; held = false; run(roi ? 60 : vima / 2); }
+        }, { passive: true });
+        ['touchend', 'touchcancel'].forEach(function (e) { t.addEventListener(e, function () { held = false; if (!kato) run(e === 'touchcancel' ? 300 : 2500); }, { passive: true }); });
         ['wheel', 'keydown'].forEach(function (e) { t.addEventListener(e, function () { run(2500); }, { passive: true }); });
         t.addEventListener('scroll', function () { if (roi && !raf) wrap(); if (!raf && !held) run(Math.max(2500, roi ? 0 : vima)); }, { passive: true });
         t.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { over = true; halt(); } });
         t.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { over = false; run(600); } });
-        t.addEventListener('focusin', function () { if (t.querySelector(':focus-visible') || t.matches(':focus-visible')) { over = true; halt(); } });
+        t.addEventListener('focusin', function () { if (fine && (t.querySelector(':focus-visible') || t.matches(':focus-visible'))) { over = true; halt(); } });
         t.addEventListener('focusout', function () { over = false; run(1500); });
         /* με το ποντίκι: κράτα και σύρε */
         t.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && e.button === 0) { x0 = e.clientX; s0 = t.scrollLeft; moved = false; } });
@@ -196,7 +202,7 @@
         var io = new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; if (seen) run(roi ? 300 : vima / 2); else halt(); }, { threshold: 0.15 }); io.observe(t);
         document.addEventListener('visibilitychange', function () { run(600); });
     };
-    kar($('netCases'), { vima: 6500 }, en ? 'Examples of cases' : 'Παραδείγματα υποθέσεων');
+    kar($('netCases'), { vima: fine ? 6500 : 5000 }, en ? 'Examples of cases' : 'Παραδείγματα υποθέσεων');
     kar(document.querySelector('.rev-track'), { roi: 34, vima: 4000 }, en ? 'Client reviews' : 'Κριτικές πελατών');
     kar($('newsGrid'), { roi: 30, dir: -1, vima: 5000 }, en ? 'Legal updates' : 'Νομικές εξελίξεις');
     kar($('linksTrack'), { roi: 34, vima: 3000 }, en ? 'Useful links' : 'Χρήσιμοι σύνδεσμοι');

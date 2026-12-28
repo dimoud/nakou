@@ -2,14 +2,15 @@
  * Η φωτογραφία μένει αυτούσια: φορτώνει όπως πριν και δεν αλλάζει. Αφού φορτώσει η σελίδα, μπαίνουν από πάνω
  *   α) ο ζυγός και οι δύο δίσκοι, κομμένοι από την ΙΔΙΑ εικόνα, που γέρνουν ελάχιστα και ξαναβρίσκουν ισορροπία,
  *   β) ένας προβολέας που ανάβει απαλά, γυρίζει από τον ζυγό στο πρόσωπο και σβήνει (βλ. fos1, fos2).
- * Αλλάζουν μόνο transform και opacity. Παύση εκτός οθόνης. Με «μείωση κίνησης» μένει η φωτογραφία.
+ * Αλλάζουν μόνο transform και opacity. Παύση εκτός οθόνης. Με «μείωση κίνησης» ο ζυγός μένει ακίνητος και αλλάζει μόνο ο φωτισμός.
  * Ρυθμίσεις: KLISI (μοίρες ζυγού), AIORISI (μοίρες δίσκων), KINITO (πολλαπλασιαστής στη μικρή οθόνη), KYKLOS (ms ως την ηρεμία), PROVOLEAS (ms κύκλος φωτός). */
 (function () {
     'use strict';
     if (window.__PRERENDER) return;
     var foto = document.querySelector('.hero-foto'), eikona = foto && foto.querySelector('img');
     if (!eikona || !eikona.animate || !window.IntersectionObserver || !window.Promise ||
-        !(window.CSS && CSS.supports('width', '1cqw')) || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+        !(window.CSS && CSS.supports('width', '1cqw'))) return;
+    var iremo = matchMedia('(prefers-reduced-motion:reduce)').matches;     /* μένει μόνο ο φωτισμός, χωρίς μετακίνηση */
 
     var KLISI = 1.5, AIORISI = 1.1, KYKLOS = 24000, KINITO = 1.5, PROVOLEAS = 20000, entasi = 1;
     /* αριστερά, πάνω, πλάτος, ύψος κάθε κομματιού, % της φωτογραφίας (3:2) */
@@ -47,7 +48,7 @@
 
     function stise() {
         var g = kinito.matches ? SKOURA : FOTEINI, auti = ++seira;
-        entasi = kinito.matches ? KINITO : 1;            /* ίδιες μοίρες σε μικρή εικόνα = αόρατη κίνηση */
+        entasi = iremo ? 0 : kinito.matches ? KINITO : 1;            /* ίδιες μοίρες σε μικρή εικόνα = αόρατη κίνηση */
         kiniseis.forEach(function (a) { a.cancel(); }); kiniseis = [];
         var palio = foto.querySelector('.tz'); if (palio) palio.remove();
         var eikones = {};
